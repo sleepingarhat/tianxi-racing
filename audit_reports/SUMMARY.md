@@ -1,6 +1,6 @@
-# Data Integrity Audit · 2026-11-28
+# Data Integrity Audit · 2026-11-29
 
-**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 1
+**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 7
 
 **Recommendation:** `monitor_no_block`
 
@@ -8,7 +8,7 @@
 
 | Category | Severity | Expected | Present | Missing | Stale | Pending | Notes |
 |---|---|---|---|---|---|---|---|
-| race_artefacts | 🟢 ok | 830 | 830 | 0 | 0 | 0 | Official cancellation notices verified: 2025-09-24, 2026-09-20 |
+| race_artefacts | 🟡 warn | 835 | 830 | 0 | 0 | 5 | Official cancellation notices verified: 2025-09-24, 2026-09-20; same-day artefacts pending until verified final start +30m: 2026-11-29T18:50:00+08:00 |
 | fixtures_cache | 🟢 ok | 1 | 233 | 0 | 0 | 0 | total cached race days: 233 |
 | horse_profiles | 🟢 ok | 1209 | 1209 | 0 | 0 | 0 | total profiles in DB: 6203 |
 | horse_form_records | 🟢 ok | 1209 | 1209 | 0 | 0 | 0 | total form_records files: 6203 |
@@ -17,4 +17,4 @@
 | trainer_profiles | 🟢 ok | 24 | 24 | 0 | 0 | 0 | total trainer profiles: 68 |
 | trainer_records | 🟢 ok | 68 | 68 | 0 | 0 | 0 |  |
 | trial_results | 🟢 ok | 1 | 1 | 0 | 0 | 0 | trial rows: 10670 |
-| entries_upcoming | 🟡 warn | 2 | 1 | 1 | 0 | 0 | 1 upcoming race days lack entries file |
+| entries_upcoming | 🟡 warn | 3 | 1 | 2 | 0 | 0 | 2 upcoming race days lack entries file |
