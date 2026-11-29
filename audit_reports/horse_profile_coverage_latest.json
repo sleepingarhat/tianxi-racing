@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-28T05:30:08.660077+00:00",
+  "generatedAt": "2026-11-29T03:48:40.882459+00:00",
   "source": {
     "name": "香港賽馬會公開馬匹資料",
     "archive": "/home/runner/work/tianxi-racing/tianxi-racing/horses/profiles/horse_profiles.csv",
-    "dataAsOf": "2026-11-28"
+    "dataAsOf": "2026-11-29"
   },
   "cohorts": {
     "active": {
