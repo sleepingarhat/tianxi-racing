@@ -1,10 +1,10 @@
 {
-  "scan_date": "2026-11-29",
+  "scan_date": "2026-11-30",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
-  "overall_severity": "warn",
-  "critical_gap_count": 0,
-  "warn_gap_count": 34,
-  "recommendation": "monitor_no_block",
+  "overall_severity": "critical",
+  "critical_gap_count": 32,
+  "warn_gap_count": 2,
+  "recommendation": "gha_next_delta_will_fix",
   "categories": {
     "race_artefacts": {
       "name": "race_artefacts",
@@ -34,9 +34,7 @@
       "name": "horse_profiles",
       "expected": 1226,
       "present": 1210,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L242",
         "L361",
         "L427",
@@ -54,19 +52,19 @@
         "M081",
         "M137"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "16 debutants first ran on 2026-11-29 — profile pending tonight's Pool A (critical if still missing next scan)",
+        "16 horses raced in last 180d have NO profile",
         "total profiles in DB: 6203"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "horse_form_records": {
       "name": "horse_form_records",
       "expected": 1226,
       "present": 1210,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L242",
         "L361",
         "L427",
@@ -84,11 +82,13 @@
         "M081",
         "M137"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "16 same-day debutants — form_records pending tonight's Pool A",
+        "16 recent-cohort horses have NO form_records file",
         "total form_records files: 6203"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "jockey_profiles": {
       "name": "jockey_profiles",
@@ -148,8 +148,8 @@
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 3,
-      "present": 1,
+      "expected": 2,
+      "present": 0,
       "missing": [
         "2026-12-02",
         "2026-12-06"
