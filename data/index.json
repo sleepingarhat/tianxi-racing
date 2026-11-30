@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-30T10:16:31+00:00",
+  "generated_at": "2026-11-30T15:26:50+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "4c6281890710babe526fc79cddf6cf5090a0bf1a",
+  "git_head": "d7e547d43db881fd171e44cf83ee2ff4b814d7f5",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -145,8 +145,8 @@
       "format": "txt",
       "path_template": "entries/entries_{date}.txt",
       "today_pointer": "entries/today_entries.txt",
-      "count": 38,
-      "latest": "entries_2026-11-29.txt",
+      "count": 39,
+      "latest": "entries_2026-12-02.txt",
       "note": "TXT (not CSV); space-delimited; race_number=0 means meeting-level batch"
     },
     "news": {
@@ -176,10 +176,10 @@
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
     "scan_date": "2026-11-30",
-    "overall_severity": "critical",
-    "critical_gap_count": 32,
-    "warn_gap_count": 2,
-    "recommendation": "gha_next_delta_will_fix"
+    "overall_severity": "warn",
+    "critical_gap_count": 0,
+    "warn_gap_count": 1,
+    "recommendation": "monitor_no_block"
   },
   "policy": {
     "odds_weighting": "disabled (beta=0 hardcoded in win-probability model)",
