@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-30T04:16:28+00:00",
+  "generated_at": "2026-11-30T05:15:58+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "0a790de1257f760479bef44c46b5da905ae9a926",
+  "git_head": "5cf94bb6b2089d49d3f198e6e7fbb062f7983593",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -18,8 +18,8 @@
     "race_days": 961,
     "race_artefact_files": 4799,
     "fixtures_rows": 233,
-    "horse_form_files": 6203,
-    "horse_profile_rows": 6203,
+    "horse_form_files": 6219,
+    "horse_profile_rows": 6219,
     "jockey_record_files": 65,
     "jockey_profile_rows": 68,
     "trainer_profile_rows": 68,
@@ -90,12 +90,12 @@
     "horses": {
       "profiles": {
         "path": "horses/profiles/horse_profiles.csv",
-        "row_count": 6203
+        "row_count": 6219
       },
       "form_records": {
         "dir": "horses/form_records/",
         "path_template": "horses/form_records/form_{horse_id}.csv",
-        "count": 6203,
+        "count": 6219,
         "sample": [
           "form_A001.csv",
           "form_A002.csv",
