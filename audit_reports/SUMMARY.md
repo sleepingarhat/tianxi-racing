@@ -1,4 +1,4 @@
-# Data Integrity Audit · 2026-11-30
+# Data Integrity Audit · 2026-12-01
 
 **Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 1
 
@@ -10,8 +10,8 @@
 |---|---|---|---|---|---|---|---|
 | race_artefacts | 🟢 ok | 835 | 835 | 0 | 0 | 0 | Official cancellation notices verified: 2025-09-24, 2026-09-20 |
 | fixtures_cache | 🟢 ok | 1 | 233 | 0 | 0 | 0 | total cached race days: 233 |
-| horse_profiles | 🟢 ok | 1226 | 1226 | 0 | 0 | 0 | total profiles in DB: 6219 |
-| horse_form_records | 🟢 ok | 1226 | 1226 | 0 | 0 | 0 | total form_records files: 6219 |
+| horse_profiles | 🟢 ok | 1220 | 1220 | 0 | 0 | 0 | total profiles in DB: 6219 |
+| horse_form_records | 🟢 ok | 1220 | 1220 | 0 | 0 | 0 | total form_records files: 6219 |
 | jockey_profiles | 🟢 ok | 27 | 27 | 0 | 0 | 0 | total jockey profiles: 65 |
 | jockey_records | 🟢 ok | 65 | 65 | 0 | 0 | 0 |  |
 | trainer_profiles | 🟢 ok | 24 | 24 | 0 | 0 | 0 | total trainer profiles: 68 |
