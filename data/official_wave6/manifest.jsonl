@@ -167,3 +167,7 @@
 {"rows": 16, "scraped_at": "2026-11-30T21:40:35+00:00", "sha256": "6ed577b3cfe4c38db256d2cd5915a41f644311dd8381f3c06363e7febde691c2", "surface": "fwb"}
 {"rows": 100, "scraped_at": "2026-11-30T21:40:35+00:00", "sha256": "799b331d234050a2cc8240dd919f959adc60b169af36c0dfe965f341f7c74361", "surface": "finish-photo"}
 {"rows": 15, "scraped_at": "2026-11-30T21:40:35+00:00", "sha256": "b5bc15b9c52da0ce8c3ee7a7cec3ae0dedabbc19752d9d1c0f039d204d68d498", "surface": "special-index"}
+{"rows": 1476, "scraped_at": "2026-12-01T12:08:22+00:00", "sha256": "ea2f5607d07ba98a71188d6c7be904592b0f71d5f2acd7c00ecbf5f0bd1f9522", "surface": "former"}
+{"rows": 16, "scraped_at": "2026-12-01T12:08:22+00:00", "sha256": "5218dfcc490bbc2c909952fee2a773dad4262d335fa04a64937ba331095a6ae5", "surface": "fwb"}
+{"rows": 100, "scraped_at": "2026-12-01T12:08:22+00:00", "sha256": "b8507b0d80bbe1521c01d45827b74d73f07b1e0bd5ceab2a6bb311f677910772", "surface": "finish-photo"}
+{"rows": 15, "scraped_at": "2026-12-01T12:08:22+00:00", "sha256": "2fec1d170e536d301c66eca1e05ac7b7c4c12f4c1d0777dee1cb6eea66823f6c", "surface": "special-index"}
