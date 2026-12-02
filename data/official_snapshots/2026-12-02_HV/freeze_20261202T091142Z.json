@@ -1,0 +1,200 @@
+{
+  "captured_at": "2026-12-02T09:11:42.000Z",
+  "card_status": null,
+  "completeness": "complete",
+  "content_sha256": "08e9b68350d0697f61bdaeafe5ded8b8a023cea9c78ebc7b87fcfe4b9c465963",
+  "created_at": "2026-12-02T09:11:42.000Z",
+  "first_post_at": "2026-12-02T18:40:00+08:00",
+  "gaps": [],
+  "last_post_at": "2026-12-02T14:50:00.000Z",
+  "lock_at": "2026-12-02T09:10:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-02T18:40:00+08:00",
+      "lockAt": "2026-12-02T09:10:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-02T18:40:00+08:00",
+      "lockAt": "2026-12-02T09:10:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-02",
+  "snapshot_id": "fe9cb59f1a0a5de3b0715e14ca2fad1aed83e947582a8eadceac85360e2cd39b",
+  "snapshot_kind": "freeze",
+  "source_commit": "fbd1e38fd05296c330bcea7c105c822e1611bbc8",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-02T09:28:36.162Z",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/entries_upcoming.csv",
+      "row_count": 108,
+      "source_sha256": "afdd2fec4ee4fd344a96041a48ff874fdd08521bf86e223504650d3ebd5dd6a8",
+      "status": "present",
+      "surface": "entries_upcoming"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:58+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_racecard_runner.csv",
+      "row_count": 126,
+      "source_sha256": "8535e86b0c97771e8fd2453196ddc5eda2253e553acd5927541d235344e10ee4",
+      "status": "present",
+      "surface": "official_racecard_runner"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:48+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_ove_record.csv",
+      "row_count": 11,
+      "source_sha256": "c017562ccda70875c66ce92ca5927358cef3b730dde1abc655c054b4106e517c",
+      "status": "present",
+      "surface": "official_ove_record"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:46+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_ove_database.csv",
+      "row_count": 835,
+      "source_sha256": "6274904696746b75fb559c145e514bb9847e9324c46bb7a0e0ba17bf055228d9",
+      "status": "present",
+      "surface": "official_ove_database"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:51+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_conghua_movement.csv",
+      "row_count": 49,
+      "source_sha256": "3723c35045e9bcbf7cb15440882ce01dd77e549beba0dd462d47d043cac5ae0d",
+      "status": "present",
+      "surface": "official_conghua_movement"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:50+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_jt_combo.csv",
+      "row_count": 115,
+      "source_sha256": "ca718561c86898bfd93141ef89c79798f9e15b08465b869c479c04ceb3e28de7",
+      "status": "present",
+      "surface": "official_jt_combo"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:52+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_fwb_declared.csv",
+      "row_count": 16,
+      "source_sha256": "b38d2b5be8ef3821f9a997f8f6a1fc3cbc504bb570a01ceb621bb60b86c76867",
+      "status": "present",
+      "surface": "official_fwb_declared"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:58+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_horse_rating.csv",
+      "row_count": 1588,
+      "source_sha256": "6994de006b37421e3cb497c9c5d2aff60e3cfb2580967351b252bada042fe306",
+      "status": "present",
+      "surface": "official_horse_rating"
+    },
+    {
+      "captured_at": "2026-12-02T09:17:14+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_horse_directory.csv",
+      "row_count": 5864,
+      "source_sha256": "8209d7f9ddd889fa7694d1522ff63ba0fa97ea81cdde9d7771af5308b3b712ea",
+      "status": "present",
+      "surface": "official_horse_directory"
+    },
+    {
+      "captured_at": "2026-12-02T09:17:14+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_person_season.csv",
+      "row_count": 78,
+      "source_sha256": "501aed9f00fba3a4e98fb34fcd6a11ddf0add6b8ee59a4f2bd7afcbef7b949ef",
+      "status": "present",
+      "surface": "official_person_season"
+    },
+    {
+      "captured_at": "2026-12-02T09:17:14+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_person_winstat.csv",
+      "row_count": 1716,
+      "source_sha256": "290205063d1100004a0a16c9f7ab1bce05c339da4f47fe88f35ce56f0dfe7db9",
+      "status": "present",
+      "surface": "official_person_winstat"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_same_sire.csv",
+      "row_count": 8468,
+      "source_sha256": "8b9cb3ab7d56bfd234b998137219391fc297967344824a99cbe69e7cd9ef90f1",
+      "status": "present",
+      "surface": "official_same_sire"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_same_sire_page.csv",
+      "row_count": 923,
+      "source_sha256": "aee7e0801c374566b25f318e4cfcd57387340f3da86cf4385bbbfcb1a4f399a6",
+      "status": "present",
+      "surface": "official_same_sire_page"
+    },
+    {
+      "captured_at": "2026-12-02T09:11:49+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_ppo_performance.csv",
+      "row_count": 1270,
+      "source_sha256": "0488fe7a86361a47023ea280ec3f27e76eb5abfa6cd1d60e1eabb0f014b2729f",
+      "status": "present",
+      "surface": "official_ppo_performance"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_wind_meeting.csv",
+      "row_count": 1,
+      "source_sha256": "f1541f252c917fcc95eac8c91bd28d267594c3276703b6d2fc6883c0dea04303",
+      "status": "present",
+      "surface": "official_wind_meeting"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_wind_going.csv",
+      "row_count": 9,
+      "source_sha256": "f1541f252c917fcc95eac8c91bd28d267594c3276703b6d2fc6883c0dea04303",
+      "status": "present",
+      "surface": "official_wind_going"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_wind_station.csv",
+      "row_count": 2,
+      "source_sha256": "f1541f252c917fcc95eac8c91bd28d267594c3276703b6d2fc6883c0dea04303",
+      "status": "present",
+      "surface": "official_wind_station"
+    },
+    {
+      "captured_at": "2026-12-02T09:28:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-02_HV/freeze_20261202T091142Z/official_wind_section.csv",
+      "row_count": 8,
+      "source_sha256": "f1541f252c917fcc95eac8c91bd28d267594c3276703b6d2fc6883c0dea04303",
+      "status": "present",
+      "surface": "official_wind_section"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": null,
+      "repo_path": null,
+      "row_count": 1,
+      "source_sha256": null,
+      "status": "present",
+      "surface": "official_wind_probe"
+    }
+  ],
+  "venue": "HV"
+}
