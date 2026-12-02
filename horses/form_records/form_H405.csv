@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+H405,244,07,02/12/26,跑馬地,草地,A,1000,好,3,1,60,告東尼,黃寶妮,4,11,113,2 1 7,0.58.34,1062,H/TT
 H405,035,06,16/09/26,跑馬地,草地,B,1000,好,3,1,62,告東尼,黃寶妮,2,10,111,2 4 6,0.57.52,1049,H/TT
 H405,844,04,08/07/26,跑馬地,草地,B,1000,好,3,5,62,告東尼,黃寶妮,2-1/2,11,113,1 1 4,0.57.10,1058,H/TT
 H405,822,06,01/07/26,沙田,草地,C,1000,好/快,3,8,63,告東尼,黃寶妮,1-1/4,21,111,2 1 6,0.56.38,1057,H/TT

@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+K099,238,06,02/12/26,跑馬地,草地,A,1000,好,5,12,39,丁冠豪,金誠剛,3-1/4,9.8,134,2 2 6,0.58.29,1212,B
 K099,179,08,11/11/26,跑馬地,草地,B,1200,好,5,6,40,丁冠豪,金誠剛,4-1/4,16,135,1 2 8,1.10.90,1204,B
 K099,123,11,21/10/26,跑馬地,草地,B,1000,好,4,6,40,丁冠豪,楊明綸,5-1/4,7,116,1 2 11,0.58.24,1206,B
 K099,801,09,24/06/26,跑馬地,草地,A,1200,好,4,6,40,丁冠豪,楊明綸,8,11,115,2 3 9,1.10.90,1187,B
