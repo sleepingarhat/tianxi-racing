@@ -1,29 +1,22 @@
 {
-  "scan_date": "2026-12-02",
+  "scan_date": "2026-12-03",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
   "overall_severity": "warn",
   "critical_gap_count": 0,
-  "warn_gap_count": 7,
+  "warn_gap_count": 2,
   "recommendation": "monitor_no_block",
   "categories": {
     "race_artefacts": {
       "name": "race_artefacts",
       "expected": 840,
-      "present": 835,
+      "present": 840,
       "missing": [],
       "stale": [],
-      "pending": [
-        "results_2026-12-02",
-        "commentary_2026-12-02",
-        "dividends_2026-12-02",
-        "sectional_times_2026-12-02",
-        "video_links_2026-12-02"
-      ],
+      "pending": [],
       "notes": [
-        "Official cancellation notices verified: 2025-09-24, 2026-09-20",
-        "same-day artefacts pending until verified final start +30m: 2026-12-02T23:20:00+08:00"
+        "Official cancellation notices verified: 2025-09-24, 2026-09-20"
       ],
-      "severity": "warn"
+      "severity": "ok"
     },
     "fixtures_cache": {
       "name": "fixtures_cache",
@@ -39,32 +32,32 @@
     },
     "horse_profiles": {
       "name": "horse_profiles",
-      "expected": 1220,
-      "present": 1220,
+      "expected": 1229,
+      "present": 1229,
       "missing": [],
       "stale": [],
       "pending": [],
       "notes": [
-        "total profiles in DB: 6219"
+        "total profiles in DB: 6226"
       ],
       "severity": "ok"
     },
     "horse_form_records": {
       "name": "horse_form_records",
-      "expected": 1220,
-      "present": 1220,
+      "expected": 1229,
+      "present": 1229,
       "missing": [],
       "stale": [],
       "pending": [],
       "notes": [
-        "total form_records files: 6219"
+        "total form_records files: 6226"
       ],
       "severity": "ok"
     },
     "jockey_profiles": {
       "name": "jockey_profiles",
-      "expected": 27,
-      "present": 27,
+      "expected": 30,
+      "present": 30,
       "missing": [],
       "stale": [],
       "pending": [],
@@ -119,8 +112,8 @@
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 3,
-      "present": 1,
+      "expected": 2,
+      "present": 0,
       "missing": [
         "2026-12-06",
         "2026-12-09"
