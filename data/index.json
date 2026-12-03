@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T01:16:37+00:00",
+  "generated_at": "2026-12-03T03:48:18+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "49f9f57ccf1b585b6a167a2d5a0344c7d0b8897e",
+  "git_head": "56f09c22f0a411479dcd22b464425d0b90bbacad",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -15,11 +15,11 @@
     "readme": "README.md"
   },
   "summary": {
-    "race_days": 961,
-    "race_artefact_files": 4799,
+    "race_days": 962,
+    "race_artefact_files": 4804,
     "fixtures_rows": 233,
-    "horse_form_files": 6219,
-    "horse_profile_rows": 6219,
+    "horse_form_files": 6226,
+    "horse_profile_rows": 6226,
     "jockey_record_files": 65,
     "jockey_profile_rows": 68,
     "trainer_profile_rows": 68,
@@ -49,16 +49,16 @@
       "path_template": "data/{year}/{kind}_{date}.csv",
       "raw_url_template": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/data/{year}/{kind}_{date}.csv",
       "count_by_kind": {
-        "results": 955,
-        "commentary": 961,
-        "dividends": 961,
-        "sectional": 961,
-        "video": 961
+        "results": 956,
+        "commentary": 962,
+        "dividends": 962,
+        "sectional": 962,
+        "video": 962
       },
-      "distinct_race_days": 961,
+      "distinct_race_days": 962,
       "date_range": {
         "start": "2016-01-01",
-        "end": "2026-11-29"
+        "end": "2026-12-02"
       },
       "season_years": [
         2016,
@@ -74,7 +74,7 @@
         2026
       ],
       "example": {
-        "results": "data/2026/results_2026-11-29.csv"
+        "results": "data/2026/results_2026-12-02.csv"
       }
     },
     "fixtures": {
@@ -90,12 +90,12 @@
     "horses": {
       "profiles": {
         "path": "horses/profiles/horse_profiles.csv",
-        "row_count": 6219
+        "row_count": 6226
       },
       "form_records": {
         "dir": "horses/form_records/",
         "path_template": "horses/form_records/form_{horse_id}.csv",
-        "count": 6219,
+        "count": 6226,
         "sample": [
           "form_A001.csv",
           "form_A002.csv",
@@ -175,10 +175,10 @@
   "integrity": {
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
-    "scan_date": "2026-12-01",
+    "scan_date": "2026-12-03",
     "overall_severity": "warn",
     "critical_gap_count": 0,
-    "warn_gap_count": 1,
+    "warn_gap_count": 2,
     "recommendation": "monitor_no_block"
   },
   "policy": {
