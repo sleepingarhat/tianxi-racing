@@ -1,0 +1,247 @@
+{
+  "captured_at": "2026-12-04T16:56:23.000Z",
+  "card_status": "declared",
+  "completeness": "partial",
+  "content_sha256": "d36c6c642c331771958e441b6b752dd2d2307257cd38e6516a6164fcbfb77d17",
+  "created_at": "2026-12-04T16:56:23.000Z",
+  "first_post_at": "2026-12-06T12:45:00+08:00",
+  "gaps": [
+    {
+      "reason": "not_published",
+      "status": "gap",
+      "surface": "official_jt_combo"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_horse_rating"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_horse_directory"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_person_season"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_person_winstat"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_same_sire"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_same_sire_page"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_wind_meeting"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_wind_going"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_wind_station"
+    },
+    {
+      "reason": "recrawl_failed",
+      "status": "gap",
+      "surface": "official_wind_section"
+    }
+  ],
+  "last_post_at": "2026-12-06T10:20:00.000Z",
+  "lock_at": "2026-12-06T03:15:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-06T12:45:00+08:00",
+      "lockAt": "2026-12-06T03:15:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-06T12:45:00+08:00",
+      "lockAt": "2026-12-06T03:15:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-06",
+  "snapshot_id": "71a41426faa3603b5efbea062cf1e0c6656e1412e2df5d3c85a0bfa9bfaad828",
+  "snapshot_kind": "card_status",
+  "source_commit": "9d660766eec58a68667648d853dc6a8825f42af1",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-04T16:56:45.704Z",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/entries_upcoming.csv",
+      "row_count": 145,
+      "source_sha256": "d934895cfccc59d9e4075c16fe75d208811f7d03b22a27f75fda1fbf0a8a8fd3",
+      "status": "present",
+      "surface": "entries_upcoming"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:39+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_racecard_runner.csv",
+      "row_count": 163,
+      "source_sha256": "3bb73aa81b4207a817be7ec6ecc65297f39205041f86d21ebe15650779a6853d",
+      "status": "present",
+      "surface": "official_racecard_runner"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:29+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_ove_record.csv",
+      "row_count": 17,
+      "source_sha256": "5b70739d5edac0e1f0ae03a58e02a85fd2df31de054cf9453579caf36f433ee6",
+      "status": "present",
+      "surface": "official_ove_record"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:28+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_ove_database.csv",
+      "row_count": 831,
+      "source_sha256": "aee90a837cb75ac39a58c12ff354d24fd82e4659c825d160aa2c7682c35ed762",
+      "status": "present",
+      "surface": "official_ove_database"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:32+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_conghua_movement.csv",
+      "row_count": 79,
+      "source_sha256": "3c6fe84a6c8afd8685f15d556f6521d21a142545c2be9d4f2003c32edf4cfc65",
+      "status": "present",
+      "surface": "official_conghua_movement"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "not_published",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_jt_combo"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:33+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_fwb_declared.csv",
+      "row_count": 25,
+      "source_sha256": "4c82bbf86d7789aefefe065c0ebb51c4fe7bfa3d866c7b8b0b2ce64ce7e4a967",
+      "status": "present",
+      "surface": "official_fwb_declared"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_horse_rating"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_horse_directory"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_person_season"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_person_winstat"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_same_sire"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_same_sire_page"
+    },
+    {
+      "captured_at": "2026-12-04T16:56:30+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-06_ST/card_status_declared_20261204T165623Z/official_ppo_performance.csv",
+      "row_count": 1270,
+      "source_sha256": "7d3ec2347fb4b676db569cd7f4d4e54be0de458d4d364376a39c3b2b34c62327",
+      "status": "present",
+      "surface": "official_ppo_performance"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_wind_meeting"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_wind_going"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_wind_station"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": "recrawl_failed",
+      "repo_path": null,
+      "row_count": 0,
+      "source_sha256": null,
+      "status": "gap",
+      "surface": "official_wind_section"
+    }
+  ],
+  "venue": "ST"
+}
