@@ -458,3 +458,6 @@
 {"rows": 25, "scraped_at": "2026-12-02T21:49:08+00:00", "sha256": "8f43ec49fb1cd1290dacae75f09df889569382f8fc9df37db7961686e55f58d0", "surface": "challenge_jkc"}
 {"rows": 24, "scraped_at": "2026-12-02T21:49:08+00:00", "sha256": "5dac56c8e6af2278290f07264ce25be2029a2f85d8e209e443f709cc3d6fd2f7", "surface": "challenge_tnc"}
 {"rows": {"pool_dividend": 145, "pool_status": 97, "track_probe": 2}, "scraped_at": "2026-12-02T21:49:10+00:00", "sha256": "b8a748d9f9f6af0c79b346e28a9ac310e3dc88c1eee4d32a5403d603ba0c7ff3", "surface": "pools"}
+{"rows": 163, "scraped_at": "2026-12-05T08:10:37+00:00", "sha256": "f4c4c4b9fb752325a63802b5b719e003ac1117b67e7dc88c894d94535f2444da", "surface": "report"}
+{"rows": 1, "scraped_at": "2026-12-05T08:11:16+00:00", "sha256": "7657a1aea5657c2fb966a96dfc677a6d9e04570e52a73c0d30b8ff677a48894e", "surface": "raceday_focus"}
+{"rows": {"pool_dividend": 0, "pool_status": 119, "track_probe": 0}, "scraped_at": "2026-12-05T08:11:20+00:00", "sha256": "c9bd07e36985e1060256571ab04e86d8ba5fc03eb553482e3546373c52ea3fd9", "surface": "pools"}
