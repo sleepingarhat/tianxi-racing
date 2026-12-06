@@ -882,6 +882,14 @@
       "date": "2026-12-06",
       "kind": "racing-changes",
       "venue": "ST"
+    },
+    {
+      "path": "data/racing-changes/2026-12-06/ST-3735a93a1c5d459359aea2a9a252e6ee53c51852f15c4259982def9a8759b3fe.html",
+      "sha256": "3735a93a1c5d459359aea2a9a252e6ee53c51852f15c4259982def9a8759b3fe",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/changes",
+      "date": "2026-12-06",
+      "kind": "racing-changes",
+      "venue": "ST"
     }
   ]
 }
