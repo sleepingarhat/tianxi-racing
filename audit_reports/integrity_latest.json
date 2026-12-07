@@ -1,10 +1,10 @@
 {
-  "scan_date": "2026-12-06",
+  "scan_date": "2026-12-07",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
-  "overall_severity": "warn",
-  "critical_gap_count": 0,
-  "warn_gap_count": 20,
-  "recommendation": "monitor_no_block",
+  "overall_severity": "critical",
+  "critical_gap_count": 24,
+  "warn_gap_count": 2,
+  "recommendation": "gha_next_delta_will_fix",
   "categories": {
     "race_artefacts": {
       "name": "race_artefacts",
@@ -32,11 +32,9 @@
     },
     "horse_profiles": {
       "name": "horse_profiles",
-      "expected": 1233,
+      "expected": 1236,
       "present": 1224,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L288",
         "L451",
         "L453",
@@ -44,22 +42,25 @@
         "L531",
         "L549",
         "M019",
+        "M069",
+        "M109",
+        "M129",
         "M140",
         "M141"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "9 debutants first ran on 2026-12-06 — profile pending tonight's Pool A (critical if still missing next scan)",
+        "12 horses raced in last 180d have NO profile",
         "total profiles in DB: 6226"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "horse_form_records": {
       "name": "horse_form_records",
-      "expected": 1233,
+      "expected": 1236,
       "present": 1224,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L288",
         "L451",
         "L453",
@@ -67,14 +68,19 @@
         "L531",
         "L549",
         "M019",
+        "M069",
+        "M109",
+        "M129",
         "M140",
         "M141"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "9 same-day debutants — form_records pending tonight's Pool A",
+        "12 recent-cohort horses have NO form_records file",
         "total form_records files: 6226"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "jockey_profiles": {
       "name": "jockey_profiles",
@@ -134,8 +140,8 @@
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 3,
-      "present": 1,
+      "expected": 2,
+      "present": 0,
       "missing": [
         "2026-12-09",
         "2026-12-13"
