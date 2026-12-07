@@ -1999,6 +1999,14 @@
       "date": "2026-12-06",
       "kind": "racing-dividends",
       "venue": "ST"
+    },
+    {
+      "path": "data/racing-dividends/2026-12-06/ST-e61f5f261c74619bed8a544c098dd2fa0bc11aa1f6f08e96619ee4358e3b02aa.html",
+      "sha256": "e61f5f261c74619bed8a544c098dd2fa0bc11aa1f6f08e96619ee4358e3b02aa",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/resultsall?RaceDate=2026/12/06",
+      "date": "2026-12-06",
+      "kind": "racing-dividends",
+      "venue": "ST"
     }
   ]
 }
