@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+G404,255,03,06/12/26,沙田全天候,,,1200,好,2,3,97,伍鵬志,袁幸堯,3,18,128,4 3 3,1.08.06,1104,TT
 G404,154,03,01/11/26,跑馬地,草地,C+3,1200,好,2,6,97,伍鵬志,鍾易禮,1-1/2,11,130,4 4 3,1.09.49,1096,TT
 G404,055,01,27/09/26,沙田,草地,C+3,1200,好/快,2,9,90,伍鵬志,袁幸堯,1,14,119,1 1 1,1.08.00,1105,TT
 G404,865,06,15/07/26,跑馬地,草地,C,1200,好,2,7,90,伍鵬志,潘頓,2,4.4,123,1 1 6,1.09.15,1094,TT
