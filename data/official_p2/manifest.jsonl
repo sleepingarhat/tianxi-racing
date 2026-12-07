@@ -204,3 +204,9 @@
 {"rows": 11, "scraped_at": "2026-12-07T01:54:32+00:00", "sha256": "20c3fb9202e73218ae422baf8ce7b0625514f740ec50c4b1d163d03327e632db", "surface": "allowance"}
 {"rows": 39, "scraped_at": "2026-12-07T01:54:32+00:00", "sha256": "e901cc7dc97e2dd528e5a2a7f7269b5b9dd5abf7fc276a5ce3f160e6d5ab9242", "surface": "new-horse"}
 {"rows": 3373, "scraped_at": "2026-12-07T01:54:32+00:00", "sha256": "61be29613911a552c69cff9fb86984f12744efdbc25a0f51f6e4c0dbb7dce7ae", "surface": "owners"}
+{"rows": 488, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "c8fce0a8ea88732a96281ef6e84899c9a03eccf9ed5fbceec3dbb6a27ca75283", "surface": "rankings"}
+{"rows": 108, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "6a2e2ed4702017a67da6a33c9373b6957e8a3ae510b3cc83cf50e4f8a4ce8ce3", "surface": "draw"}
+{"rows": 663, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "1410a2e4fce2f9fea65ed3358bf7d39a336c416a8c364018ff5e7e673b8febeb", "surface": "pools"}
+{"rows": 51, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "deb7339336ef295b51c2667b2a8e794804607dfb50cd1bf6e84a1014b09d707c", "surface": "favourites"}
+{"rows": 11, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "20c3fb9202e73218ae422baf8ce7b0625514f740ec50c4b1d163d03327e632db", "surface": "allowance"}
+{"rows": 40, "scraped_at": "2026-12-07T04:19:38+00:00", "sha256": "330652e0eed2406697acfb0e14cae2fef15ae7cb247e9e99076d8d8d9e9856dd", "surface": "new-horse"}
