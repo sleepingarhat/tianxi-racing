@@ -144,7 +144,7 @@ def parse_changes_html(html: str) -> list[dict]:
         heading = html_text(heading_html)
         if "海外" in heading:
             continue
-        match = re.match(r"^(\d{2})/(\d{2})/(\d{4})\s+(沙田|跑馬地)$", heading)
+        match = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})\s+(沙田|跑馬地)$", heading)
         if not match:
             raise IdentityError(f"unreadable changes heading: {heading}")
         day, month, year, venue_name = match.groups()
