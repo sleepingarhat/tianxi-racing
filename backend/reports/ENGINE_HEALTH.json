@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
-  "generatedHKT": "2026-12-07 18:56 HKT",
+  "generatedHKT": "2026-12-08 20:46 HKT",
   "engine": "TX-Oracle v3.2",
   "season": {
     "status": "in_season",
     "mode": "auto",
-    "today": "2026-12-07",
+    "today": "2026-12-08",
     "lastMeeting": "2026-12-06",
     "nextMeeting": "2026-12-09",
-    "gapDays": 1,
+    "gapDays": 2,
     "reason": "next HK meeting known (2026-12-09)",
     "label": "賽季進行中"
   },
@@ -86,7 +86,7 @@
       "id": "season",
       "label": "季節自動感應",
       "status": "PASS",
-      "detail": "賽季進行中（mode=auto）· 上仗 2026-12-06 · 下場 2026-12-09 · gap 1 日。"
+      "detail": "賽季進行中（mode=auto）· 上仗 2026-12-06 · 下場 2026-12-09 · gap 2 日。"
     },
     {
       "id": "elo_v12",
