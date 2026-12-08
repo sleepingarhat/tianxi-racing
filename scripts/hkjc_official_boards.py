@@ -495,7 +495,7 @@ def parse_draw(raw: bytes, today: date, digest: str, scraped_at: str, requested_
         raise IdentityError('draw page has no official table')
     date_node = soup.select_one('td.font_wb')
     date_text = text_of(date_node)
-    date_match = re.search(r'(\d{2})/(\d{2})/(\d{4})', date_text)
+    date_match = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', date_text)
     venue_match = re.search(r'(沙田|跑馬地)', date_text)
     if not date_match or not venue_match:
         raise IdentityError('draw page meeting date or venue missing')
@@ -697,7 +697,7 @@ def parse_favourite(raw: bytes, role: str, today: date, digest: str, scraped_at:
         raise IdentityError('favourite page is missing the board or the total')
     header_rows = table.find_all('tr')
     title = text_of(header_rows[0])
-    match = re.search(r'截至賽事日:\s*(\d{2})/(\d{2})/(\d{4})', title)
+    match = re.search(r'截至賽事日:\s*(\d{1,2})/(\d{1,2})/(\d{4})', title)
     if not match or ('騎師大熱' if role == 'jockey' else '練馬師大熱') not in title:
         raise IdentityError('favourite as-of date or title missing')
     as_of = date(int(match.group(3)), int(match.group(2)), int(match.group(1))).isoformat()
@@ -753,7 +753,7 @@ def parse_allowance(raw: bytes, today: date, digest: str, scraped_at: str) -> li
         raise IdentityError('allowance page has no table')
     header_rows = table.find_all('tr')
     title = ' '.join(cells(header_rows[0]))
-    match = re.search(r'截至賽事日:\s*(\d{2})/(\d{2})/(\d{4})', title)
+    match = re.search(r'截至賽事日:\s*(\d{1,2})/(\d{1,2})/(\d{4})', title)
     if not match or '本地騎師讓磅' not in soup.get_text(' ', strip=True):
         raise IdentityError('allowance as-of date missing')
     as_of = date(int(match.group(3)), int(match.group(2)), int(match.group(1))).isoformat()
