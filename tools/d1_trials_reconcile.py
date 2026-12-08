@@ -30,6 +30,11 @@ def rows_of(p):
 def norm(v):
     return "" if v is None else str(v).strip()
 
+def horse_code(v):
+    # D1 trial_runners.horse_id 經 push-delta 加咗 horse_ 前綴（horses.id 外鍵），CSV 係裸馬號。
+    v = norm(v)
+    return v[6:] if v.startswith("horse_") else v
+
 def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_dates=150, max_delete_ratio=0.5):
     verified = {}
     for r in sessions_csv:
@@ -64,7 +69,7 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
             del_run.append(r); reasons["orphan_runner"] += 1; continue
         if r["session_id"] in dead:
             del_run.append(r); continue
-        src = runners_csv.get((key, norm(r["horse_id"])))
+        src = runners_csv.get((key, horse_code(r["horse_id"])))
         if src is None:
             del_run.append(r); reasons["unknown_runner"] += 1; continue
         same = (norm(r.get("jockey_name")) == norm(src.get("jockey")) and
@@ -80,7 +85,7 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
     total = len(d1_sessions) + len(d1_runners)
     n = len(del_sess) + len(del_run)
     if total and n / total > max_delete_ratio:
-        raise ValueError(f"會刪走 {n}/{total} 行，超過上限 {max_delete_ratio:.0%}，拒絕")
+        raise ValueError(f"會刪走 {n}/{total} 行，超過上限 {max_delete_ratio:.0%}，拒絕；原因 {reasons}")
     return {"del_sessions": del_sess, "del_runners": del_run, "reasons": reasons,
             "mismatch_outside_window": mismatch_outside, "verified_dates": len(vdates),
             "unverified_dates": sorted({norm(s["trial_date"]) for s in del_sess if norm(s["trial_date"]) not in vdates})}
