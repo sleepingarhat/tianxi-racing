@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-08T12:16:33+00:00",
+  "generated_at": "2026-12-08T15:29:57+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "a91d8fe90b4ca921638eaff8cb402e0a9973bda0",
+  "git_head": "57227225d9c2ad8f15cc9edbfc839a540992bac8",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -175,7 +175,7 @@
   "integrity": {
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
-    "scan_date": "2026-12-07",
+    "scan_date": "2026-12-08",
     "overall_severity": "warn",
     "critical_gap_count": 0,
     "warn_gap_count": 1,
