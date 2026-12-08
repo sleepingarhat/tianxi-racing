@@ -300,3 +300,18 @@ WEDNESDAY 18 NOVEMBER 2026 RACE MEETING
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class UnpaddedStampTest(unittest.TestCase):
+    def test_single_digit_day_month_is_normalised(self):
+        from hkjc_wave5_visible import updated_stamp, dmy
+        self.assertEqual(updated_stamp('最後更新 : 7/12/2026 18:00'), '07/12/2026 18:00')
+        self.assertEqual(updated_stamp('最後更新 : 07/12/2026 18:00'), '07/12/2026 18:00')
+        self.assertEqual(dmy('7/1/2026', 'x'), '2026-01-07')
+
+    def test_impossible_stamp_still_fails_closed(self):
+        from hkjc_wave5_visible import updated_stamp, ParseMiss
+        for bad in ('最後更新 : 32/12/2026 18:00', '最後更新 : 7/12/2026 25:00', '最後更新 : 7-12-2026'):
+            with self.assertRaises(ParseMiss):
+                updated_stamp(bad)
+
