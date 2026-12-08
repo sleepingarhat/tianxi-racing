@@ -191,6 +191,20 @@ class Wave5Tests(unittest.TestCase):
         self.assertEqual([(row['horse_no'], row['is_reserve']) for row in debut], [(6, 0), (2, 1)])
         self.assertEqual(debut[1]['horse_name'], '川河靈駒')
 
+    def test_official_no_debutant_notice_is_an_empty_section(self):
+        # 2026-12-09 workbook: 「此賽馬日沒有初出馬」 under the debutant header.
+        rows = self.combo_with_debut(['此賽馬日沒有初出馬', '', '', '', '', '', '', '', '', ''])
+        parsed = parse_combo_rows(rows, '2026-11-18', 'HV', 2, 'abc', SCRAPED)
+        self.assertEqual([row for row in parsed if row['section'] == 'debut'], [])
+        self.assertTrue(any(row['section'] == 'combo' for row in parsed))
+        with self.assertRaises(ParseMiss):
+            parse_combo_rows(self.combo_with_debut(), '2026-11-18', 'HV', 2, 'abc', SCRAPED)
+        with self.assertRaises(ParseMiss):
+            parse_combo_rows(self.combo_with_debut(
+                ['此賽馬日沒有初出馬', '', '', '', '', '', '', '', '', ''],
+                ['2', '6', '獅子精神', '', '自購馬', '', '徐雨石', '', '0', '0.07'],
+            ), '2026-11-18', 'HV', 2, 'abc', SCRAPED)
+
     def test_reserve_and_starter_sharing_a_number_fail_closed(self):
         rows = self.combo_with_debut(
             ['2', '2', '甲', '', '自購馬', '', '徐雨石', '', '0', '0'],
