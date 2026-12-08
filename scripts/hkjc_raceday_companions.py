@@ -203,7 +203,7 @@ def slash_date(value: date) -> str:
 
 
 def dmy_to_iso(text: str, label: str) -> str:
-    match = re.fullmatch(r'(\d{2})/(\d{2})/(\d{4})', (text or '').strip())
+    match = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', (text or '').strip())
     if not match:
         raise ParseMiss(f'{label} date {text!r} is not DD/MM/YYYY')
     try:
