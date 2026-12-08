@@ -226,8 +226,15 @@ jobs:
           if ! ls /tmp/d1-delta/trial_sessions-*.sql >/dev/null 2>&1; then
             echo "::notice::本輪冇試閘推送（schema guard 或冇新資料），唔做對帳"; exit 0
           fi
-          wrangler d1 execute tianxi-db --remote --json --command="SELECT id, trial_date, venue, session_number FROM trial_sessions" > /tmp/trials-reconcile/d1_sessions.json
-          wrangler d1 execute tianxi-db --remote --json --command="SELECT id, session_id, horse_id, jockey_name, time_text, lbw, gear, comment FROM trial_runners" > /tmp/trials-reconcile/d1_runners.json
+          dump() {  # D1 間中回 internal error（7500）；讀取可安全重試
+            for try in 1 2 3 4; do
+              if wrangler d1 execute tianxi-db --remote --json --command="$1" > "$2" 2>/tmp/dump.err; then return 0; fi
+              tail -3 /tmp/dump.err; sleep $((15 * try))
+            done
+            return 1
+          }
+          dump "SELECT id, trial_date, venue, session_number FROM trial_sessions" /tmp/trials-reconcile/d1_sessions.json
+          dump "SELECT id, session_id, horse_id, jockey_name, time_text, lbw, gear, comment FROM trial_runners" /tmp/trials-reconcile/d1_runners.json
           python3 tianxi-database/tools/d1_trials_reconcile.py \
             --sessions-csv tianxi-database/trials/trial_sessions.csv \
             --results-csv tianxi-database/trials/trial_results.csv \
@@ -235,7 +242,10 @@ jobs:
             --d1-runners /tmp/trials-reconcile/d1_runners.json \
             --trials-since "$TRIALS_SINCE" --out-dir /tmp/trials-reconcile
           if [ -s /tmp/trials-reconcile/trials_reconcile.sql ]; then
-            wrangler d1 execute tianxi-db --remote --file=/tmp/trials-reconcile/trials_reconcile.sql
+            ok=0; for try in 1 2 3; do  # DELETE 以 id 指定，重跑冪等
+              if wrangler d1 execute tianxi-db --remote --file=/tmp/trials-reconcile/trials_reconcile.sql; then ok=1; break; fi
+              sleep $((20 * try)); done
+            [ "$ok" -eq 1 ] || exit 1
           else
             echo "D1 試閘紀錄同正本一致，冇需要清理"
           fi
