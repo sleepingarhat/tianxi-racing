@@ -48,7 +48,7 @@ RACE_LINK = re.compile(
     r"(?P<name>.+?)(?:\s+\(評分\s+(?P<rating>\d+\s*-\s*\d+)\))?$"
 )
 HORSE_ID = re.compile(r"horseid=HK_\d{4}_([A-Z]\d+)", re.I)
-DATE_LINE = re.compile(r"賽事日期:\s*(\d{2})/(\d{2})/(\d{4})\s*(沙田|跑馬地)")
+DATE_LINE = re.compile(r"賽事日期:\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*(沙田|跑馬地)")
 HEADER_LABELS = ("賽事班次", "評分幅度", "途程", "組別", "賽道")
 
 
