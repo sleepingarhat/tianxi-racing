@@ -213,6 +213,42 @@ jobs:
             fi
           done
 
+      - name: Reconcile barrier trials in D1 against verified CSV
+        # 只加唔刪會令假日期／矛盾紀錄殘留：以已核實 CSV 為正本，推送前清走 D1 多出或不一致嘅試閘行，
+        # 隨後推送即補返正本。正本太少或會刪過多即 fail-closed；刪除前備份做 artifact。
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          TRIALS_SINCE: ${{ steps.resolve.outputs.trials_since }}
+        run: |
+          set -eu
+          mkdir -p /tmp/trials-reconcile
+          if ! ls /tmp/d1-delta/trial_sessions-*.sql >/dev/null 2>&1; then
+            echo "::notice::本輪冇試閘推送（schema guard 或冇新資料），唔做對帳"; exit 0
+          fi
+          wrangler d1 execute tianxi-db --remote --json --command="SELECT id, trial_date, venue, session_number FROM trial_sessions" > /tmp/trials-reconcile/d1_sessions.json
+          wrangler d1 execute tianxi-db --remote --json --command="SELECT id, session_id, horse_id, jockey_name, time_text, lbw, gear, comment FROM trial_runners" > /tmp/trials-reconcile/d1_runners.json
+          python3 tianxi-database/tools/d1_trials_reconcile.py \
+            --sessions-csv tianxi-database/trials/trial_sessions.csv \
+            --results-csv tianxi-database/trials/trial_results.csv \
+            --d1-sessions /tmp/trials-reconcile/d1_sessions.json \
+            --d1-runners /tmp/trials-reconcile/d1_runners.json \
+            --trials-since "$TRIALS_SINCE" --out-dir /tmp/trials-reconcile
+          if [ -s /tmp/trials-reconcile/trials_reconcile.sql ]; then
+            wrangler d1 execute tianxi-db --remote --file=/tmp/trials-reconcile/trials_reconcile.sql
+          else
+            echo "D1 試閘紀錄同正本一致，冇需要清理"
+          fi
+
+      - name: Upload trial reconcile backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trials-reconcile-${{ github.run_id }}
+          path: /tmp/trials-reconcile/trials_*
+          if-no-files-found: ignore
+          retention-days: 90
+
       - name: Push Pool A delta to D1
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
