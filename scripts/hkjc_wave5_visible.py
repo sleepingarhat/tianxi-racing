@@ -564,6 +564,9 @@ def updated_stamp(text: str) -> str:
     return stamp
 
 
+NO_DEBUTANT_NOTICE = '此賽馬日沒有初出馬'
+
+
 def parse_combo_rows(rows: list[list[str]], meeting_date: str, venue: str, race_count: int, digest: str, scraped_at: str) -> list[dict]:
     if not rows or not str(rows[0][0]).startswith('騎練配對成績'):
         raise ParseMiss('jockey-trainer workbook title changed')
@@ -630,8 +633,13 @@ def parse_combo_rows(rows: list[list[str]], meeting_date: str, venue: str, race_
     if [cell.strip() for cell in debut_header[:len(expected)]] != [cell.strip() for cell in expected]:
         raise ParseMiss('debutant header changed')
     debut_seen = set()
+    no_debut_notice = False
     for row in rows[debut_at + 2:]:
         if not row or not str(row[0]).strip() or str(row[0]).startswith('最後更新'):
+            continue
+        if str(row[0]).strip() == NO_DEBUTANT_NOTICE and not any(str(c).strip() for c in row[1:9]):
+            # HKJC's explicit statement that this meeting has no debutants.
+            no_debut_notice = True
             continue
         number = re.fullmatch(r'(R)?(\d+)', str(row[1]).strip())
         if not re.fullmatch(r'\d+', str(row[0]).strip()) or not number:
@@ -657,7 +665,10 @@ def parse_combo_rows(rows: list[list[str]], meeting_date: str, venue: str, race_
             'place_rate': rate_text(row[9], 'debut place rate'), 'as_of_text': stamps[0],
             'not_race_result': 1, 'source_sha256': digest, 'scraped_at': scraped_at,
         })
-    if not any(row['section'] == 'debut' for row in out):
+    has_debut = any(row['section'] == 'debut' for row in out)
+    if no_debut_notice and has_debut:
+        raise ParseMiss('debutant section lists horses and the no-debutant notice')
+    if not has_debut and not no_debut_notice:
         raise ParseMiss('debutant section has a header and no horses')
     return out
 
