@@ -32,7 +32,7 @@ def test_thin_source_refused():
 
 def test_mass_delete_refused():
     fake = [dict(good_s, id=str(i), trial_date="2025-01-0%d" % (i % 9 + 1)) for i in range(5)]
-    with pytest.raises(ValueError): m.plan(S, R, [good_s] + fake, [good_r], "2026-01-01", min_dates=1)
+    assert m.plan(S, R, [good_s] + fake, [good_r], "2026-01-01", min_dates=1)["refused"]
 
 def test_prefixed_horse_id_matches():
     p = run([good_s], [dict(good_r, horse_id="horse_H1")]); assert not p["del_runners"]

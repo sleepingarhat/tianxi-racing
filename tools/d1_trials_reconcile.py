@@ -58,20 +58,20 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
         key = (norm(s["trial_date"]), norm(s["venue"]), norm(s["session_number"]))
         sess_by_id[s["id"]] = key
         if key[0] not in vdates:
-            del_sess.append(s); reasons["unverified_date"] += 1
+            del_sess.append(dict(s, _reason="unverified_date")); reasons["unverified_date"] += 1
         elif key not in verified:
-            del_sess.append(s); reasons["unknown_group"] += 1
+            del_sess.append(dict(s, _reason="unknown_group")); reasons["unknown_group"] += 1
     dead = {s["id"] for s in del_sess}
     del_run, mismatch_outside = [], 0
     for r in d1_runners:
         key = sess_by_id.get(r["session_id"])
         if key is None:
-            del_run.append(r); reasons["orphan_runner"] += 1; continue
+            del_run.append(dict(r, _reason="orphan_runner")); reasons["orphan_runner"] += 1; continue
         if r["session_id"] in dead:
-            del_run.append(r); continue
+            del_run.append(dict(r, _reason="session_removed")); continue
         src = runners_csv.get((key, horse_code(r["horse_id"])))
         if src is None:
-            del_run.append(r); reasons["unknown_runner"] += 1; continue
+            del_run.append(dict(r, _reason="unknown_runner")); reasons["unknown_runner"] += 1; continue
         same = (norm(r.get("jockey_name")) == norm(src.get("jockey")) and
                 norm(r.get("time_text")) == norm(src.get("finish_time")) and
                 norm(r.get("lbw")) == norm(src.get("lbw")) and
@@ -79,14 +79,15 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
                 norm(r.get("comment")) == norm(src.get("commentary")))
         if not same:
             if key[0] >= trials_since:
-                del_run.append(r); reasons["content_mismatch"] += 1
+                del_run.append(dict(r, _reason="content_mismatch")); reasons["content_mismatch"] += 1
             else:
                 mismatch_outside += 1
     total = len(d1_sessions) + len(d1_runners)
     n = len(del_sess) + len(del_run)
+    refused = None
     if total and n / total > max_delete_ratio:
-        raise ValueError(f"會刪走 {n}/{total} 行，超過上限 {max_delete_ratio:.0%}，拒絕；原因 {reasons}")
-    return {"del_sessions": del_sess, "del_runners": del_run, "reasons": reasons,
+        refused = f"會刪走 {n}/{total} 行，超過上限 {max_delete_ratio:.0%}，拒絕；原因 {reasons}"
+    return {"refused": refused, "del_sessions": del_sess, "del_runners": del_run, "reasons": reasons,
             "mismatch_outside_window": mismatch_outside, "verified_dates": len(vdates),
             "unverified_dates": sorted({norm(s["trial_date"]) for s in del_sess if norm(s["trial_date"]) not in vdates})}
 
@@ -103,6 +104,10 @@ def main():
         p = plan(read_csv(o.sessions_csv), read_csv(o.results_csv), rows_of(o.d1_sessions), rows_of(o.d1_runners), o.trials_since)
     except ValueError as e:
         print(f"::error::試閘對帳拒絕：{e}"); sys.exit(2)
+    if p["refused"]:
+        json.dump({"refused": p["refused"], "sessions": p["del_sessions"], "runners": [r for r in p["del_runners"] if r["_reason"] != "session_removed"]},
+                  open(f"{o.out_dir}/trials_refused_sample.json", "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"::error::試閘對帳拒絕：{p['refused']}"); sys.exit(2)
     json.dump({"sessions": p["del_sessions"], "runners": p["del_runners"]}, open(f"{o.out_dir}/trials_deleted_backup.json", "w", encoding="utf-8"), ensure_ascii=False)
     with open(f"{o.out_dir}/trials_reconcile.sql", "w", encoding="utf-8") as f:
         ids = [r["id"] for r in p["del_runners"]]
