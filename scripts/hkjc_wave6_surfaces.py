@@ -188,7 +188,7 @@ def blank(value: str | None) -> str | None:
 
 
 def dmy(value: str, label: str) -> str:
-    match = re.fullmatch(r'(\d{2})/(\d{2})/(\d{4})', (value or '').strip())
+    match = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', (value or '').strip())
     if not match:
         raise ParseMiss(f'{label} {value!r} is not DD/MM/YYYY')
     try:
