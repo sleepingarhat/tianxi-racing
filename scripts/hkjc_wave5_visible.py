@@ -176,7 +176,7 @@ def passed_on(value: str | None) -> str | None:
 
 
 def dmy(value: str, label: str) -> str:
-    match = re.fullmatch(r'(\d{2})/(\d{2})/(\d{4})', (value or '').strip())
+    match = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', (value or '').strip())
     if not match:
         raise ParseMiss(f'{label} {value!r} is not DD/MM/YYYY')
     try:
@@ -461,7 +461,7 @@ def parse_odds(payload: dict, pool: str, digest: str, scraped_at: str) -> list[d
     data = payload.get('data') if isinstance(payload, dict) else None
     if not isinstance(data, dict):
         raise ParseMiss('odds chart has no data')
-    updated = re.fullmatch(r'(\d{2})/(\d{2})/(\d{4}) (\d{2}):(\d{2})', str(data.get('UpdateTime') or ''))
+    updated = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2})', str(data.get('UpdateTime') or ''))
     if not updated:
         raise ParseMiss('odds chart update time is missing')
     try:
@@ -552,11 +552,16 @@ def sheet_rows(raw: bytes) -> list[list[str]]:
 
 
 def updated_stamp(text: str) -> str:
-    match = re.fullmatch(r'最後更新\s*:\s*(\d{2}/\d{2}/\d{4} \d{2}:\d{2})', text.strip())
+    # HKJC drops leading zeros on some days (e.g. 7/12/2026); normalise to DD/MM/YYYY HH:MM.
+    match = re.fullmatch(r'最後更新\s*:\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2})', text.strip())
     if not match:
         raise ParseMiss(f'workbook update {text!r} is not official')
-    dmy(match.group(1)[:10], 'workbook update')
-    return match.group(1)
+    d, m, y, hh, mm = match.groups()
+    stamp = f'{int(d):02d}/{int(m):02d}/{y} {int(hh):02d}:{mm}'
+    if int(hh) > 23:
+        raise ParseMiss(f'workbook update {text!r} is not a clock time')
+    dmy(stamp[:10], 'workbook update')
+    return stamp
 
 
 def parse_combo_rows(rows: list[list[str]], meeting_date: str, venue: str, race_count: int, digest: str, scraped_at: str) -> list[dict]:
