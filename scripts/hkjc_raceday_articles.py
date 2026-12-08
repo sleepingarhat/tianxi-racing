@@ -45,7 +45,7 @@ LASTRUN_HEADER = (
 PUSH = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
 TEXT_CHUNK = re.compile(rb'(?:^|\n)([0-9a-f]+):T([0-9a-f]+),')
 DMY = re.compile(r'^(\d{2})/(\d{2})/(\d{2}|\d{4})$')
-STAMP = re.compile(r'^(\d{2})/(\d{2})/(\d{4}) (\d{2}):(\d{2})$')
+STAMP = re.compile(r'^(\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2})$')
 LAST_RACE = re.compile(r'^(\d{1,2}) \((\d{1,3})\)$')
 
 FOCUS_COLUMNS = [
