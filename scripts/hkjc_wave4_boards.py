@@ -47,7 +47,7 @@ LEGACY_BRAND = re.compile(r'^C[A-Z]\d{3}$')
 # Status labels the official profile page prints after the number.
 PROFILE_STATUS = r'(?:已退役|已取消登記)'
 ISO_DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
-SLASH_DATE = re.compile(r'^(\d{2})/(\d{2})/(\d{4})$')
+SLASH_DATE = re.compile(r'^(\d{1,2})/(\d{1,2})/(\d{4})$')
 VENUE_NAME = {'沙田': 'ST', '跑馬地': 'HV', '從化': 'CH'}
 TRACK_NAME = {'草地', '全天候'}
 MOVE_PLACE = {'香港', '從化', ''}
