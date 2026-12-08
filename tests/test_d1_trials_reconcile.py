@@ -12,10 +12,10 @@ def test_clean_keeps_all():
     p = run([good_s], [good_r]); assert not p["del_sessions"] and not p["del_runners"]
 
 def test_fake_date_removed_with_runners():
-    fake = {"id": "f", "trial_date": "2025-03-01", "venue": "沙田", "session_number": 1}
+    fake = {"id": "f", "trial_date": "2026-12-08", "venue": "沙田", "session_number": 1}
     p = run([good_s, fake], [good_r, dict(good_r, id="rf", session_id="f")])
     assert [s["id"] for s in p["del_sessions"]] == ["f"] and [r["id"] for r in p["del_runners"]] == ["rf"]
-    assert p["unverified_dates"] == ["2025-03-01"]
+    assert p["unverified_dates"] == ["2026-12-08"]
 
 def test_unknown_group_and_runner_removed():
     g2 = dict(good_s, id="b", session_number=2)
@@ -31,8 +31,13 @@ def test_thin_source_refused():
     with pytest.raises(ValueError): m.plan(S, R, [good_s], [good_r], "2026-01-01")
 
 def test_mass_delete_refused():
-    fake = [dict(good_s, id=str(i), trial_date="2025-01-0%d" % (i % 9 + 1)) for i in range(5)]
+    fake = [dict(good_s, id=str(i), trial_date="2026-12-1%d" % i) for i in range(5)]
     assert m.plan(S, R, [good_s] + fake, [good_r], "2026-01-01", min_dates=1)["refused"]
 
 def test_prefixed_horse_id_matches():
     p = run([good_s], [dict(good_r, horse_id="horse_H1")]); assert not p["del_runners"]
+
+def test_before_coverage_kept_and_reported():
+    old = dict(good_s, id="o", trial_date="2025-03-01")
+    p = run([good_s, old], [good_r, dict(good_r, id="ro", session_id="o", horse_id="horse_X")])
+    assert not p["del_sessions"] and not p["del_runners"] and p["kept_before_coverage"] == ["2025-03-01"]

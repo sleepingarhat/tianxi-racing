@@ -53,11 +53,15 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
             raise ValueError(f"正本馬匹行對唔上組別：{key}")
         runners_csv[(key, norm(r.get("horse_no")))] = r
 
+    first = min(vdates)  # 正本覆蓋起點之前嘅日期無從核實：保留並報告，唔當假紀錄刪
+    before_coverage = set()
     sess_by_id, del_sess, reasons = {}, [], {"unverified_date": 0, "unknown_group": 0, "unknown_runner": 0, "content_mismatch": 0, "orphan_runner": 0}
     for s in d1_sessions:
         key = (norm(s["trial_date"]), norm(s["venue"]), norm(s["session_number"]))
         sess_by_id[s["id"]] = key
-        if key[0] not in vdates:
+        if key[0] < first:
+            before_coverage.add(key[0])
+        elif key[0] not in vdates:
             del_sess.append(dict(s, _reason="unverified_date")); reasons["unverified_date"] += 1
         elif key not in verified:
             del_sess.append(dict(s, _reason="unknown_group")); reasons["unknown_group"] += 1
@@ -65,6 +69,8 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
     del_run, mismatch_outside = [], 0
     for r in d1_runners:
         key = sess_by_id.get(r["session_id"])
+        if key is not None and key[0] < first:
+            continue
         if key is None:
             del_run.append(dict(r, _reason="orphan_runner")); reasons["orphan_runner"] += 1; continue
         if r["session_id"] in dead:
@@ -88,7 +94,7 @@ def plan(sessions_csv, results_csv, d1_sessions, d1_runners, trials_since, min_d
     if total and n / total > max_delete_ratio:
         refused = f"會刪走 {n}/{total} 行，超過上限 {max_delete_ratio:.0%}，拒絕；原因 {reasons}"
     return {"refused": refused, "del_sessions": del_sess, "del_runners": del_run, "reasons": reasons,
-            "mismatch_outside_window": mismatch_outside, "verified_dates": len(vdates),
+            "mismatch_outside_window": mismatch_outside, "kept_before_coverage": sorted(before_coverage), "coverage_start": first, "verified_dates": len(vdates),
             "unverified_dates": sorted({norm(s["trial_date"]) for s in del_sess if norm(s["trial_date"]) not in vdates})}
 
 def q(s):
@@ -117,7 +123,7 @@ def main():
         for i in range(0, len(sids), 200):
             f.write("DELETE FROM trial_runners WHERE session_id IN (" + ",".join(map(q, sids[i:i+200])) + ");\n")
             f.write("DELETE FROM trial_sessions WHERE id IN (" + ",".join(map(q, sids[i:i+200])) + ");\n")
-    summary = {k: p[k] for k in ("reasons", "mismatch_outside_window", "verified_dates", "unverified_dates")}
+    summary = {k: p[k] for k in ("reasons", "mismatch_outside_window", "verified_dates", "unverified_dates", "kept_before_coverage", "coverage_start")}
     summary.update(delete_sessions=len(p["del_sessions"]), delete_runners=len(p["del_runners"]))
     json.dump(summary, open(f"{o.out_dir}/trials_reconcile_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(summary, ensure_ascii=False)[:4000])
