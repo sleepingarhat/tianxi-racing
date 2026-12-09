@@ -192,3 +192,7 @@
 {"rows": 140, "scraped_at": "2026-12-09T07:44:47+00:00", "sha256": "c4495dd067c0abf3c18eb4b8acbcdfd37037cd70038439ff3d3a5398d8b06912", "surface": "horse-news"}
 {"rows": 103, "scraped_at": "2026-12-09T07:44:47+00:00", "sha256": "288448536e2ee85bb9b794367fc609eae60de725aa0bc7e44befd4e8f3a53bad", "surface": "import"}
 {"rows": 1259, "scraped_at": "2026-12-09T07:44:47+00:00", "sha256": "7a5c4d0b981eeae458cc4b4b5e73ee60172ecdb8852b05610ab8a4b6fbb4ff51", "surface": "racecard"}
+{"rows": 2, "scraped_at": "2026-12-09T23:36:00+00:00", "sha256": "ab89f75fbd678356bb324e0cd61c1a5e9fddc1ebcf72fd7f5ffe19afb90ff22c", "surface": "stats"}
+{"rows": 140, "scraped_at": "2026-12-09T23:36:00+00:00", "sha256": "504e3937ef24f6c32da94e0b52e6876fd34fa9a36954411159f71a3279fa7b3a", "surface": "horse-news"}
+{"rows": 103, "scraped_at": "2026-12-09T23:36:00+00:00", "sha256": "cd0518d65b1bc61f8883b067592bce5590a15bf7d274800fb9324a68cbb08bec", "surface": "import"}
+{"rows": 1259, "scraped_at": "2026-12-09T23:36:00+00:00", "sha256": "62a2fed3d6e08c44835fce71f02210b1ddabfb066e39edf1e6c261988f824dd3", "surface": "racecard"}
