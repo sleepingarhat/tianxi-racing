@@ -70,12 +70,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Resolve matched Chrome for Testing version
+        id: cft1
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          v=$(curl -fsSL --retry 3 https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["channels"]["Stable"]["version"])')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Setup Chrome
         id: chrome
         if: steps.guard.outputs.run == 'true'
         uses: browser-actions/setup-chrome@v1
         with:
-          chrome-version: stable
+          chrome-version: ${{ steps.cft1.outputs.version }}
           install-chromedriver: true
 
       - name: Export browser paths
@@ -83,6 +89,8 @@ jobs:
         run: |
           echo "CHROMIUM_PATH=${{ steps.chrome.outputs.chrome-path }}" >> $GITHUB_ENV
           echo "CHROMEDRIVER_PATH=${{ steps.chrome.outputs.chromedriver-path }}" >> $GITHUB_ENV
+          cv=$("${{ steps.chrome.outputs.chrome-path }}" --version | grep -oE "[0-9]+" | head -1); dv=$("${{ steps.chrome.outputs.chromedriver-path }}" --version | grep -oE "[0-9]+" | head -1)
+          [ "$cv" = "$dv" ] || { echo "::error::Chrome $cv / ChromeDriver $dv major mismatch"; exit 1; }
 
       - name: Install Python deps
         if: steps.guard.outputs.run == 'true'
