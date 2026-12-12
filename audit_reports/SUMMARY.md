@@ -1,6 +1,6 @@
 # Data Integrity Audit · 2026-12-12
 
-**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 2
+**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 1
 
 **Recommendation:** `monitor_no_block`
 
@@ -17,4 +17,4 @@
 | trainer_profiles | 🟢 ok | 24 | 24 | 0 | 0 | 0 | total trainer profiles: 68 |
 | trainer_records | 🟢 ok | 68 | 68 | 0 | 0 | 0 |  |
 | trial_results | 🟢 ok | 1 | 1 | 0 | 0 | 0 | trial rows: 11131 |
-| entries_upcoming | 🟡 warn | 2 | 0 | 2 | 0 | 0 | 2 upcoming race days lack entries file |
+| entries_upcoming | 🟡 warn | 2 | 1 | 1 | 0 | 0 | 1 upcoming race days lack entries file |
