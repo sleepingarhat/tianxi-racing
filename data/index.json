@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T03:16:32+00:00",
+  "generated_at": "2026-12-12T19:38:59+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "e1fafd3104463a8c22bdebbedf8d5670e685f701",
+  "git_head": "f814deae86a906b22dc5ff8e77f81aa9f27e24fb",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -145,8 +145,8 @@
       "format": "txt",
       "path_template": "entries/entries_{date}.txt",
       "today_pointer": "entries/today_entries.txt",
-      "count": 41,
-      "latest": "entries_2026-12-09.txt",
+      "count": 42,
+      "latest": "entries_2026-12-13.txt",
       "note": "TXT (not CSV); space-delimited; race_number=0 means meeting-level batch"
     },
     "news": {
@@ -178,7 +178,7 @@
     "scan_date": "2026-12-12",
     "overall_severity": "warn",
     "critical_gap_count": 0,
-    "warn_gap_count": 2,
+    "warn_gap_count": 1,
     "recommendation": "monitor_no_block"
   },
   "policy": {
