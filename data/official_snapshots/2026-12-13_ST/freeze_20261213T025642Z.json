@@ -1,0 +1,200 @@
+{
+  "captured_at": "2026-12-13T02:56:42.000Z",
+  "card_status": null,
+  "completeness": "complete",
+  "content_sha256": "fd3baf244be4b532c20d1345a927f5753c266d49fe4324e0d0fea875b8a7a5d8",
+  "created_at": "2026-12-13T02:56:42.000Z",
+  "first_post_at": "2026-12-13T12:25:00+08:00",
+  "gaps": [],
+  "last_post_at": "2026-12-13T10:10:00.000Z",
+  "lock_at": "2026-12-13T02:55:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-13T12:25:00+08:00",
+      "lockAt": "2026-12-13T02:55:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-13T12:25:00+08:00",
+      "lockAt": "2026-12-13T02:55:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-13",
+  "snapshot_id": "2521f7f90bee795a04f158c7938b740a515646bde4fd796e2206c718c0e4975c",
+  "snapshot_kind": "freeze",
+  "source_commit": "821ade66bc0ce7468636732c8c2a0fe80170473b",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-13T03:22:14.472Z",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/entries_upcoming.csv",
+      "row_count": 131,
+      "source_sha256": "4e4e00fae6b49ba1b56a6a98b1af2128a6c65b01b9c6f2b50871e530238540b9",
+      "status": "present",
+      "surface": "entries_upcoming"
+    },
+    {
+      "captured_at": "2026-12-13T02:57:02+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_racecard_runner.csv",
+      "row_count": 143,
+      "source_sha256": "6ad9000551c0b2b63e023ded6d9284a21a362576f54454ec8be90a530375c645",
+      "status": "present",
+      "surface": "official_racecard_runner"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:48+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_ove_record.csv",
+      "row_count": 13,
+      "source_sha256": "aef4c733ee84fe0d0570133cff163bd9144bce07b943cc44ccb6a8ea55b53a68",
+      "status": "present",
+      "surface": "official_ove_record"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:48+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_ove_database.csv",
+      "row_count": 829,
+      "source_sha256": "1f6b5b14757797c84dd4c80e08775f85aa5b4ba83e27fb6859e500c61f34b953",
+      "status": "present",
+      "surface": "official_ove_database"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:52+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_conghua_movement.csv",
+      "row_count": 46,
+      "source_sha256": "27a499f79a4af30f430d0e9e28cfdef19c0260d75cf80e5bdb9e756bf67295e3",
+      "status": "present",
+      "surface": "official_conghua_movement"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:51+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_jt_combo.csv",
+      "row_count": 140,
+      "source_sha256": "782874ea1cfc78494787cde752208a0d503d776719b84f14944369f9be4bd574",
+      "status": "present",
+      "surface": "official_jt_combo"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:52+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_fwb_declared.csv",
+      "row_count": 19,
+      "source_sha256": "1c69e288a519b9018763d7dfb446097c0610d8d4d512b1b6b9a1883e83a680c3",
+      "status": "present",
+      "surface": "official_fwb_declared"
+    },
+    {
+      "captured_at": "2026-12-13T02:57:02+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_horse_rating.csv",
+      "row_count": 1528,
+      "source_sha256": "9f86142b47740fb6ec750ee434f0810fca5e3f6b3c2dba8050ec4ad3dc05f916",
+      "status": "present",
+      "surface": "official_horse_rating"
+    },
+    {
+      "captured_at": "2026-12-13T03:04:01+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_horse_directory.csv",
+      "row_count": 5772,
+      "source_sha256": "50804fb95919f6491049dc84a47dec17abc1dc580747763d98aef7ab46a3a18e",
+      "status": "present",
+      "surface": "official_horse_directory"
+    },
+    {
+      "captured_at": "2026-12-13T03:04:01+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_person_season.csv",
+      "row_count": 92,
+      "source_sha256": "bd253f9eb99d3bfdd1c4d03d985798818c73ffc34846bb15362b0a0f9254dd61",
+      "status": "present",
+      "surface": "official_person_season"
+    },
+    {
+      "captured_at": "2026-12-13T03:04:01+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_person_winstat.csv",
+      "row_count": 2024,
+      "source_sha256": "e54ec34145ae677b36a3bc73fdaf19444c64e8b5f0a589278af93b701416e512",
+      "status": "present",
+      "surface": "official_person_winstat"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_same_sire.csv",
+      "row_count": 8484,
+      "source_sha256": "7cdda92006ce24cf022d43e613c1bd0c7e907f46e397b1096d1dc9e0b0c22b9e",
+      "status": "present",
+      "surface": "official_same_sire"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_same_sire_page.csv",
+      "row_count": 926,
+      "source_sha256": "3c76bd507e5e905af687abe551c1a879b057241836f7aed9c88a1e2328f77a60",
+      "status": "present",
+      "surface": "official_same_sire_page"
+    },
+    {
+      "captured_at": "2026-12-13T02:56:49+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_ppo_performance.csv",
+      "row_count": 1290,
+      "source_sha256": "ca73ec96a5702eca16fd1f886564c8bf68184867d5ac69a943aa3c1ad466ea80",
+      "status": "present",
+      "surface": "official_ppo_performance"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_wind_meeting.csv",
+      "row_count": 1,
+      "source_sha256": "e584347e915bb120b204eb08c22fe0016c8cfadd3f661446e9228e1efc2ee7ef",
+      "status": "present",
+      "surface": "official_wind_meeting"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_wind_going.csv",
+      "row_count": 10,
+      "source_sha256": "e584347e915bb120b204eb08c22fe0016c8cfadd3f661446e9228e1efc2ee7ef",
+      "status": "present",
+      "surface": "official_wind_going"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_wind_station.csv",
+      "row_count": 2,
+      "source_sha256": "e584347e915bb120b204eb08c22fe0016c8cfadd3f661446e9228e1efc2ee7ef",
+      "status": "present",
+      "surface": "official_wind_station"
+    },
+    {
+      "captured_at": "2026-12-13T03:22:08+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/freeze_20261213T025642Z/official_wind_section.csv",
+      "row_count": 8,
+      "source_sha256": "e584347e915bb120b204eb08c22fe0016c8cfadd3f661446e9228e1efc2ee7ef",
+      "status": "present",
+      "surface": "official_wind_section"
+    },
+    {
+      "captured_at": null,
+      "gap_reason": null,
+      "repo_path": null,
+      "row_count": 1,
+      "source_sha256": null,
+      "status": "present",
+      "surface": "official_wind_probe"
+    }
+  ],
+  "venue": "ST"
+}
