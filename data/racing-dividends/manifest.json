@@ -2271,6 +2271,14 @@
       "date": "2026-12-13",
       "kind": "racing-dividends",
       "venue": "ST"
+    },
+    {
+      "path": "data/racing-dividends/2026-12-13/ST-1ced48ddfb53043c1ca0e740b3611d38ac3eb48e0d0f44372f000ff1e72bdbfe.html",
+      "sha256": "1ced48ddfb53043c1ca0e740b3611d38ac3eb48e0d0f44372f000ff1e72bdbfe",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/resultsall?RaceDate=2026/12/13",
+      "date": "2026-12-13",
+      "kind": "racing-dividends",
+      "venue": "ST"
     }
   ]
 }
