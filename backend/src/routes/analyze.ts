@@ -252,6 +252,49 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
     ).run();
   }
 
+  let strategyPnlRefreshBusyUntil = 0;
+
+  // strategy-pnl uses a shorter retry than hitRateCacheNeedsBoxRecompute: a
+  // recent day whose dividends were not all fetched is retried after 20 min.
+  export function strategyPnlDayNeedsRefresh(cached: any, nowMs: number = Date.now()): boolean {
+    const s = cached && cached.summary;
+    if (!s) return false;
+    if (s.boxDivsFetched !== true) return true;
+    if (s.boxDivsComplete === true) return false;
+    const at = cached.cachedAt ? Date.parse(cached.cachedAt) : NaN;
+    return !isFinite(at) || (nowMs - at) > 20 * 60 * 1000;
+  }
+
+  // Latest ST/HV meeting with results and its result-row count. The aggregate
+  // stores this; a later read seeing a different value knows results arrived.
+  export async function latestStrategyResultMark(db: D1Database, from: string): Promise<{ date: string; rows: number } | null> {
+    try {
+      const row = await db.prepare(
+        "SELECT m.date AS date, COUNT(*) AS rows_n FROM race_meetings m JOIN races r ON r.meeting_id=m.id" +
+        " JOIN race_results rr ON rr.race_id=r.id WHERE m.date >= ? AND m.venue IN ('ST','HV') AND rr.finishing_position > 0" +
+        " GROUP BY m.date ORDER BY m.date DESC LIMIT 1",
+      ).bind(from).first<{ date: string; rows_n: number }>();
+      return row?.date ? { date: row.date, rows: Number(row.rows_n ?? 0) } : null;
+    } catch { return null; }
+  }
+
+  // Aggregate cache freshness. Besides the old UTC-day / 6h rule, the cache is
+  // stale when results arrived after it was built, or when it still had pending
+  // recent days and is older than 20 minutes.
+  export function strategyPnlAggregateStale(
+    parsed: any, today: string, nowMs: number, currentMark: { date: string; rows: number } | null,
+  ): boolean {
+    const genMs = parsed && parsed.generatedAt ? Date.parse(parsed.generatedAt) : NaN;
+    const ageMs = Number.isFinite(genMs) ? (nowMs - genMs) : Infinity;
+    if (!parsed || parsed.to !== today || ageMs > 6 * 3600 * 1000) return true;
+    if (Number(parsed.pendingRecent ?? parsed.pending ?? 0) > 0 && ageMs > 20 * 60 * 1000) return true;
+    if (currentMark) {
+      const m = parsed.latestResultMark;
+      if (!m || m.date !== currentMark.date || Number(m.rows) !== currentMark.rows) return true;
+    }
+    return false;
+  }
+
   // ── Shared strategy-pnl aggregation (GET handler + cron warm + admin) ──
   // Bulk-reads EVERY real-date hit-rate cache in range in ONE query (no
   // per-day round-trips), folds in every day that already has box payouts
@@ -321,8 +364,16 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
     for (const d of dayRows) {
       let cached: any = cacheMap.get(d.date) || null;
       let ok = !!(cached && cached.summary && cached.summary.boxDivsFetched === true);
-      if (!ok) {
-        const isRecent = d.date >= recentCutoff;
+      const isRecent = d.date >= recentCutoff;
+      // A recent day cache written mid-meeting (e.g. 7 of 10 races settled) has
+      // boxDivsFetched=true but is BEHIND the results now in D1, or still misses
+      // dividends. Refresh it like /hit-rate does, else the daily row freezes
+      // with missing races (2026-12-13: 7 vs 10 races, cost short by $1,590).
+      let staleDay = false;
+      if (ok && isRecent) {
+        staleDay = strategyPnlDayNeedsRefresh(cached) || await hitRateCacheBehindResults(db, d.date, cached);
+      }
+      if (!ok || staleDay) {
         if (isRecent && fillsUsed < FILL_BUDGET && (Date.now() - tStart) < FILL_DEADLINE_MS) {
           fillsUsed++;
           try {
@@ -331,6 +382,7 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
               await writeHitRateCache(db, d.date, engine, computed).catch(() => {});
               cached = computed;
               ok = !!(cached.summary && cached.summary.boxDivsFetched === true);
+              staleDay = false;
             }
           } catch (e) { /* leave unfilled */ }
         }
@@ -338,6 +390,9 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
           if (isRecent) pendingRecent++; else skippedMissingBoxData++;
           continue; // don't fold a day without box payouts into the line
         }
+        // Refresh not possible this run: keep the older day row, but report it
+        // as pending so the aggregate is recomputed again soon.
+        if (staleDay) pendingRecent++;
       }
       let dayCost = 0, dayPayout = 0, racesBet = 0;
       const dp: Record<string, { payout: number; wins: number }> = {
@@ -383,6 +438,7 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
       pending: pendingRecent,
       pendingRecent, skippedMissingBoxData,
       cacheComplete: pendingRecent === 0,
+      latestResultMark: await latestStrategyResultMark(db, from),
       generatedAt: new Date().toISOString(),
     };
     if (opts?.write !== false) {
@@ -4377,10 +4433,11 @@ analyzeRoutes.get('/factors', (c) => {
               ).bind(pnlKey, pnlEng).first<{ payload_json: string; computed_at: string }>();
               if (row?.payload_json) {
                 const parsed = JSON.parse(row.payload_json);
-                const genMs = parsed.generatedAt ? Date.parse(parsed.generatedAt) : (row.computed_at ? Date.parse(row.computed_at) : NaN);
-                const ageMs = Number.isFinite(genMs) ? (Date.now() - genMs) : Infinity;
-                const stale = parsed.to !== today || ageMs > 6 * 3600 * 1000;
-                if (stale) {
+                if (!parsed.generatedAt && row.computed_at) parsed.generatedAt = row.computed_at;
+                const mark = await latestStrategyResultMark(db, from);
+                const stale = strategyPnlAggregateStale(parsed, today, Date.now(), mark);
+                if (stale && Date.now() >= strategyPnlRefreshBusyUntil) {
+                  strategyPnlRefreshBusyUntil = Date.now() + 60 * 1000; // one bg refresh per isolate per minute
                   try {
                     c.executionCtx.waitUntil(
                       computeStrategyPnl(db, engine, { from, fillBudget: 2, deadlineMs: 15000 }).then(() => {}).catch(() => {}),
