@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-12-13T11:08:09.000Z",
+  "card_status": null,
+  "completeness": "partial",
+  "content_sha256": "a28f8c05a5bf52c0d59dfcffb1c5f1c99181c7fa04dbf0def3d5f13b01909eec",
+  "created_at": "2026-12-13T11:08:09.000Z",
+  "first_post_at": "2026-12-13T12:25:00+08:00",
+  "gaps": [],
+  "last_post_at": "2026-12-13T08:00:00.000Z",
+  "lock_at": "2026-12-13T02:55:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-13T12:25:00+08:00",
+      "lockAt": "2026-12-13T02:55:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-13T12:25:00+08:00",
+      "lockAt": "2026-12-13T02:55:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-13",
+  "snapshot_id": "49f0082a7401ba6b29a381db22f747c153be279cddec4c2260483dc0f378f922",
+  "snapshot_kind": "post_race",
+  "source_commit": "58743565b8085f73d341049662cbe544b7a91806",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-13T11:08:11+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/post_race_20261213T110809Z/official_results_all_runner.csv",
+      "row_count": 40,
+      "source_sha256": "e7890b82a61af5d619bdb868e146574aa3b8b2c2133933b70abb208c24bb7e22",
+      "status": "present",
+      "surface": "official_results_all_runner"
+    },
+    {
+      "captured_at": "2026-12-13T11:08:11+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/post_race_20261213T110809Z/official_results_all_dividend.csv",
+      "row_count": 165,
+      "source_sha256": "e7890b82a61af5d619bdb868e146574aa3b8b2c2133933b70abb208c24bb7e22",
+      "status": "present",
+      "surface": "official_results_all_dividend"
+    },
+    {
+      "captured_at": "2026-12-13T11:08:11+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-13_ST/post_race_20261213T110809Z/post_race_going.csv",
+      "row_count": 10,
+      "source_sha256": "ce60a8d6ca4bb2f88d0e572be9295a2fc439b156b2786e5adc1b84d19e64cdfa",
+      "status": "present",
+      "surface": "post_race_going"
+    }
+  ],
+  "venue": "ST"
+}
