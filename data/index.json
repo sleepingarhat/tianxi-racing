@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T16:16:30+00:00",
+  "generated_at": "2026-12-13T17:15:58+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "9b0d532271fd64d21f659fa87f8580270e3b1e67",
+  "git_head": "658210bb543be421aefef510c15913b66ef9872b",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -176,10 +176,10 @@
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
     "scan_date": "2026-12-13",
-    "overall_severity": "warn",
-    "critical_gap_count": 0,
-    "warn_gap_count": 7,
-    "recommendation": "monitor_no_block"
+    "overall_severity": "critical",
+    "critical_gap_count": 16,
+    "warn_gap_count": 48,
+    "recommendation": "gha_next_delta_will_fix"
   },
   "policy": {
     "odds_weighting": "disabled (beta=0 hardcoded in win-probability model)",
