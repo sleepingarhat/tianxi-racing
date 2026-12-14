@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-14T10:16:25+00:00",
+  "generated_at": "2026-12-14T20:15:59+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "9d3830ad37dcaa23e9c3d5acc01a6cd13a60b008",
+  "git_head": "6f1ce380264a011dc52f77db0f1e4ffa64fdbb1a",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -18,8 +18,8 @@
     "race_days": 965,
     "race_artefact_files": 4819,
     "fixtures_rows": 233,
-    "horse_form_files": 6246,
-    "horse_profile_rows": 6248,
+    "horse_form_files": 6271,
+    "horse_profile_rows": 6271,
     "jockey_record_files": 72,
     "jockey_profile_rows": 75,
     "trainer_profile_rows": 68,
@@ -90,12 +90,12 @@
     "horses": {
       "profiles": {
         "path": "horses/profiles/horse_profiles.csv",
-        "row_count": 6248
+        "row_count": 6271
       },
       "form_records": {
         "dir": "horses/form_records/",
         "path_template": "horses/form_records/form_{horse_id}.csv",
-        "count": 6246,
+        "count": 6271,
         "sample": [
           "form_A001.csv",
           "form_A002.csv",
@@ -145,8 +145,8 @@
       "format": "txt",
       "path_template": "entries/entries_{date}.txt",
       "today_pointer": "entries/today_entries.txt",
-      "count": 42,
-      "latest": "entries_2026-12-13.txt",
+      "count": 43,
+      "latest": "entries_2026-12-16.txt",
       "note": "TXT (not CSV); space-delimited; race_number=0 means meeting-level batch"
     },
     "news": {
@@ -177,8 +177,8 @@
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
     "scan_date": "2026-12-14",
     "overall_severity": "critical",
-    "critical_gap_count": 62,
-    "warn_gap_count": 2,
+    "critical_gap_count": 11,
+    "warn_gap_count": 1,
     "recommendation": "gha_next_delta_will_fix"
   },
   "policy": {
