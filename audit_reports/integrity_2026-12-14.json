@@ -1,0 +1,199 @@
+{
+  "scan_date": "2026-12-14",
+  "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
+  "overall_severity": "critical",
+  "critical_gap_count": 62,
+  "warn_gap_count": 2,
+  "recommendation": "gha_next_delta_will_fix",
+  "categories": {
+    "race_artefacts": {
+      "name": "race_artefacts",
+      "expected": 855,
+      "present": 855,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "Official cancellation notices verified: 2025-09-24, 2026-09-20"
+      ],
+      "severity": "ok"
+    },
+    "fixtures_cache": {
+      "name": "fixtures_cache",
+      "expected": 1,
+      "present": 233,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "total cached race days: 233"
+      ],
+      "severity": "ok"
+    },
+    "horse_profiles": {
+      "name": "horse_profiles",
+      "expected": 1256,
+      "present": 1233,
+      "missing": [
+        "K933",
+        "L383",
+        "M037",
+        "M125",
+        "M135",
+        "M901",
+        "M902",
+        "M903",
+        "M904",
+        "M905",
+        "M906",
+        "M907",
+        "M908",
+        "M909",
+        "M910",
+        "M911",
+        "M912",
+        "M913",
+        "M914",
+        "M915",
+        "M916",
+        "M917",
+        "M918"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "23 horses raced in last 180d have NO profile",
+        "total profiles in DB: 6248"
+      ],
+      "severity": "critical"
+    },
+    "horse_form_records": {
+      "name": "horse_form_records",
+      "expected": 1256,
+      "present": 1231,
+      "missing": [
+        "K933",
+        "L383",
+        "M037",
+        "M125",
+        "M135",
+        "M901",
+        "M902",
+        "M903",
+        "M904",
+        "M905",
+        "M906",
+        "M907",
+        "M908",
+        "M909",
+        "M910",
+        "M911",
+        "M912",
+        "M913",
+        "M914",
+        "M915",
+        "M916",
+        "M917",
+        "M918",
+        "M922",
+        "M923"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "25 recent-cohort horses have NO form_records file",
+        "total form_records files: 6246"
+      ],
+      "severity": "critical"
+    },
+    "jockey_profiles": {
+      "name": "jockey_profiles",
+      "expected": 44,
+      "present": 41,
+      "missing": [
+        "宋文赫",
+        "杜俊誠",
+        "范奕倫"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "3 jockeys raced recently but NO profile",
+        "total jockey profiles: 69"
+      ],
+      "severity": "critical"
+    },
+    "jockey_records": {
+      "name": "jockey_records",
+      "expected": 69,
+      "present": 69,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [],
+      "severity": "ok"
+    },
+    "trainer_profiles": {
+      "name": "trainer_profiles",
+      "expected": 48,
+      "present": 37,
+      "missing": [
+        "包紀耀",
+        "卓珍妮",
+        "安田翔伍",
+        "宋碩棠",
+        "尾關知人",
+        "梅田智之",
+        "福永祐一",
+        "蛯名正義",
+        "費伯華及費蕾詠",
+        "霍利達",
+        "韋嘉"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "11 trainers active recently but NO profile",
+        "total trainer profiles: 68"
+      ],
+      "severity": "critical"
+    },
+    "trainer_records": {
+      "name": "trainer_records",
+      "expected": 68,
+      "present": 68,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [],
+      "severity": "ok"
+    },
+    "trial_results": {
+      "name": "trial_results",
+      "expected": 1,
+      "present": 1,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "trial rows: 11131"
+      ],
+      "severity": "ok"
+    },
+    "entries_upcoming": {
+      "name": "entries_upcoming",
+      "expected": 2,
+      "present": 0,
+      "missing": [
+        "2026-12-16",
+        "2026-12-20"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "2 upcoming race days lack entries file"
+      ],
+      "severity": "warn"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "scan_date": "2026-12-13",
+  "scan_date": "2026-12-14",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
   "overall_severity": "critical",
-  "critical_gap_count": 16,
-  "warn_gap_count": 48,
+  "critical_gap_count": 62,
+  "warn_gap_count": 2,
   "recommendation": "gha_next_delta_will_fix",
   "categories": {
     "race_artefacts": {
@@ -34,9 +34,7 @@
       "name": "horse_profiles",
       "expected": 1256,
       "present": 1233,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "K933",
         "L383",
         "M037",
@@ -61,22 +59,19 @@
         "M917",
         "M918"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "23 debutants first ran on 2026-12-13 — profile pending tonight's Pool A (critical if still missing next scan)",
+        "23 horses raced in last 180d have NO profile",
         "total profiles in DB: 6248"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "horse_form_records": {
       "name": "horse_form_records",
       "expected": 1256,
       "present": 1231,
       "missing": [
-        "M922",
-        "M923"
-      ],
-      "stale": [],
-      "pending": [
         "K933",
         "L383",
         "M037",
@@ -99,11 +94,14 @@
         "M915",
         "M916",
         "M917",
-        "M918"
+        "M918",
+        "M922",
+        "M923"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "2 recent-cohort horses have NO form_records file",
-        "23 same-day debutants — form_records pending tonight's Pool A",
+        "25 recent-cohort horses have NO form_records file",
         "total form_records files: 6246"
       ],
       "severity": "critical"
@@ -184,8 +182,8 @@
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 3,
-      "present": 1,
+      "expected": 2,
+      "present": 0,
       "missing": [
         "2026-12-16",
         "2026-12-20"
