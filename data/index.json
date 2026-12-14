@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-14T06:16:25+00:00",
+  "generated_at": "2026-12-14T10:15:54+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "2c5af6351e0a47a895f79a8b62f0377db9f4b39f",
+  "git_head": "e9fae71b998d94d11ce21c28c14544f43b7a8f92",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -20,8 +20,8 @@
     "fixtures_rows": 233,
     "horse_form_files": 6246,
     "horse_profile_rows": 6248,
-    "jockey_record_files": 69,
-    "jockey_profile_rows": 72,
+    "jockey_record_files": 72,
+    "jockey_profile_rows": 75,
     "trainer_profile_rows": 68,
     "season_years": [
       2016,
@@ -106,12 +106,12 @@
     "jockeys": {
       "profiles": {
         "path": "jockeys/jockey_profiles.csv",
-        "row_count": 72
+        "row_count": 75
       },
       "records": {
         "dir": "jockeys/records/",
         "path_template": "jockeys/records/jockey_{code}.csv",
-        "count": 69,
+        "count": 72,
         "sample": [
           "jockey_AA.csv",
           "jockey_AVB.csv",
