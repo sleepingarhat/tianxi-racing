@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-14T01:16:27+00:00",
+  "generated_at": "2026-12-14T02:16:00+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "27551bc2c88b7996b02381cf44890316d6d2264b",
+  "git_head": "5c64549565c88a45356edc889b90b83e7944eef5",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
