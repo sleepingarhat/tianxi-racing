@@ -16,7 +16,7 @@
 | jockey_records | 🟢 ok | 72 | 72 | 0 | 0 | 0 |  |
 | trainer_profiles | 🔴 critical | 48 | 37 | 11 | 0 | 0 | 11 trainers active recently but NO profile; total trainer profiles: 68 |
 | trainer_records | 🟢 ok | 68 | 68 | 0 | 0 | 0 |  |
-| trial_results | 🟢 ok | 1 | 1 | 0 | 0 | 0 | trial rows: 11131 |
+| trial_results | 🟢 ok | 1 | 1 | 0 | 0 | 0 | trial rows: 11242 |
 | entries_upcoming | 🟡 warn | 2 | 1 | 1 | 0 | 0 | 1 upcoming race days lack entries file |
 
 ### 🔴 trainer_profiles — sample missing (first 20)
