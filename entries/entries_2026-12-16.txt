@@ -1,4 +1,4 @@
-# meeting=2026-12-16 racecourse=HV written=2026-12-14
+# meeting=2026-12-16 racecourse=HV written=2026-12-15
 G292
 G312
 H011
