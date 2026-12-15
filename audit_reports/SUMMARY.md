@@ -1,4 +1,4 @@
-# Data Integrity Audit · 2026-12-14
+# Data Integrity Audit · 2026-12-15
 
 **Overall:** 🔴 `critical`  ·  critical gaps: **11**  ·  warn gaps: 1
 
