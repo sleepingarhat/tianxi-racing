@@ -291,7 +291,10 @@ def save_bundle(dir_path: str, booster, model_version: str,
     meta = {
         'schema': BUNDLE_SCHEMA,
         'modelVersion': model_version,
-        'trainedOn': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
+        # HKT (UTC+8, no DST) date stamp: the 04:00 HKT retrain is still
+        # the previous UTC day, so a UTC stamp mislabels it as yesterday's.
+        'trainedOn': datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d'),
         'featCols': list(FEAT_COLS),
         'featureFingerprint': feature_semantics_fingerprint(),
         'tauLgb': float(tau_lgb),
