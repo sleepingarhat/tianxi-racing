@@ -291,7 +291,10 @@ def save_bundle(dir_path: str, booster, model_version: str,
     meta = {
         'schema': BUNDLE_SCHEMA,
         'modelVersion': model_version,
-        'trainedOn': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
+        # HKT (UTC+8, no DST) date stamp: the 04:00 HKT retrain is still
+        # the previous UTC day, so a UTC stamp mislabels it as yesterday's.
+        'trainedOn': datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d'),
         'featCols': list(FEAT_COLS),
         'featureFingerprint': feature_semantics_fingerprint(),
         'tauLgb': float(tau_lgb),
@@ -464,6 +467,15 @@ def main() -> int:
 
     if args.load_bundle:
         return run_carry(args)
+    # HKT date stamp for the training path: the workflow names the model
+    # with a UTC date, but the 04:00 HKT retrain is still the previous UTC
+    # day, which mislabels a fresh model as yesterday's. Normalize a
+    # date-suffixed version to today's HKT date. The carry path above is
+    # untouched: it keeps the bundle's own training date on purpose.
+    import datetime as _dt, re as _re
+    if _re.fullmatch(r'lgb-ensemble-\d{8}', args.model_version or ''):
+        args.model_version = 'lgb-ensemble-' + _dt.datetime.now(
+            _dt.timezone(_dt.timedelta(hours=8))).strftime('%Y%m%d')
     if not args.train:
         print('[predict] --train is required unless --load-bundle is given', flush=True)
         return 2
