@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-12-16T15:19:46.000Z",
+  "card_status": null,
+  "completeness": "partial",
+  "content_sha256": "ea1eeac0dbcf54730922c10d628e6a1c37088fd088c5eae37b208a2d75f5eeb5",
+  "created_at": "2026-12-16T15:19:46.000Z",
+  "first_post_at": "2026-12-16T18:40:00+08:00",
+  "gaps": [],
+  "last_post_at": "2026-12-16T12:10:00.000Z",
+  "lock_at": "2026-12-16T09:10:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-16T18:40:00+08:00",
+      "lockAt": "2026-12-16T09:10:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-16T18:40:00+08:00",
+      "lockAt": "2026-12-16T09:10:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-16",
+  "snapshot_id": "d2b46020e6b482a6f5489c173d1718bf8e4b56afeb1dc6c4db3dc93bc3501ef7",
+  "snapshot_kind": "post_race",
+  "source_commit": "8ba468ffb420cbe4962246ec5046e241798e8c37",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-16T15:19:48+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-16_HV/post_race_20261216T151946Z/official_results_all_runner.csv",
+      "row_count": 36,
+      "source_sha256": "af018d2cebf4055d212468be39e7f4beb5bf130dc861a6a1f550f2ebb8037afc",
+      "status": "present",
+      "surface": "official_results_all_runner"
+    },
+    {
+      "captured_at": "2026-12-16T15:19:48+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-16_HV/post_race_20261216T151946Z/official_results_all_dividend.csv",
+      "row_count": 156,
+      "source_sha256": "af018d2cebf4055d212468be39e7f4beb5bf130dc861a6a1f550f2ebb8037afc",
+      "status": "present",
+      "surface": "official_results_all_dividend"
+    },
+    {
+      "captured_at": "2026-12-16T15:19:47+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-16_HV/post_race_20261216T151946Z/post_race_going.csv",
+      "row_count": 9,
+      "source_sha256": "7fb65d7373d505a19dc7c1840957aa4a13d88c189404bfa4e5f7349c38efe68b",
+      "status": "present",
+      "surface": "post_race_going"
+    }
+  ],
+  "venue": "HV"
+}
