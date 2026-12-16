@@ -61,6 +61,35 @@ export interface CapyDispatchResult {
 type FetchLike = typeof fetch;
 
 /**
+ * Normalise the GITHUB_REPO secret to owner/repo. The secret predates the
+ * repo consolidation (tianxi-backend / tianxi-database -> tianxi-racing), so
+ * it may hold a full URL, a .git suffix, or a renamed repo. GitHub answers a
+ * renamed repo with a 301; the admin dispatch path follows redirects (fetch
+ * default) while the first version here used redirect:'manual' and treated
+ * that 301 as a rejection — no run was created (2026-12-16 evening).
+ */
+export function normalizeGithubRepo(raw: string | undefined): string {
+  let repo = String(raw ?? '').trim();
+  repo = repo.replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+  // Known pre-consolidation names now live in tianxi-racing.
+  repo = repo.replace(/^sleepingarhat\/(tianxi-backend|tianxi-database)$/i, 'sleepingarhat/tianxi-racing');
+  return repo;
+}
+
+/** Append-only receipt so dispatch outcomes are visible without Worker logs
+ * (observability is off; console.log is not retrievable after the fact). */
+async function recordReceipt(env: Env, action: string, status: number | null, detail: string): Promise<void> {
+  try {
+    await env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS capy_dispatch_receipts (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, action TEXT NOT NULL, github_status INTEGER, detail TEXT)`,
+    ).run();
+    await env.DB.prepare(
+      `INSERT INTO capy_dispatch_receipts (at, action, github_status, detail) VALUES (?, ?, ?, ?)`,
+    ).bind(new Date().toISOString(), action, status, detail.slice(0, 200)).run();
+  } catch { /* receipt failure must never break the tick */ }
+}
+
+/**
  * Dispatch capy_odds once if due. `fetchImpl` is injectable for tests;
  * production uses the global fetch. Never throws.
  */
@@ -87,11 +116,13 @@ export async function maybeDispatchCapyOdds(
   if (!raceDay) return { ok: true, action: 'no-local-race-day' };
 
   try {
+    const repo = normalizeGithubRepo(env.GITHUB_REPO);
     const res = await fetchImpl(
-      `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${CAPY_ODDS_WORKFLOW}/dispatches`,
+      `https://api.github.com/repos/${repo}/actions/workflows/${CAPY_ODDS_WORKFLOW}/dispatches`,
       {
         method: 'POST',
-        redirect: 'manual',
+        // Follow redirects like the admin dispatch path: a renamed repo
+        // answers 301 to its new location, which is not a rejection.
         signal: AbortSignal.timeout(10_000),
         headers: {
           Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -105,13 +136,16 @@ export async function maybeDispatchCapyOdds(
     );
     if (res.status === 200 || res.status === 204) {
       console.log('[capy-dispatch] dispatched', gate.hktDate);
+      await recordReceipt(env, 'dispatched', res.status, repo);
       return { ok: true, action: 'dispatched', githubStatus: res.status };
     }
     // Status only — never log the token or echo GitHub's body verbatim.
     console.error('[capy-dispatch] github rejected dispatch', res.status);
+    await recordReceipt(env, 'github-dispatch-failed', res.status, repo);
     return { ok: false, action: 'github-dispatch-failed', githubStatus: res.status };
   } catch (e) {
     console.error('[capy-dispatch] fetch failed', String(e).slice(0, 180));
+    await recordReceipt(env, 'github-fetch-failed', null, String(e).slice(0, 180));
     return { ok: false, action: 'github-fetch-failed' };
   }
 }

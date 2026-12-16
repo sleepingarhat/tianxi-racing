@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { dispatchTimeGate, maybeDispatchCapyOdds } from '../src/lib/capy-odds-dispatch';
+import { dispatchTimeGate, maybeDispatchCapyOdds, normalizeGithubRepo } from '../src/lib/capy-odds-dispatch';
 
 // Mock fetch + mock D1 only — this test never dispatches a real workflow.
 const hk = (s: string) => Date.parse(`${s}+08:00`);
@@ -31,10 +31,18 @@ ok('18:10 HKT race evening is due');
 function mockDb(count: number) {
   return {
     prepare: () => ({
-      bind: () => ({ first: async () => ({ c: count }) }),
+      bind: () => ({ first: async () => ({ c: count }), run: async () => ({}) }),
+      run: async () => ({}),
     }),
   } as any;
 }
+
+// ── repo normalisation (secret predates repo consolidation) ──
+assert.equal(normalizeGithubRepo('sleepingarhat/tianxi-racing'), 'sleepingarhat/tianxi-racing');
+assert.equal(normalizeGithubRepo('sleepingarhat/tianxi-backend'), 'sleepingarhat/tianxi-racing');
+assert.equal(normalizeGithubRepo('https://github.com/sleepingarhat/tianxi-database.git'), 'sleepingarhat/tianxi-racing');
+assert.equal(normalizeGithubRepo(' sleepingarhat/tianxi-racing/ '), 'sleepingarhat/tianxi-racing');
+ok('repo secret normalised to current owner/repo');
 
 let calls: Array<{ url: string; init: any }> = [];
 const mockFetch = (status: number) => async (url: any, init: any) => {
