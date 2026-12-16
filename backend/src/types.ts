@@ -51,6 +51,12 @@ export interface Env {
   ANON_HITRATE_MODE?: string;
   /** 額外 CORS origin（逗號分隔）。 */
   CORS_EXTRA_ORIGINS?: string;
+  /** GitHub API token（Worker secret）。admin dispatch／runs 已用緊；capy_odds 觸發共用。 */
+  GITHUB_TOKEN?: string;
+  /** GitHub repo（owner/name，Worker secret）。 */
+  GITHUB_REPO?: string;
+  /** '1' 先會由 5 分鐘 cron 每 10 分鐘 dispatch capy_odds；未設定 = 完全唔觸發。 */
+  CAPY_ODDS_DISPATCH_ENABLED?: string;
 }
 
 // =============================================
