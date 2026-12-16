@@ -28,6 +28,10 @@ ANON_FULL_CARD_MODE = "restricted"
 # restricted：匿名只得第一場四揀，其餘場次只有賽果同彙總；hit-rate-rollup 本身已經只係彙總，唔受影響。
 # 回滾：改返 "legacy" 再部署。
 ANON_HITRATE_MODE = "restricted"
+# capy_odds dispatch 開關：Cloudflare */5 cron 每 10 分鐘對齊叫醒 GitHub capy_odds
+# （GitHub schedule 會大量丟棄，近一星期一日一輪）。"1" = 開（Siu 2026-12-16 批准）；
+# 回滾：改 "0" 或刪走再部署。放喺度先唔會俾 backend deploy 洗走 dashboard 設定。
+CAPY_ODDS_DISPATCH_ENABLED = "1"
 # LEGACY_CRON_SECRET_FALLBACK 唔放喺呢度：輪換完成後用 `wrangler secret put LEGACY_CRON_SECRET_FALLBACK`（值 off）
 # TIMESFM_API_URL set later when RunPod endpoint ready
 
