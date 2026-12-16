@@ -1,4 +1,5 @@
 import { collectDisplayOdds } from './lib/odds-collection';
+import { maybeDispatchCapyOdds } from './lib/capy-odds-dispatch';
 import { captureLockOdds, readLockOdds } from './lib/lock-odds';
 import { recoverOriginalFreeze, recentlyVerifiedOriginal } from './lib/freeze-recovery';
 import { computeFreezeLedger } from './lib/freeze-ledger';
@@ -525,6 +526,9 @@ app.onError((err, c) => {
       // The 5-minute tick does nothing else — heavy jobs stay on their own slots.
       if (String(_event?.cron ?? '') === '*/5 * * * *') {
         ctx.waitUntil(collectDisplayOdds(env).then(r => console.log('[cron] display odds', r)).catch(e => console.error('[cron] display odds failed', String(e))));
+        // GitHub drops capy_odds' own */10 schedule; this tick is the clock
+        // (10-minute aligned, race-day gated, default off — see lib).
+        ctx.waitUntil(maybeDispatchCapyOdds(env).then(r => { if (r.action !== 'disabled' && r.action !== 'off-alignment') console.log('[cron] capy dispatch', r); }).catch(e => console.error('[cron] capy dispatch failed', String(e))));
         return;
       }
       const cron = String(_event?.cron ?? '');
