@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T18:16:45+00:00",
+  "generated_at": "2026-12-17T23:16:23+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "8838254f5024321f3c76edb28f4d1d36cc847b5d",
+  "git_head": "fe9ad4037f5a9795a6672ed43d49588b7854de56",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -133,11 +133,11 @@
     "trials": {
       "results": {
         "path": "trials/trial_results.csv",
-        "row_count": 11242
+        "row_count": 11270
       },
       "sessions": {
         "path": "trials/trial_sessions.csv",
-        "row_count": 1340
+        "row_count": 1344
       },
       "note": "HKJC retains ~176 days only; pre-2025-03-13 irrecoverable"
     },
