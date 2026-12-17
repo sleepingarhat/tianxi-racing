@@ -310,3 +310,9 @@
 {"rows": 652, "scraped_at": "2026-12-17T03:34:50+00:00", "sha256": "ac6e404e27df5e2187495ae16fb6948e16784ad2a718337eacc43eee2bcc9d30", "surface": "odds-chart"}
 {"rows": 114, "scraped_at": "2026-12-17T03:34:50+00:00", "sha256": "4119f83702b3f25e2d986451c000bc039c8228d5f17d53001e4846abf32acd8b", "surface": "jtcombo"}
 {"rows": 71, "scraped_at": "2026-12-17T03:34:50+00:00", "sha256": "77ec2a5a675539edc0065b8a2350c1acc5463a1a078b94c7d785a19e42dcc7ad", "surface": "conghua"}
+{"rows": 829, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "72763ab7f39b760646b26fb48e009631a3aba8a9dde6002f95b68b1b09a56e58", "surface": "ove-database"}
+{"rows": 11, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "6871c64a1deef0ea5e6bff58a3c5d54a5bafc18060a6f282fdd387a8cc8700bc", "surface": "ove-record"}
+{"rows": 1290, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "07e63b1631ab647807573cb744dfe8da755f0049fa19648d23e0d7177a8a619f", "surface": "ppo"}
+{"rows": 652, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "b01efdc6d5befad382228f6dab518228ef163e2bbc7ec774809b914722f427ec", "surface": "odds-chart"}
+{"rows": 114, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "4119f83702b3f25e2d986451c000bc039c8228d5f17d53001e4846abf32acd8b", "surface": "jtcombo"}
+{"rows": 78, "scraped_at": "2026-12-17T15:26:26+00:00", "sha256": "7989ec18736b86c117c73338ad045e6d3ad278b0e7f0fdfc9c714e18a04325a3", "surface": "conghua"}
