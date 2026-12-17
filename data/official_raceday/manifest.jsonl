@@ -565,3 +565,6 @@
 {"rows": 24, "scraped_at": "2026-12-17T06:18:01+00:00", "sha256": "591255e9e42870e0419cc5dc7659fab7e6882e4039c7b33293b4c092b58d9b36", "surface": "challenge_jkc"}
 {"rows": 24, "scraped_at": "2026-12-17T06:18:01+00:00", "sha256": "e48fe7815fa7f5fa42712af8f4e945e985c5cc48fd31503f4270ee7e7aab038a", "surface": "challenge_tnc"}
 {"rows": {"pool_dividend": 154, "pool_status": 97, "track_probe": 2}, "scraped_at": "2026-12-17T06:18:03+00:00", "sha256": "f4a8fc783aacf3ea836e22a40f4d1edf82e3cd3cb863cc1314560dc355337c6e", "surface": "pools"}
+{"rows": 24, "scraped_at": "2026-12-17T15:15:28+00:00", "sha256": "591255e9e42870e0419cc5dc7659fab7e6882e4039c7b33293b4c092b58d9b36", "surface": "challenge_jkc"}
+{"rows": 24, "scraped_at": "2026-12-17T15:15:28+00:00", "sha256": "e48fe7815fa7f5fa42712af8f4e945e985c5cc48fd31503f4270ee7e7aab038a", "surface": "challenge_tnc"}
+{"rows": {"pool_dividend": 154, "pool_status": 97, "track_probe": 2}, "scraped_at": "2026-12-17T15:15:30+00:00", "sha256": "f4a8fc783aacf3ea836e22a40f4d1edf82e3cd3cb863cc1314560dc355337c6e", "surface": "pools"}
