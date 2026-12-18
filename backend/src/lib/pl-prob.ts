@@ -94,6 +94,8 @@ export interface BoxCoverage {
 
 export interface RaceProbabilities {
   pWin: number[];
+  /** Power-calibration exponent applied to pWin (1 = uncalibrated/rollback). */
+  powerA: number;
   pTop3: number[];
   pTop4: number[];
   // Analytic E[box coverage] for our OWN predicted top-N sets, or null when the
@@ -104,13 +106,18 @@ export interface RaceProbabilities {
 }
 
 // Single entry point: given the per-runner ensemble _score array (same order as
-// the enriched picks), return pWin (identical to the existing softmax), exact
-// Harville pTop3/pTop4, and analytic box-coverage for our predicted top-N sets.
-export function computeRaceProbabilities(scores: number[]): RaceProbabilities {
+// the enriched picks), return pWin (softmax, power-calibrated when powerA != 1),
+// exact Harville pTop3/pTop4, and analytic box-coverage for our predicted top-N
+// sets. Power calibration p' ∝ p^a is exactly score scaling (p ∝ exp(score)),
+// so worth v_i = exp(a·(score_i − max)) makes pWin, pTop3 and pTop4 all derive
+// from the calibrated distribution. a > 0 is strictly monotone: ranking, top1
+// and the top4 set never change. powerA = 1 is the rollback switch.
+export function computeRaceProbabilities(scores: number[], powerA = 1): RaceProbabilities {
+  const a = Number.isFinite(powerA) && powerA >= 0.2 && powerA <= 2 ? powerA : 1;
   const N = scores.length;
   const finite = scores.every((s) => Number.isFinite(s));
   const mx = finite && N > 0 ? Math.max(...scores) : 0;
-  const v = scores.map((s) => (Number.isFinite(s) ? Math.exp(s - mx) : 0));
+  const v = scores.map((s) => (Number.isFinite(s) ? Math.exp(a * (s - mx)) : 0));
   const Z = v.reduce((a, b) => a + b, 0) || 1;
   const pWin = v.map((x) => x / Z);
 
@@ -119,6 +126,7 @@ export function computeRaceProbabilities(scores: number[]): RaceProbabilities {
   if (N === 0 || N > MAX_FIELD || !finite) {
     return {
       pWin,
+      powerA: a,
       pTop3: pWin.map((p) => Math.min(p * 3, 0.99)),
       pTop4: pWin.map((p) => Math.min(p * 4, 0.99)),
       coverage: null,
@@ -147,7 +155,7 @@ export function computeRaceProbabilities(scores: number[]): RaceProbabilities {
         }
       : null;
 
-  return { pWin, pTop3, pTop4, coverage, model: PL_PROB_MODEL, exact: true };
+  return { pWin, powerA: a, pTop3, pTop4, coverage, model: PL_PROB_MODEL, exact: true };
 }
 
 // Round a coverage block for JSON emission (3 dp), preserving null.

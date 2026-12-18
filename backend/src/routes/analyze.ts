@@ -14,6 +14,8 @@ import {
 } from '../lib/upcoming-race-header';
 import {
   applyPlatt, fitPlatt, scoreSamples, parseCalibration,
+  fitPowerA, powerFieldLogLoss, undoPowerCalibration, sanitizePowerA,
+  type PowerField,
   ODDS_BANDS, bandForOdds,
   type PlattParams, type Sample, type StoredCalibration,
 } from '../lib/calibration';
@@ -636,7 +638,7 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
       PRIMARY KEY (date, race_number, horse_id, engine, variant)
     )`).run();
     // 2026-10-16 lock telemetry: additive nullable columns; old rows stay NULL.
-    for (const col of ['jockey_elo REAL', 'trainer_elo REAL', 'factor_scores TEXT', 'pace_estimate TEXT']) {
+    for (const col of ['jockey_elo REAL', 'trainer_elo REAL', 'factor_scores TEXT', 'pace_estimate TEXT', 'calib_power_a REAL']) {
       await db.prepare(`ALTER TABLE prediction_log ADD COLUMN ${col}`).run().catch(() => {});
     }
     await db.prepare(`CREATE TABLE IF NOT EXISTS prediction_lock_meta (
@@ -689,8 +691,8 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
              horse_elo, elo_source, elo_confidence, elo_composite, factor_bonus, final_score,
              p_win, p_top3, predicted_rank, generated_at,
              lgb_score, lgb_model_version, score_source,
-             jockey_elo, trainer_elo, factor_scores, pace_estimate)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+             jockey_elo, trainer_elo, factor_scores, pace_estimate, calib_power_a)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
             payload.date, race.raceNumber, p.horseId, engine, variant,
             p.horseNumber ?? null, p.draw ?? null,
             p.horseElo ?? null, p.eloSource ?? null, p.horseConfidence ?? null,
@@ -708,7 +710,10 @@ async function raceDayReportIsSettled(db: D1Database, value: any): Promise<boole
             p.scoreSource ?? null,
             p.jockeyElo ?? null, p.trainerElo ?? null,
             factorScores(p.factorBreakdown, p.factorBonus),
-            pace.has(p.horseId) ? JSON.stringify(pace.get(p.horseId)) : null
+            pace.has(p.horseId) ? JSON.stringify(pace.get(p.horseId)) : null,
+            // Exponent that produced the served p_win (NULL/1 = uncalibrated).
+            // Monthly power refits undo this per field before fitting.
+            p.calibPowerA != null ? sanitizePowerA(p.calibPowerA) : null
           )
         );
       }
@@ -2252,7 +2257,8 @@ async function computeComposite(
   // Plackett-Luce / Harville place probabilities. pWin is identical to the
   // prior softmax; pTop3/pTop4 are exact Harville (replaces crude min(pWin*3)).
   // See src/lib/pl-prob.ts (ported from the validated Phase-1 calibration head).
-  const _prob = computeRaceProbabilities(enriched.map((s) => s._score));
+  const _calibComposite = await getProbCalibration(db);
+  const _prob = computeRaceProbabilities(enriched.map((s) => s._score), powerAOf(_calibComposite));
   const withProb = enriched.map((s, i) => {
     const pWin = _prob.pWin[i];
     const mkt = s.win_odds && s.win_odds > 1 ? 1 / s.win_odds : null;
@@ -2285,12 +2291,13 @@ async function computeComposite(
       pTop3: Math.round(_prob.pTop3[i] * 1000) / 1000,
       pTop4: Math.round(_prob.pTop4[i] * 1000) / 1000,
       valueDelta: valueDelta != null ? Math.round(valueDelta * 1000) / 1000 : null,
+      calibPowerA: _prob.powerA,
     };
   });
   withProb.sort((a, b) => b.pWin - a.pWin);
   // Assign rank
   withProb.forEach((p: any, i: number) => { p.rank = i + 1; });
-  applyProbCalibrationToPicks(withProb as any[], await getProbCalibration(db));
+  applyProbCalibrationToPicks(withProb as any[], _calibComposite);
   return withProb;
 }
 
@@ -2952,6 +2959,11 @@ analyzeRoutes.get('/factors', (c) => {
       }
     }
 
+    /** Current power-calibration exponent for p_win; 1 = uncalibrated/rollback. */
+    export function powerAOf(calib: StoredCalibration | null): number {
+      return sanitizePowerA(calib?.power?.a ?? 1);
+    }
+
     /** In-place: overwrite pTop3/pTop4 with calibrated values, keep raw copies. */
     export function applyProbCalibrationToPicks(picks: any[], calib: StoredCalibration | null): boolean {
       const t3 = calib?.top3 ?? null;
@@ -3135,6 +3147,7 @@ analyzeRoutes.get('/factors', (c) => {
         const { map: lgbScoreByRaceHorse, modelVersion: helperLgbModelVersion } =
           await loadLgbScoresForMeeting(db, raceNumbers, racesDBMap, targetDate, meeting.venue);
 
+        const _calibMeeting = await getProbCalibration(db);
         const racePredictions = raceNumbers.map(raceNum => {
           const raceEntries = raceMap.get(raceNum)!;
           const firstE = raceEntries[0];
@@ -3187,18 +3200,17 @@ analyzeRoutes.get('/factors', (c) => {
           const { raceHasLgb, lgbHits, lgbModelVerForRace } = applyEnsembleBlend(
             enriched as any[], effectiveAlpha, lgbScoreByRaceHorse, lgbLookupRaceId,
           );
-          const _prob = computeRaceProbabilities((enriched as any[]).map((s) => s._score));
-          const picks = enriched.map((s, i) => { const { _score, ...rest } = s as any; return { ...rest, pWin: Math.round(_prob.pWin[i]*1000)/1000, pTop3: Math.round(_prob.pTop3[i]*1000)/1000, pTop4: Math.round(_prob.pTop4[i]*1000)/1000 }; });
+          const _prob = computeRaceProbabilities((enriched as any[]).map((s) => s._score), powerAOf(_calibMeeting));
+          const picks = enriched.map((s, i) => { const { _score, ...rest } = s as any; return { ...rest, pWin: Math.round(_prob.pWin[i]*1000)/1000, pTop3: Math.round(_prob.pTop3[i]*1000)/1000, pTop4: Math.round(_prob.pTop4[i]*1000)/1000, calibPowerA: _prob.powerA }; });
           picks.sort((a: any, b: any) => b.pWin - a.pWin);
           picks.forEach((p: any, i: number) => { p.rank = i + 1; });
           const _txTotal = (enriched as any[]).length;
           return { raceId, lgbLookupRaceId, raceNumber: raceNum, startTime: hhmmFromPostTime(ptMapForStatus.get(raceNum)) ?? raceDB?.start_time ?? null, title: raceTitle, class: raceClass, distance: raceDistance, going: raceGoing, track: raceTrack, course: raceCourse, picks, scoreSource: raceHasLgb ? `tx-oracle-v3 (lgb=${lgbHits}/${_txTotal}, α=${effectiveAlpha.toFixed(2)})` : 'elo+factor', lgbCoverage: { hits: lgbHits, total: _txTotal, applied: raceHasLgb }, lgbModelVersion: lgbModelVerForRace, ensembleAlpha: effectiveAlpha, expectedBoxCoverage: roundCoverage(_prob.coverage), probabilityModel: _prob.model };
         });
         attachRaceQuality(racePredictions);
-        const _calib = await getProbCalibration(db);
-        applyProbCalibration(racePredictions, _calib);
+        applyProbCalibration(racePredictions, _calibMeeting);
         const eloReady = racePredictions.some((r) => r.picks?.some((p: any) => p.eloComposite != null));
-        return { date: targetDate, venue: meeting.venue, trackCondition: meeting.track_condition, eloEngine: engine, eloWeights: EW, eloReady, races: racePredictions, lgbModelVersion: helperLgbModelVersion, lgbCoverage: { rows: lgbScoreByRaceHorse.size }, probCalibration: _calib ? { version: _calib.version, top3: _calib.top3, fittedAt: _calib.fittedAt } : null, generatedAt: new Date().toISOString() };
+        return { date: targetDate, venue: meeting.venue, trackCondition: meeting.track_condition, eloEngine: engine, eloWeights: EW, eloReady, races: racePredictions, lgbModelVersion: helperLgbModelVersion, lgbCoverage: { rows: lgbScoreByRaceHorse.size }, probCalibration: _calibMeeting ? { version: _calibMeeting.version, top3: _calibMeeting.top3, power: _calibMeeting.power ?? null, fittedAt: _calibMeeting.fittedAt } : null, generatedAt: new Date().toISOString() };
       }
 
       // GET /api/analyze/today-picks — 即日排位全因子預測 (batch-query version; ~20 D1 queries)
@@ -3347,6 +3359,7 @@ analyzeRoutes.get('/factors', (c) => {
         const EW: EloWeights = await getEloWeights(db);
         const liveWinOddsByRace = await fetchLatestWinOddsByRace(db, targetDate, meeting.venue).catch(() => new Map<number, { odds: Map<string, number>; snapshotAt: string }>());
 
+        const _calibTodayPre = await getProbCalibration(db);
         const racePredictions = raceNumbers.map(raceNum => {
           const raceEntries = raceMap.get(raceNum)!;
           const firstE = raceEntries[0];
@@ -3412,8 +3425,8 @@ analyzeRoutes.get('/factors', (c) => {
             const { raceHasLgb, lgbHits, lgbModelVerForRace } = applyEnsembleBlend(
               enriched as any[], todayPicksAlpha, lgbScoreByRaceHorse, lgbLookupRaceId,
             );
-            const _prob = computeRaceProbabilities((enriched as any[]).map((s) => s._score));
-          const picks = enriched.map((s, i) => { const { _score, ...rest } = s as any; return { ...rest, pWin: Math.round(_prob.pWin[i]*1000)/1000, pTop3: Math.round(_prob.pTop3[i]*1000)/1000, pTop4: Math.round(_prob.pTop4[i]*1000)/1000 }; });
+            const _prob = computeRaceProbabilities((enriched as any[]).map((s) => s._score), powerAOf(_calibTodayPre));
+          const picks = enriched.map((s, i) => { const { _score, ...rest } = s as any; return { ...rest, pWin: Math.round(_prob.pWin[i]*1000)/1000, pTop3: Math.round(_prob.pTop3[i]*1000)/1000, pTop4: Math.round(_prob.pTop4[i]*1000)/1000, calibPowerA: _prob.powerA }; });
           picks.sort((a: any, b: any) => b.pWin - a.pWin);
           picks.forEach((p: any, i: number) => { p.rank = i + 1; });
           const _mbOdds = liveWinOddsByRace.get(raceNum) ?? null;
@@ -3422,8 +3435,7 @@ analyzeRoutes.get('/factors', (c) => {
           return { raceId, lgbLookupRaceId, raceNumber: raceNum, startTime: hhmmFromPostTime(ptMapForStatus.get(raceNum)) ?? raceDB?.start_time ?? null, title: raceTitle, class: raceClass, distance: raceDistance, going: raceGoing, track: raceTrack, course: raceCourse, picks, scoreSource: raceHasLgb ? `tx-oracle-v3 (lgb=${lgbHits}/${_txTotal2}, α=${todayPicksAlpha.toFixed(2)})` : 'elo+factor', lgbCoverage: { hits: lgbHits, total: _txTotal2, applied: raceHasLgb }, lgbModelVersion: lgbModelVerForRace, ensembleAlpha: todayPicksAlpha, marketReady: _mb.marketReady, oddsSnapshotAt: _mbOdds?.snapshotAt ?? null, marketBeta: MARKET_BLEND_BETA, expectedBoxCoverage: roundCoverage(_prob.coverage), probabilityModel: _prob.model };
         });
         attachRaceQuality(racePredictions);
-        const _calibToday = await getProbCalibration(db);
-        applyProbCalibration(racePredictions, _calibToday);
+        applyProbCalibration(racePredictions, _calibTodayPre);
         const eloReady = racePredictions.some((r) => r.picks?.some((p: any) => p.eloComposite != null));
         const computeMs = Date.now() - t0;
         const payload: Record<string, unknown> = {
@@ -3432,7 +3444,7 @@ analyzeRoutes.get('/factors', (c) => {
           seedSummary: { ratingSeeded: seedRatingCount, classSeeded: seedClassCount, totalSeeded: seedRatingCount + seedClassCount },
           lgbModelVersion: todayPicksLgbModelVersion,
           lgbCoverage: { rows: lgbScoreByRaceHorse.size },
-          probCalibration: _calibToday ? { version: _calibToday.version, top3: _calibToday.top3, fittedAt: _calibToday.fittedAt } : null,
+          probCalibration: _calibTodayPre ? { version: _calibTodayPre.version, top3: _calibTodayPre.top3, power: _calibTodayPre.power ?? null, fittedAt: _calibTodayPre.fittedAt } : null,
           computeMs, generatedAt: new Date().toISOString(),
         };
         // Phase A: write each prediction to prediction_log for back-test (idempotent).
@@ -4138,6 +4150,111 @@ analyzeRoutes.get('/factors', (c) => {
             if (!fit && !apply) return c.json({ current, applied: !!current?.top3 });
             if (!(await hasAdminAccess(c, ADMIN_AUTH_POLICY.SESSION_OR_BEARER))) return privateRouteUnavailable(c);
 
+            // ── Power calibration of p_win (2026-12-18) ─────────────────────
+            // ?power=1[&apply=1][&rollback=1] — fit a on settled frozen fields
+            // (expanding: all settled past meetings), undoing the exponent each
+            // field was served with (calib_power_a; NULL = raw). Holdout gate:
+            // a fitted on the first 70% of fields must beat a=1 log loss on the
+            // last 30%. On apply, pTop3 Platt is refit on the power-transformed
+            // Harville pTop3 (the legacy curve was fit on raw pTop3 and would
+            // double-shrink), and per-band curves are cleared for the same reason.
+            // rollback=1 applies a=1 through the same path (top3 refit on raw).
+            if (c.req.query('power') === '1') {
+              const rollback = c.req.query('rollback') === '1';
+              await ensurePredictionLogTable(db);
+              const todayHkt = new Date(Date.now() + 8 * 3600000).toISOString().substring(0, 10);
+              const { results: plRows } = await db.prepare(
+                `SELECT date, race_number, p_win, is_hit_top1, is_hit_top3, calib_power_a
+                   FROM prediction_log
+                  WHERE date < ? AND actual_finish IS NOT NULL AND p_win IS NOT NULL
+                    AND (variant IS NULL OR variant = 'baseline')
+                  ORDER BY date ASC, race_number ASC`
+              ).bind(todayHkt).all<any>().catch(() => ({ results: [] as any[] }));
+              type CalField = PowerField & { date: string; top3: number[] };
+              const byField = new Map<string, any[]>();
+              for (const r of plRows ?? []) {
+                const k = `${r.date}#${r.race_number}`;
+                if (!byField.has(k)) byField.set(k, []);
+                byField.get(k)!.push(r);
+              }
+              const fields: CalField[] = [];
+              for (const rows of byField.values()) {
+                if (rows.length < 4) continue;
+                const winners = rows.map((r, i) => (r.is_hit_top1 ? i : -1)).filter((i) => i >= 0);
+                if (winners.length !== 1) continue; // dead heat / unsettled: skip
+                // Undo the served exponent per row, renormalise to raw p_win.
+                const rawW = rows.map((r) => Math.pow(Math.max(Number(r.p_win), 1e-9), 1 / sanitizePowerA(r.calib_power_a ?? 1)));
+                const z = rawW.reduce((x, y) => x + y, 0);
+                if (!(z > 0)) continue;
+                fields.push({
+                  date: String(rows[0].date),
+                  p: rawW.map((x) => x / z),
+                  winner: winners[0]!,
+                  top3: rows.map((r) => (r.is_hit_top3 ? 1 : 0)),
+                });
+              }
+              if (fields.length < 100) {
+                return c.json({ error: 'insufficient settled fields', fields: fields.length, current }, 200);
+              }
+              const cut = Math.floor(fields.length * 0.7);
+              const trainFields = fields.slice(0, cut);
+              const holdFields = fields.slice(cut);
+              const trainFit = rollback ? null : fitPowerA(trainFields);
+              const fullFit = rollback ? null : fitPowerA(fields);
+              const targetA = rollback ? 1 : (fullFit?.a ?? 1);
+              const holdRaw = powerFieldLogLoss(holdFields, 1);
+              const holdCal = rollback ? holdRaw : powerFieldLogLoss(holdFields, trainFit?.a ?? 1);
+              const gatePassed = rollback || (holdRaw != null && holdCal != null && holdCal < holdRaw - 1e-6);
+              // Refit pTop3 Platt on Harville pTop3 of the transformed p_win.
+              const top3Samples = (fs: CalField[]): Sample[] => fs.flatMap((f) => {
+                const scores = f.p.map((x) => Math.log(Math.max(x, 1e-9)));
+                const prob = computeRaceProbabilities(scores, targetA);
+                return prob.pTop3.map((p3, i) => ({ p: p3, y: f.top3[i]! }));
+              });
+              const t3Train = top3Samples(trainFields);
+              const t3Hold = top3Samples(holdFields);
+              const t3TrainFit = fitPlatt(t3Train);
+              const t3FullFit = fitPlatt([...t3Train, ...t3Hold]);
+              const t3Before = scoreSamples(t3Hold);
+              const t3After = t3TrainFit ? scoreSamples(t3Hold.map((x) => ({ p: applyPlatt(x.p, t3TrainFit), y: x.y }))) : null;
+              const t3Improved = !!(t3After && t3Before.brier != null && t3After.brier != null &&
+                t3Before.logLoss != null && t3After.logLoss != null &&
+                t3After.brier <= t3Before.brier + 1e-6 && t3After.logLoss <= t3Before.logLoss + 1e-6);
+              let storedPower: StoredCalibration | null = current;
+              const appliedPower = apply && gatePassed && (rollback || !!fullFit);
+              if (appliedPower) {
+                storedPower = {
+                  version: (current?.version ?? 0) + 1,
+                  top3: t3Improved ? t3FullFit : null,
+                  bands: null,
+                  win: current?.win ?? null,
+                  power: {
+                    a: targetA,
+                    fittedAt: new Date().toISOString(),
+                    fields: fields.length,
+                    sampleFrom: fields[0]!.date,
+                    sampleTo: fields[fields.length - 1]!.date,
+                  },
+                  fittedAt: new Date().toISOString(),
+                  days: current?.days ?? 0,
+                  samples: fields.length,
+                  holdout: { powerHoldoutRaw: holdRaw, powerHoldoutCal: holdCal, top3Before: t3Before, top3After: t3After },
+                };
+                await db.prepare(
+                  `INSERT INTO app_settings (key, value, updated_at) VALUES ('prob_calibration', ?, datetime('now'))
+                   ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+                ).bind(JSON.stringify(storedPower)).run();
+              }
+              return c.json({
+                power: true, rollback, fields: fields.length,
+                sampleFrom: fields[0]!.date, sampleTo: fields[fields.length - 1]!.date,
+                trainFit, fullFit, targetA,
+                holdoutLogLossRaw: holdRaw, holdoutLogLossCal: holdCal, gatePassed,
+                top3Refit: { improved: t3Improved, fit: t3FullFit, holdoutBefore: t3Before, holdoutAfter: t3After },
+                applied: appliedPower, current: storedPower,
+              });
+            }
+
             const days = Math.max(30, Math.min(730, parseInt(c.req.query('days') || '365', 10) || 365));
             await ensurePredictionLogTable(db);
             const sinceDate = new Date(Date.now() - days * 86400000).toISOString().substring(0, 10);
@@ -4244,6 +4361,7 @@ analyzeRoutes.get('/factors', (c) => {
                 top3: improved ? (fullFit as PlattParams) : (current?.top3 ?? null),
                 bands: bandsKept > 0 ? bandParams : (current?.bands ?? null),
                 win: null,
+                power: current?.power ?? null,
                 fittedAt: new Date().toISOString(),
                 days,
                 samples: all.length,

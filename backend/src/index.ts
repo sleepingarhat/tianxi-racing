@@ -512,6 +512,32 @@ app.onError((err, c) => {
     } catch (e: any) { return { ok: false, pending: -1, error: e?.message ?? String(e) }; }
   }
 
+  // Monthly power-calibration refit (2026-12-18): only once power calibration
+  // has been enabled manually (stored power.a present); refits a on settled
+  // frozen fields when the last fit is >28 days old. First enable and rollback
+  // stay manual admin calls: /api/analyze/calibration?power=1&apply=1[&rollback=1].
+  async function maybeRefitPowerCalibration(env: Env): Promise<unknown> {
+    try {
+      const row = await env.DB.prepare(
+        `SELECT value FROM app_settings WHERE key = 'prob_calibration'`
+      ).first<{ value: string }>().catch(() => null);
+      if (!row?.value) return { skipped: 'no calibration stored' };
+      const cur = JSON.parse(row.value);
+      if (!cur?.power?.a || cur.power.a === 1) return { skipped: 'power not enabled' };
+      const fittedAt = Date.parse(cur.power.fittedAt ?? '');
+      if (Number.isFinite(fittedAt) && Date.now() - fittedAt < 28 * 86400000) {
+        return { skipped: 'fresh', fittedAt: cur.power.fittedAt };
+      }
+      const req = new Request('https://internal/api/analyze/calibration?power=1&apply=1', {
+        method: 'GET',
+        headers: buildAdminBearerHeaders(env),
+      });
+      const res = await app.fetch(req, env, { waitUntil: () => {}, passThroughOnException: () => {} } as any);
+      const data: any = await res.json().catch(() => ({}));
+      return { applied: data?.applied ?? false, targetA: data?.targetA ?? null, fields: data?.fields ?? null, gatePassed: data?.gatePassed ?? null };
+    } catch (e: any) { return { ok: false, error: e?.message ?? String(e) }; }
+  }
+
   app.post('/admin/api/warm-strategy-pnl', async (c) => {
     if (!(await hasAdminAccess(c, ADMIN_AUTH_POLICY.SESSION_OR_BEARER))) return c.json({ error: 'Not found' }, 404);
     const out = await warmStrategyPnl(c.env);
@@ -545,6 +571,7 @@ app.onError((err, c) => {
       // 03:00 HKT: write freeze_ledger_meeting snapshots for newly settled meetings (no-op until the migration is applied).
       if (cron === '0 19 * * *') {
         ctx.waitUntil(warmFreezeLedgerSnapshots(env).then((r) => console.log('[cron] freeze-ledger snapshots', r)));
+        ctx.waitUntil(maybeRefitPowerCalibration(env).then((r) => console.log('[cron] power calibration refit', r)));
       }
       // 06:00 HKT: exact D1 data-volume counts for /api/analyze/data-stats (after the 00:23 results and 05:17 Pool-A syncs).
       if (cron === '0 22 * * *') {
