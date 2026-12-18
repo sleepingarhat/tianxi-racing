@@ -57,6 +57,9 @@ export interface Env {
   GITHUB_REPO?: string;
   /** '1' 先會由 5 分鐘 cron 每 10 分鐘 dispatch capy_odds；未設定 = 完全唔觸發。 */
   CAPY_ODDS_DISPATCH_ENABLED?: string;
+  /** '1' 先會由 5 分鐘 cron（15 分鐘對齊）喺 Pool A sync 成功後 dispatch elo-post-race；
+   *  未設定 = 完全唔觸發（code 預設關，wrangler.toml 開關）。回滾改 "0"。 */
+  ELO_CF_DISPATCH_ENABLED?: string;
   /** '1' = cron 首次自動啟用 power 校準（Siu 2026-12-18 批准凍結前啟用）；
    *  rollback 後 power.a=1 已存，唔會自動重開。改 "0" 停用自動啟用。 */
   POWER_CALIB_AUTO_ENABLE?: string;

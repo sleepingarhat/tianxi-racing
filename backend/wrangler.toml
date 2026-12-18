@@ -32,6 +32,11 @@ ANON_HITRATE_MODE = "restricted"
 # （GitHub schedule 會大量丟棄，近一星期一日一輪）。"1" = 開（Siu 2026-12-16 批准）；
 # 回滾：改 "0" 或刪走再部署。放喺度先唔會俾 backend deploy 洗走 dashboard 設定。
 CAPY_ODDS_DISPATCH_ENABLED = "1"
+# Elo dispatch 開關：Cloudflare */5 cron（15 分鐘對齊）查 Pool A sync 今日成功、
+# Elo 未追上先 dispatch elo-post-race 一次（receipt 防重複）。"1" = 開
+# （Siu 2026-12-19 批准；workflow 檔改唔到，App 無 workflows 權限）。
+# 回滾：改 "0" 再部署，Elo 返去 schedule/workflow_run/手動。
+ELO_CF_DISPATCH_ENABLED = "1"
 # power 校準首次自動啟用開關："1" = cron 見未啟用（無 power 紀錄）就 apply 一次
 # （Siu 2026-12-18 批准 20/12 凍結前啟用；admin token 唔喺自動化手上）。
 # rollback 後 power.a=1 已存，唔會自動重開；改 "0" 停用自動啟用。
