@@ -1,5 +1,6 @@
 import { collectDisplayOdds } from './lib/odds-collection';
 import { maybeDispatchCapyOdds } from './lib/capy-odds-dispatch';
+import { maybeDispatchElo } from './lib/elo-cf-dispatch';
 import { captureLockOdds, readLockOdds } from './lib/lock-odds';
 import { recoverOriginalFreeze, recentlyVerifiedOriginal } from './lib/freeze-recovery';
 import { computeFreezeLedger } from './lib/freeze-ledger';
@@ -576,6 +577,11 @@ app.onError((err, c) => {
         // GitHub drops capy_odds' own */10 schedule; this tick is the clock
         // (10-minute aligned, race-day gated, default off — see lib).
         ctx.waitUntil(maybeDispatchCapyOdds(env).then(r => { if (r.action !== 'disabled' && r.action !== 'off-alignment') console.log('[cron] capy dispatch', r); }).catch(e => console.error('[cron] capy dispatch failed', String(e))));
+        // Elo trigger misalignment: 01:13 schedule predates Pool A sync, so
+        // this tick dispatches elo-post-race once Pool A succeeded today and
+        // Elo has not caught up (15-min aligned, receipt-deduped, default
+        // off in code — see lib/elo-cf-dispatch).
+        ctx.waitUntil(maybeDispatchElo(env).then(r => { if (r.action !== 'disabled' && r.action !== 'off-alignment') console.log('[cron] elo dispatch', r); }).catch(e => console.error('[cron] elo dispatch failed', String(e))));
         // Power-calibration auto-enable / monthly refit check (single-row
         // read; apply attempt throttled inside). Lets first enable land
         // within minutes of deploy instead of waiting for 03:00 HKT.
