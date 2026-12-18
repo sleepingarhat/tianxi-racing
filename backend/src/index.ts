@@ -512,10 +512,13 @@ app.onError((err, c) => {
     } catch (e: any) { return { ok: false, pending: -1, error: e?.message ?? String(e) }; }
   }
 
-  // Monthly power-calibration refit (2026-12-18): only once power calibration
-  // has been enabled manually (stored power.a present); refits a on settled
-  // frozen fields when the last fit is >28 days old. First enable and rollback
-  // stay manual admin calls: /api/analyze/calibration?power=1&apply=1[&rollback=1].
+  // Monthly power-calibration refit (2026-12-18): refits a on settled frozen
+  // fields when the last fit is >28 days old. First enable: Siu approved
+  // activation before the 20/12 freeze (2026-12-18) and the admin token is
+  // not held by automation, so with POWER_CALIB_AUTO_ENABLE=1 the cron
+  // applies once while no power record exists. Rollback stores power.a=1,
+  // which blocks auto re-enable. Manual path stays:
+  // /api/analyze/calibration?power=1&apply=1[&rollback=1].
   async function maybeRefitPowerCalibration(env: Env): Promise<unknown> {
     try {
       const row = await env.DB.prepare(
@@ -523,10 +526,28 @@ app.onError((err, c) => {
       ).first<{ value: string }>().catch(() => null);
       if (!row?.value) return { skipped: 'no calibration stored' };
       const cur = JSON.parse(row.value);
-      if (!cur?.power?.a || cur.power.a === 1) return { skipped: 'power not enabled' };
-      const fittedAt = Date.parse(cur.power.fittedAt ?? '');
-      if (Number.isFinite(fittedAt) && Date.now() - fittedAt < 28 * 86400000) {
-        return { skipped: 'fresh', fittedAt: cur.power.fittedAt };
+      if (!cur?.power?.a || cur.power.a === 1) {
+        if (cur?.power || env.POWER_CALIB_AUTO_ENABLE !== '1') {
+          return { skipped: 'power not enabled' };
+        }
+        // Auto-enable attempt throttle: at most once per 6h, so a failed
+        // holdout gate does not refit on every 5-minute tick.
+        const mark = await env.DB.prepare(
+          `SELECT value FROM app_settings WHERE key = 'power_calib_auto_attempt'`
+        ).first<{ value: string }>().catch(() => null);
+        const lastAttempt = Date.parse(mark?.value ?? '');
+        if (Number.isFinite(lastAttempt) && Date.now() - lastAttempt < 6 * 3600000) {
+          return { skipped: 'auto-enable throttled', lastAttempt: mark?.value };
+        }
+        await env.DB.prepare(
+          `INSERT INTO app_settings (key, value) VALUES ('power_calib_auto_attempt', ?)
+           ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+        ).bind(new Date().toISOString()).run().catch(() => null);
+      } else {
+        const fittedAt = Date.parse(cur.power.fittedAt ?? '');
+        if (Number.isFinite(fittedAt) && Date.now() - fittedAt < 28 * 86400000) {
+          return { skipped: 'fresh', fittedAt: cur.power.fittedAt };
+        }
       }
       const req = new Request('https://internal/api/analyze/calibration?power=1&apply=1', {
         method: 'GET',
@@ -555,6 +576,10 @@ app.onError((err, c) => {
         // GitHub drops capy_odds' own */10 schedule; this tick is the clock
         // (10-minute aligned, race-day gated, default off — see lib).
         ctx.waitUntil(maybeDispatchCapyOdds(env).then(r => { if (r.action !== 'disabled' && r.action !== 'off-alignment') console.log('[cron] capy dispatch', r); }).catch(e => console.error('[cron] capy dispatch failed', String(e))));
+        // Power-calibration auto-enable / monthly refit check (single-row
+        // read; apply attempt throttled inside). Lets first enable land
+        // within minutes of deploy instead of waiting for 03:00 HKT.
+        ctx.waitUntil(maybeRefitPowerCalibration(env).then((r) => console.log('[cron] power calibration refit', r)));
         return;
       }
       const cron = String(_event?.cron ?? '');
