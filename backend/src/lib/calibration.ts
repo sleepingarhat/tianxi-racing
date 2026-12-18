@@ -134,6 +134,8 @@ export type StoredCalibration = {
   /** Per-odds-band Platt params; falls back to `top3` when a band is absent. */
   bands?: Record<string, PlattParams | null> | null;
   win: PlattParams | null;
+  /** Power calibration of p_win; absent/null or a=1 means uncalibrated (rollback). */
+  power?: PowerCalibration | null;
   fittedAt: string;
   days: number;
   samples: number;
@@ -149,4 +151,100 @@ export function parseCalibration(raw: unknown): StoredCalibration | null {
   } catch {
     return null;
   }
+}
+
+// ── Power calibration of p_win (2026-12-18, Siu approved) ────────────────────
+// p'_i ∝ p_i^a, renormalised within the field. Walk-forward experiment
+// (2,393 fields, 2024-01..2026-10): a≈0.847 stable, Δlog loss −0.0073
+// (95% CI [−0.0122, −0.0021]), top1/top4 sets unchanged in every field.
+// a is refit monthly (expanding) on settled frozen prediction_log rows —
+// never hard-code the experiment value. a = 1 is the rollback switch.
+// Because p ∝ exp(score), p^a ∝ exp(a·score): serving applies a by scaling
+// scores before the Harville computation, so pTop3/pTop4 are recomputed from
+// the calibrated p_win automatically and stay internally consistent.
+
+export type PowerCalibration = {
+  a: number;
+  fittedAt: string;
+  fields: number;
+  sampleFrom: string | null;
+  sampleTo: string | null;
+};
+
+export const POWER_A_MIN = 0.2;
+export const POWER_A_MAX = 2.0;
+
+/** Sanitise a stored/requested exponent; anything invalid means rollback (1). */
+export function sanitizePowerA(a: unknown): number {
+  const n = typeof a === 'number' ? a : Number(a);
+  if (!Number.isFinite(n) || n < POWER_A_MIN || n > POWER_A_MAX) return 1;
+  return n;
+}
+
+/** Field-wise p' ∝ p^a. a=1 returns the renormalised input. */
+export function applyPowerCalibration(p: number[], a: number): number[] {
+  const exp = sanitizePowerA(a);
+  const w = p.map((x) => (Number.isFinite(x) && x > 0 ? Math.pow(x, exp) : 0));
+  const z = w.reduce((s, x) => s + x, 0);
+  if (!(z > 0)) return p.slice();
+  return w.map((x) => x / z);
+}
+
+/** Inverse of applyPowerCalibration for one field (undo the a that was served). */
+export function undoPowerCalibration(p: number[], a: number): number[] {
+  const exp = sanitizePowerA(a);
+  if (exp === 1) {
+    const z = p.reduce((s, x) => s + (Number.isFinite(x) && x > 0 ? x : 0), 0);
+    return z > 0 ? p.map((x) => (Number.isFinite(x) && x > 0 ? x / z : 0)) : p.slice();
+  }
+  return applyPowerCalibration(p, 1 / exp);
+}
+
+export type PowerField = {
+  /** Raw (uncalibrated) win probabilities for the whole field. */
+  p: number[];
+  /** Index of the winner, or -1 when unknown/dead-heat handling is upstream. */
+  winner: number;
+};
+
+function powerLogLoss(fields: PowerField[], a: number): number {
+  let total = 0, n = 0;
+  for (const f of fields) {
+    if (f.winner < 0 || f.winner >= f.p.length) continue;
+    const cal = applyPowerCalibration(f.p, a);
+    total += -Math.log(Math.max(cal[f.winner]!, 1e-12));
+    n++;
+  }
+  return n ? total / n : Infinity;
+}
+
+/**
+ * MLE fit of a by golden-section search on mean field log loss.
+ * Returns null below 100 settled fields — too little evidence to move a.
+ */
+export function fitPowerA(fields: PowerField[]): { a: number; fields: number; logLossRaw: number; logLossCal: number } | null {
+  const usable = fields.filter((f) => f.winner >= 0 && f.winner < f.p.length && f.p.length >= 2);
+  if (usable.length < 100) return null;
+  let lo = POWER_A_MIN, hi = POWER_A_MAX;
+  const gr = (Math.sqrt(5) - 1) / 2;
+  let c = hi - gr * (hi - lo), d = lo + gr * (hi - lo);
+  let fc = powerLogLoss(usable, c), fd = powerLogLoss(usable, d);
+  for (let i = 0; i < 80 && hi - lo > 1e-6; i++) {
+    if (fc < fd) { hi = d; d = c; fd = fc; c = hi - gr * (hi - lo); fc = powerLogLoss(usable, c); }
+    else { lo = c; c = d; fc = fd; d = lo + gr * (hi - lo); fd = powerLogLoss(usable, d); }
+  }
+  const a = Math.round(((lo + hi) / 2) * 10000) / 10000;
+  return {
+    a,
+    fields: usable.length,
+    logLossRaw: Math.round(powerLogLoss(usable, 1) * 100000) / 100000,
+    logLossCal: Math.round(powerLogLoss(usable, a) * 100000) / 100000,
+  };
+}
+
+/** Mean field log loss at a given exponent (holdout gating). */
+export function powerFieldLogLoss(fields: PowerField[], a: number): number | null {
+  const usable = fields.filter((f) => f.winner >= 0 && f.winner < f.p.length && f.p.length >= 2);
+  if (!usable.length) return null;
+  return Math.round(powerLogLoss(usable, sanitizePowerA(a)) * 100000) / 100000;
 }
