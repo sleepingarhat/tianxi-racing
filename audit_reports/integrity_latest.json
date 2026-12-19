@@ -1,5 +1,5 @@
 {
-  "scan_date": "2026-12-18",
+  "scan_date": "2026-12-19",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
   "overall_severity": "critical",
   "critical_gap_count": 11,
@@ -32,8 +32,8 @@
     },
     "horse_profiles": {
       "name": "horse_profiles",
-      "expected": 1259,
-      "present": 1259,
+      "expected": 1250,
+      "present": 1250,
       "missing": [],
       "stale": [],
       "pending": [],
@@ -44,8 +44,8 @@
     },
     "horse_form_records": {
       "name": "horse_form_records",
-      "expected": 1259,
-      "present": 1259,
+      "expected": 1250,
+      "present": 1250,
       "missing": [],
       "stale": [],
       "pending": [],
@@ -119,17 +119,17 @@
       "stale": [],
       "pending": [],
       "notes": [
-        "trial rows: 11270"
+        "trial rows: 11376"
       ],
       "severity": "ok"
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 2,
-      "present": 0,
+      "expected": 3,
+      "present": 1,
       "missing": [
-        "2026-12-20",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-26"
       ],
       "stale": [],
       "pending": [],
