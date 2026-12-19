@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T17:16:48+00:00",
+  "generated_at": "2026-12-19T10:01:49+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "90d9d18abcd9ac06cdc8ee51f0d6aaa706a11ed1",
+  "git_head": "3aed4966a6a8f2113aeb8781aa9f2b0b5a36d12f",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -133,11 +133,11 @@
     "trials": {
       "results": {
         "path": "trials/trial_results.csv",
-        "row_count": 11270
+        "row_count": 11376
       },
       "sessions": {
         "path": "trials/trial_sessions.csv",
-        "row_count": 1344
+        "row_count": 1354
       },
       "note": "HKJC retains ~176 days only; pre-2025-03-13 irrecoverable"
     },
@@ -175,7 +175,7 @@
   "integrity": {
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
-    "scan_date": "2026-12-18",
+    "scan_date": "2026-12-19",
     "overall_severity": "critical",
     "critical_gap_count": 11,
     "warn_gap_count": 2,
