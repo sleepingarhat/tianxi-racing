@@ -1,6 +1,6 @@
 # TX-Oracle Engine Sanity Report
 
-_Generated 2026-12-18T07:43Z (HK today = 2026-12-18) · season=in_season_
+_Generated 2026-12-19T07:24Z (HK today = 2026-12-19) · season=in_season_
 
 This file is written by `engine_sanity_daily.yml`.
 
@@ -12,7 +12,7 @@ This file is written by `engine_sanity_daily.yml`.
 | lgb_predict_upcoming.yml | none | - | 0 |
 | lgb_backfill.yml | none | - | 0 |
 | lgb_walkforward.yml | none | - | 0 |
-| capy_racecard.yml | success | 2026-12-18T06:05:28Z | 5 |
+| capy_racecard.yml | success | 2026-12-19T05:52:24Z | 5 |
 | capy_results.yml | none | - | 0 |
 | engine_sanity_daily.yml | none | - | 0 |
 
