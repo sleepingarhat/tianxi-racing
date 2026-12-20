@@ -1,6 +1,7 @@
 import { collectDisplayOdds } from './lib/odds-collection';
 import { maybeDispatchCapyOdds } from './lib/capy-odds-dispatch';
 import { maybeDispatchElo } from './lib/elo-cf-dispatch';
+import { maybeRecordGoingSnapshot } from './lib/going-snapshot';
 import { captureLockOdds, readLockOdds } from './lib/lock-odds';
 import { recoverOriginalFreeze, recentlyVerifiedOriginal } from './lib/freeze-recovery';
 import { computeFreezeLedger } from './lib/freeze-ledger';
@@ -585,6 +586,9 @@ app.onError((err, c) => {
         // Power-calibration auto-enable / monthly refit check (single-row
         // read; apply attempt throttled inside). Lets first enable land
         // within minutes of deploy instead of waiting for 03:00 HKT.
+        // Race-day going snapshots into D1 (15-min aligned, content-hash
+        // deduped, recording/research only — never a model input).
+        ctx.waitUntil(maybeRecordGoingSnapshot(env).then(r => { if (r.action !== 'disabled' && r.action !== 'off-alignment') console.log('[cron] going snapshot', r); }).catch(e => console.error('[cron] going snapshot failed', String(e))));
         ctx.waitUntil(maybeRefitPowerCalibration(env).then((r) => console.log('[cron] power calibration refit', r)));
         return;
       }

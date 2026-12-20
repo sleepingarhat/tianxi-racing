@@ -25,6 +25,7 @@
     "test:lock-window": "bun scripts/test-lock-window.ts",
     "test:capy-odds-dispatch": "bun scripts/test-capy-odds-dispatch.ts",
     "test:elo-cf-dispatch": "bun scripts/test-elo-cf-dispatch.ts",
+    "test:data-gaps": "bun scripts/test-data-gaps.ts",
     "test:watch-events": "tsx scripts/test-watch-events.ts",
     "test:cors-policy": "tsx scripts/test-cors-policy.ts",
     "test:security-guards": "bun scripts/test-security-guards.ts",
