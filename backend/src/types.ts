@@ -63,6 +63,10 @@ export interface Env {
   /** '1' = cron 首次自動啟用 power 校準（Siu 2026-12-18 批准凍結前啟用）；
    *  rollback 後 power.a=1 已存，唔會自動重開。改 "0" 停用自動啟用。 */
   POWER_CALIB_AUTO_ENABLE?: string;
+  /** '1' 先會喺賽日每15分鐘記錄going snapshot入D1（code預設關，wrangler.toml開關）。回滾改 "0"。 */
+  GOING_SNAPSHOT_ENABLED?: string;
+  /** '1' 先會喺開跑前5分鐘窗口內等到T-2/T-1再收集WIN/PLA（code預設關）。回滾改 "0"。 */
+  ODDS_LATE_SNAPSHOT_ENABLED?: string;
 }
 
 // =============================================

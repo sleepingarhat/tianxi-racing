@@ -41,6 +41,14 @@ ELO_CF_DISPATCH_ENABLED = "1"
 # （Siu 2026-12-18 批准 20/12 凍結前啟用；admin token 唔喺自動化手上）。
 # rollback 後 power.a=1 已存，唔會自動重開；改 "0" 停用自動啟用。
 POWER_CALIB_AUTO_ENABLE = "1"
+# Going snapshot開關：賽日每15分鐘記錄官方going/讀數入D1 going_snapshots
+# （content-hash去重，只作記錄/研究，唔入模型/凍結）。"1" = 開
+# （Siu 2026-12-19批准補數據缺口）。回滾：改 "0" 再部署。
+GOING_SNAPSHOT_ENABLED = "1"
+# T-2/T-1賠率加密開關：*/5 tick喺開跑前5分鐘窗口等到T-2/T-1再收集
+# WIN/PLA（每場多2次普通查詢，source worker-display-odds-late-v1）。
+# "1" = 開（Siu 2026-12-19批准）。回滾：改 "0" 再部署。
+ODDS_LATE_SNAPSHOT_ENABLED = "1"
 # LEGACY_CRON_SECRET_FALLBACK 唔放喺呢度：輪換完成後用 `wrangler secret put LEGACY_CRON_SECRET_FALLBACK`（值 off）
 # TIMESFM_API_URL set later when RunPod endpoint ready
 

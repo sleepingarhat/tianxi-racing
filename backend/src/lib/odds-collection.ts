@@ -38,6 +38,49 @@ query racing($date: String, $venueCode: String, $oddsTypes: [OddsType], $raceNo:
   }
 }`;
 type Pool = { oddsType: string; oddsNodes?: { combString: string; oddsValue: unknown }[] };
+type RaceRef = { venue: string; race_number: number; post_time: string | null };
+
+/**
+ * Late WIN/PLA snapshots (T-2 / T-1) — coverage audit 2026-12-19.
+ * The 5-minute cron lands on T-5, then the next tick is after post, so T-2/T-1
+ * were never captured. No new cron trigger (account trigger budget):
+ * when a race posts within the next 5 minutes, this tick waits and
+ * collects that one race again at post-120s and post-60s. Two extra
+ * ordinary WIN/PLA queries per race; recording only, never a model or
+ * freeze input. Switch ODDS_LATE_SNAPSHOT_ENABLED='1' (code default
+ * off, wrangler.toml carries it); rollback '0' + redeploy.
+ */
+export function lateSnapshotPlan(races: RaceRef[], now: number, enabled: boolean) {
+  if (!enabled) return [];
+  const plan: { venue: string; race_number: number; atMs: number; offsetSec: number }[] = [];
+  for (const race of races) {
+    const post = race.post_time ? Date.parse(race.post_time) : NaN;
+    if (!Number.isFinite(post) || post <= now || post > now + 5 * 60_000) continue;
+    for (const offsetSec of [120, 60]) {
+      const atMs = post - offsetSec * 1000;
+      if (atMs > now + 5_000) plan.push({ venue: race.venue, race_number: race.race_number, atMs, offsetSec });
+    }
+  }
+  return plan.sort((a, b) => a.atMs - b.atMs);
+}
+
+async function collectRaceOdds(env: Env, date: string, race: RaceRef, source: string): Promise<number> {
+  const response = await fetch('https://info.cld.hkjc.com/graphql/base/', { method:'POST', headers:{'content-type':'application/json'},
+    body:JSON.stringify({query:ODDS_QUERY,variables:{date,venueCode:race.venue,raceNo:race.race_number,oddsTypes:['WIN','PLA']}}), signal:AbortSignal.timeout(12_000) });
+  if (!response.ok) throw new Error(`hkjc-odds-${response.status}`);
+  const body = await response.json() as { errors?: unknown[]; data?: {raceMeetings?: {pmPools?: Pool[]}[]} };
+  if (body.errors?.length) throw new Error('hkjc-odds-graphql-error');
+  const pools = body.data?.raceMeetings?.[0]?.pmPools ?? [];
+  const win = pools.find(p => p.oddsType === 'WIN');
+  if (!win?.oddsNodes?.some(n => parseOdds(n.oddsValue) !== null)) throw new Error('empty-win-pool');
+  const snapshot = new Date().toISOString();
+  const statements = pools.filter(p => ['WIN','PLA'].includes(p.oddsType)).flatMap(p => (p.oddsNodes ?? []).filter(n => /^\d{1,2}$/.test(n.combString)).map(n =>
+    env.DB.prepare(`INSERT OR IGNORE INTO odds_snapshots(id,race_date,venue,race_number,pool_type,combination,odds,snapshot_at,source_commit) VALUES (?,?,?,?,?,?,?,?,?)`)
+      .bind(crypto.randomUUID(),date,race.venue,race.race_number,p.oddsType,n.combString.padStart(2,'0'),parseOdds(n.oddsValue),snapshot,source)));
+  if (!statements.length) throw new Error('no-odds-rows');
+  await env.DB.batch(statements);
+  return statements.length;
+}
 /** Active local race-day display odds only; never touches model or frozen records. */
 export async function readOddsFreshness(db: Env['DB'], now = Date.now()) {
   const today = new Date(now + 8 * 3600_000).toISOString().slice(0, 10);
@@ -57,21 +100,7 @@ export async function collectDisplayOdds(env: Env) {
   let written = 0;
   for (const race of before.races ?? []) {
     try {
-      const response = await fetch('https://info.cld.hkjc.com/graphql/base/', { method:'POST', headers:{'content-type':'application/json'},
-        body:JSON.stringify({query:ODDS_QUERY,variables:{date:before.date,venueCode:race.venue,raceNo:race.race_number,oddsTypes:['WIN','PLA']}}), signal:AbortSignal.timeout(12_000) });
-      if (!response.ok) throw new Error(`hkjc-odds-${response.status}`);
-      const body = await response.json() as { errors?: unknown[]; data?: {raceMeetings?: {pmPools?: Pool[]}[]} };
-      if (body.errors?.length) throw new Error('hkjc-odds-graphql-error');
-      const pools = body.data?.raceMeetings?.[0]?.pmPools ?? [];
-      const win = pools.find(p => p.oddsType === 'WIN');
-      if (!win?.oddsNodes?.some(n => parseOdds(n.oddsValue) !== null)) throw new Error('empty-win-pool');
-      const snapshot = new Date().toISOString();
-      const statements = pools.filter(p => ['WIN','PLA'].includes(p.oddsType)).flatMap(p => (p.oddsNodes ?? []).filter(n => /^\d{1,2}$/.test(n.combString)).map(n =>
-        env.DB.prepare(`INSERT OR IGNORE INTO odds_snapshots(id,race_date,venue,race_number,pool_type,combination,odds,snapshot_at,source_commit) VALUES (?,?,?,?,?,?,?,?,?)`)
-          .bind(crypto.randomUUID(),before.date,race.venue,race.race_number,p.oddsType,n.combString.padStart(2,'0'),parseOdds(n.oddsValue),snapshot,'worker-display-odds-v1')));
-      if (!statements.length) throw new Error('no-odds-rows');
-      await env.DB.batch(statements);
-      written += statements.length;
+      written += await collectRaceOdds(env, before.date, race, 'worker-display-odds-v1');
     } catch (e) { errors.push(race.race_number); console.error('[odds-collection]',race.race_number,String(e)); }
   }
   const after = await readOddsFreshness(env.DB);
@@ -89,5 +118,17 @@ export async function collectDisplayOdds(env: Env) {
       } catch { console.warn('[odds-freshness] notification not delivered'); }
     }
   }
-  return {ok:errors.length===0, written, failedRaces:errors, staleRaces:after.stale.map(r => r.race_number)};
+  // T-2/T-1 late snapshots for a race posting inside this tick window.
+  const latePlan = lateSnapshotPlan(before.races ?? [], Date.now(),
+    String(env.ODDS_LATE_SNAPSHOT_ENABLED ?? '') === '1');
+  let lateWritten = 0; const lateErrors: number[] = [];
+  for (const item of latePlan) {
+    const waitMs = item.atMs - Date.now();
+    if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
+    try {
+      lateWritten += await collectRaceOdds(env, before.date, item, 'worker-display-odds-late-v1');
+    } catch (e) { lateErrors.push(item.race_number); console.error('[odds-collection late]',item.race_number,item.offsetSec,String(e)); }
+  }
+  return {ok:errors.length===0, written, failedRaces:errors, staleRaces:after.stale.map(r => r.race_number),
+    lateSnapshots: latePlan.map(i => ({ race: i.race_number, offsetSec: i.offsetSec })), lateWritten, lateErrors};
 }
