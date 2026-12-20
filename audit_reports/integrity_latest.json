@@ -1,22 +1,29 @@
 {
-  "scan_date": "2026-12-19",
+  "scan_date": "2026-12-20",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
   "overall_severity": "critical",
   "critical_gap_count": 11,
-  "warn_gap_count": 2,
+  "warn_gap_count": 7,
   "recommendation": "gha_next_delta_will_fix",
   "categories": {
     "race_artefacts": {
       "name": "race_artefacts",
-      "expected": 860,
+      "expected": 865,
       "present": 860,
       "missing": [],
       "stale": [],
-      "pending": [],
-      "notes": [
-        "Official cancellation notices verified: 2025-09-24, 2026-09-20"
+      "pending": [
+        "results_2026-12-20",
+        "commentary_2026-12-20",
+        "dividends_2026-12-20",
+        "sectional_times_2026-12-20",
+        "video_links_2026-12-20"
       ],
-      "severity": "ok"
+      "notes": [
+        "Official cancellation notices verified: 2025-09-24, 2026-09-20",
+        "same-day artefacts pending until verified final start +30m: 2026-12-20T18:20:00+08:00"
+      ],
+      "severity": "warn"
     },
     "fixtures_cache": {
       "name": "fixtures_cache",

@@ -1,6 +1,6 @@
-# Data Integrity Audit · 2026-12-19
+# Data Integrity Audit · 2026-12-20
 
-**Overall:** 🔴 `critical`  ·  critical gaps: **11**  ·  warn gaps: 2
+**Overall:** 🔴 `critical`  ·  critical gaps: **11**  ·  warn gaps: 7
 
 **Recommendation:** `gha_next_delta_will_fix`
 
@@ -8,7 +8,7 @@
 
 | Category | Severity | Expected | Present | Missing | Stale | Pending | Notes |
 |---|---|---|---|---|---|---|---|
-| race_artefacts | 🟢 ok | 860 | 860 | 0 | 0 | 0 | Official cancellation notices verified: 2025-09-24, 2026-09-20 |
+| race_artefacts | 🟡 warn | 865 | 860 | 0 | 0 | 5 | Official cancellation notices verified: 2025-09-24, 2026-09-20; same-day artefacts pending until verified final start +30m: 2026-12-20T18:20:00+08:00 |
 | fixtures_cache | 🟢 ok | 1 | 233 | 0 | 0 | 0 | total cached race days: 233 |
 | horse_profiles | 🟢 ok | 1250 | 1250 | 0 | 0 | 0 | total profiles in DB: 6273 |
 | horse_form_records | 🟢 ok | 1250 | 1250 | 0 | 0 | 0 | total form_records files: 6273 |
