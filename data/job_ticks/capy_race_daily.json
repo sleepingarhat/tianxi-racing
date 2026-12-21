@@ -1,11 +1,11 @@
 {
   "job": "capy_race_daily",
   "status": "ok",
-  "at": "2026-12-20T23:45:07Z",
+  "at": "2026-12-21T07:30:25Z",
   "meta": {
     "date": "2026-12-20",
     "rows": "149"
   },
-  "run_id": "50696379103",
-  "sha": "d5101843c4bcca8a84a7adbb71fdaee4f4779f2a"
+  "run_id": "50751579125",
+  "sha": "2a2c3e1fb1f7ac97fb10fdb0fd1f636fc0a38c69"
 }
