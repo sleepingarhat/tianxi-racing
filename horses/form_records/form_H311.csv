@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+H311,295,12,20/12/26,沙田,草地,C+3,1200,好,2,3,84,丁冠豪,紀仁安,10-1/4,50,121,5 5 12,1.10.73,1219,H
 H311,231,06,29/11/26,沙田,草地,C,1000,好,2,5,85,丁冠豪,楊明綸,3-1/4,15,120,5 5 6,0.57.59,1213,H
 H311,736,WV,04/06/25,跑馬地,草地,A,1200,好/黏,2,--,90,丁冠豪,梁家俊,--,--,129,--,--,--,--
 H311,632,01,30/04/25,跑馬地,草地,C+3,1000,好/快,2,5,83,丁冠豪,梁家俊,3/4,4.3,121,1 1 1,0.56.08,1222,H
