@@ -36,7 +36,7 @@ import { manifestFor, ensureModelManifestTable } from '../lib/model-manifest';
 import { computeFreezeLedger } from '../lib/freeze-ledger';
 import { cachedJson, jsonEtag } from '../lib/edge-cache';
 import { hasVerifiedProJwt, mayReadValueFields } from '../lib/pro-gate';
-import { todayPicksViewForRequest } from '../lib/tg-reader';
+import { hasReaderCredential, hasVerifiedUserJwt, todayPicksViewForRequest } from '../lib/tg-reader';
 import { hitRateBodyForNonAdmin } from '../lib/hit-rate-access';
 import { getDataStats } from '../lib/data-stats';
 import { FreezeBlockedError } from '../lib/freeze-recovery';
@@ -4127,6 +4127,12 @@ analyzeRoutes.get('/factors', (c) => {
 
         // GET /api/analyze/residuals?days=365 — 殘差診斷：按班次／路程／場地／賠率／馬場找系統性偏差
         analyzeRoutes.get('/residuals', async (c) => {
+          // 殘差診斷（engine.deep）要註冊會員：管理員／網站伺服器憑證／已核實登入先派，訪客拒絕。
+          const residualsAdmin = await hasAdminAccess(c, ADMIN_AUTH_POLICY.SESSION_OR_BEARER);
+          if (!residualsAdmin && !(await hasReaderCredential(c)) && !(await hasVerifiedUserJwt(c))) {
+            c.header('Cache-Control', 'private, no-store');
+            return c.json({ error: '需要註冊會員' }, 401);
+          }
           try {
             const days = Math.max(30, Math.min(1095, parseInt(c.req.query('days') || '365', 10) || 365));
             return c.json(await summarizeResiduals(c.env.DB, days));
@@ -4521,6 +4527,11 @@ analyzeRoutes.get('/factors', (c) => {
         try {
           const db = c.env.DB;
           const admin = await hasAdminAccess(c, ADMIN_AUTH_POLICY.SESSION_OR_BEARER);
+          // 策略盈虧（strategy）要 Pro：管理員／網站伺服器憑證（網站端已核實 Pro tier）／已核實 Pro JWT 先派，訪客拒絕，金額唔公開。
+          if (!admin && !(await hasReaderCredential(c)) && !(await hasVerifiedProJwt(c))) {
+            c.header('Cache-Control', 'private, no-store');
+            return c.json({ error: '需要 Pro 會員' }, 401);
+          }
           const engine: EloEngine = admin && c.req.query('engine') === 'v11' ? 'v11' : 'v12';
           const today = new Date().toISOString().substring(0, 10);
           const refresh = admin && c.req.query('refresh') === '1';
