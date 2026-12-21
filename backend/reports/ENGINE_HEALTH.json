@@ -1,22 +1,22 @@
 {
   "schemaVersion": 3,
-  "generatedHKT": "2026-12-20 15:33 HKT",
+  "generatedHKT": "2026-12-21 16:21 HKT",
   "engine": "TX-Oracle v3.2",
   "season": {
     "status": "in_season",
     "mode": "auto",
-    "today": "2026-12-20",
-    "lastMeeting": null,
-    "nextMeeting": null,
-    "gapDays": null,
-    "reason": "no future meeting yet but gap within normal in-season range (fail-open)",
+    "today": "2026-12-21",
+    "lastMeeting": "2026-12-20",
+    "nextMeeting": "2026-12-23",
+    "gapDays": 1,
+    "reason": "next HK meeting known (2026-12-23)",
     "label": "賽季進行中"
   },
-  "overall": "WATCH",
+  "overall": "PASS",
   "summary": "結構閘通過，臨場盤不入 LGB。季節、live 曲線、健康檔三項即時讀 DB。 鎖點已對齊 T−1.5h：首場開跑前 90 分鐘鎖死全日四擇。",
   "counts": {
-    "pass": 13,
-    "watch": 3,
+    "pass": 16,
+    "watch": 0,
     "fail": 0
   },
   "constraintsLive": {
@@ -40,10 +40,10 @@
     "publicRule": "未凍結一律標「初版」；只有 frozen=true 先算最終版，戰績只計最終版。"
   },
   "latestFrozenDay": {
-    "date": null,
-    "rows": 0,
-    "lgbRows": 0,
-    "alpha": null
+    "date": "2026-12-23",
+    "rows": 108,
+    "lgbRows": 108,
+    "alpha": 0.88
   },
   "checks": [
     {
@@ -86,7 +86,7 @@
       "id": "season",
       "label": "季節自動感應",
       "status": "PASS",
-      "detail": "賽季進行中（mode=auto）· 上仗 — · 下場 —。"
+      "detail": "賽季進行中（mode=auto）· 上仗 2026-12-20 · 下場 2026-12-23 · gap 1 日。"
     },
     {
       "id": "elo_v12",
@@ -127,20 +127,20 @@
     {
       "id": "diag_persist",
       "label": "健康檔公開落地",
-      "status": "WATCH",
-      "detail": "健康檔即時組成，但未讀到凍結日診斷。"
+      "status": "PASS",
+      "detail": "健康檔即時由 DB 組成（季節 + 2026-12-23 凍結日診斷），唔再讀寫死常數。"
     },
     {
       "id": "live_curve",
       "label": "當日 live 曲線",
-      "status": "WATCH",
-      "detail": "未見任何凍結賽日紀錄（prediction_log 空或查詢失敗）。"
+      "status": "PASS",
+      "detail": "最近凍結賽日 2026-12-23：108 匹入帳、108 匹有 LGB 分、α=0.88。"
     },
     {
       "id": "display_odds_freshness",
       "label": "賽日市場盤口時效",
-      "status": "WATCH",
-      "detail": "盤口時效讀取未成功，不代表資料正常。"
+      "status": "PASS",
+      "detail": "非本地賽日投注窗口或已全日開跑，不按舊盤口誤報。"
     }
   ]
 }
