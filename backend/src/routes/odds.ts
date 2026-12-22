@@ -3,6 +3,34 @@ import type { Env } from '../types';
 
 export const oddsRoutes = new Hono<{ Bindings: Env }>();
 
+// GET /api/odds/:date/:venue/pools — Pool totals for all races on a day
+// NOTE: must be registered BEFORE /:date/:venue/:raceNo — Hono matches in
+// registration order, so 'pools' was captured as raceNo (Number('pools') is
+// NaN) and this route always answered 400 Invalid params (observed live
+// 2026-12-20 and 2026-12-22).
+// Returns only the latest snapshot per (race, pool): the previous query
+// returned every snapshot of the day (~5.5k rows for 2026-12-20 ST).
+// idx_pool_totals_lookup (race_date, venue, race_number, pool_type,
+// snapshot_at) makes the correlated MAX an index tail lookup.
+oddsRoutes.get('/:date/:venue/pools', async (c) => {
+  const date  = c.req.param('date');
+  const venue = c.req.param('venue').toUpperCase();
+
+  const { results } = await c.env.DB.prepare(`
+    SELECT race_number, pool_type, total_investment, snapshot_at
+    FROM pool_totals p
+    WHERE race_date = ? AND venue = ?
+      AND snapshot_at = (
+        SELECT MAX(snapshot_at) FROM pool_totals
+        WHERE race_date = p.race_date AND venue = p.venue
+          AND race_number = p.race_number AND pool_type = p.pool_type
+      )
+    ORDER BY race_number, pool_type
+  `).bind(date, venue).all();
+
+  return c.json({ date, venue, pools: results ?? [] });
+});
+
 // GET /api/odds/:date/:venue/:raceNo — 最新賠率快照（按日期/場地/場次）
 // Schema: odds_snapshots(race_date, venue, race_number, pool_type, combination, odds, snapshot_at)
 oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
@@ -26,13 +54,23 @@ oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
     return c.json({ error: '暫時冇賠率數據', date, venue, raceNo }, 404);
   }
 
-  // Return all WIN-pool entries from latest snapshot (most useful for display)
+  // Latest snapshot per pool_type. The previous correlated-subquery form
+  // re-ran MAX(snapshot_at) for every row of the race (~65k rows for
+  // 2026-12-20 ST R6) and idx_odds_lookup has combination before
+  // snapshot_at, so each MAX scanned the whole pool — the endpoint took
+  // ~34s and returned 500 live on 2026-12-22 (all races probed).
+  // Grouping first computes each pool's latest once.
   const { results } = await c.env.DB.prepare(`
-    SELECT pool_type, combination, odds, snapshot_at
-    FROM odds_snapshots
-    WHERE race_date = ? AND venue = ? AND race_number = ?
-      AND snapshot_at = (SELECT MAX(s.snapshot_at) FROM odds_snapshots s WHERE s.race_date=? AND s.venue=? AND s.race_number=? AND s.pool_type=odds_snapshots.pool_type)
-    ORDER BY pool_type, CAST(combination AS INTEGER)
+    SELECT o.pool_type, o.combination, o.odds, o.snapshot_at
+    FROM odds_snapshots o
+    JOIN (
+      SELECT pool_type, MAX(snapshot_at) AS latest
+      FROM odds_snapshots
+      WHERE race_date = ? AND venue = ? AND race_number = ?
+      GROUP BY pool_type
+    ) m ON m.pool_type = o.pool_type AND o.snapshot_at = m.latest
+    WHERE o.race_date = ? AND o.venue = ? AND o.race_number = ?
+    ORDER BY o.pool_type, CAST(o.combination AS INTEGER)
   `).bind(date, venue, raceNo, date, venue, raceNo).all();
 
   // Also fetch pool totals for same snapshot time (nearest available)
@@ -89,19 +127,4 @@ oddsRoutes.get('/:date/:venue/:raceNo/history/:pool', async (c) => {
   `).bind(date, venue, raceNo, pool).all();
 
   return c.json({ date, venue, raceNo, pool, history: results ?? [] });
-});
-
-// GET /api/odds/:date/:venue/pools — Pool totals for all races on a day
-oddsRoutes.get('/:date/:venue/pools', async (c) => {
-  const date  = c.req.param('date');
-  const venue = c.req.param('venue').toUpperCase();
-
-  const { results } = await c.env.DB.prepare(`
-    SELECT race_number, pool_type, total_investment, snapshot_at
-    FROM pool_totals
-    WHERE race_date = ? AND venue = ?
-    ORDER BY race_number, pool_type, snapshot_at DESC
-  `).bind(date, venue).all();
-
-  return c.json({ date, venue, pools: results ?? [] });
 });
