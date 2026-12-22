@@ -42,7 +42,8 @@
     "test:api-v1-keys": "tsx scripts/test-api-v1-keys.ts",
     "test:lab-compare": "tsx scripts/test-lab-compare.ts",
     "test:lab-compare-auth": "tsx scripts/test-lab-compare-auth.ts",
-    "test:lab-elo-baseline": "tsx scripts/test-lab-elo-baseline.ts"
+    "test:lab-elo-baseline": "tsx scripts/test-lab-elo-baseline.ts",
+    "test:odds-pools-route": "bun scripts/test-odds-pools-route.ts"
   },
   "dependencies": {
     "hkjc-api": "^1.0.5",
