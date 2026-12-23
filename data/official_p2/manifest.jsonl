@@ -283,3 +283,9 @@
 {"rows": 91, "scraped_at": "2026-12-22T03:58:15+00:00", "sha256": "af0490cf67f691a49c5911f5ce74185d03403cef34b359bbc64973695e6be749", "surface": "favourites"}
 {"rows": 11, "scraped_at": "2026-12-22T03:58:15+00:00", "sha256": "aa18381638a4ae5f09d99ac470f3fd64f3a342b7d6a6b0bb6716003cccd58c14", "surface": "allowance"}
 {"rows": 40, "scraped_at": "2026-12-22T03:58:15+00:00", "sha256": "140ed3ba177335a7aee1b5b4ab9fc1b678a79a933844e9ad54617d92f191f85c", "surface": "new-horse"}
+{"rows": 545, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "5dab4a6b3a028b1f9c1c170ee46b65df0c6e7bc7e2ebbfee2645ccf5b1636e98", "surface": "rankings"}
+{"rows": 108, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "4fa6e3dbfe193bbbfc168db32de94184ce076a8efe3a722e85f370b3e9115cf7", "surface": "draw"}
+{"rows": 585, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "e38765d0db40807aec51b317fe99fe257c7cf2222b084486529c1d7d7fc7a107", "surface": "pools"}
+{"rows": 91, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "af0490cf67f691a49c5911f5ce74185d03403cef34b359bbc64973695e6be749", "surface": "favourites"}
+{"rows": 11, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "aa18381638a4ae5f09d99ac470f3fd64f3a342b7d6a6b0bb6716003cccd58c14", "surface": "allowance"}
+{"rows": 40, "scraped_at": "2026-12-23T03:23:44+00:00", "sha256": "140ed3ba177335a7aee1b5b4ab9fc1b678a79a933844e9ad54617d92f191f85c", "surface": "new-horse"}
