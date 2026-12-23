@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-12-23T18:15:41.000Z",
+  "card_status": null,
+  "completeness": "partial",
+  "content_sha256": "2765c8ca8a575882cebb20352a23b8539147c6aa41f18c9179929938770ddb26",
+  "created_at": "2026-12-23T18:15:41.000Z",
+  "first_post_at": "2026-12-23T18:40:00+08:00",
+  "gaps": [],
+  "last_post_at": "2026-12-23T14:50:00.000Z",
+  "lock_at": "2026-12-23T09:10:00.000Z",
+  "lock_crosscheck": {
+    "local": {
+      "firstPostAt": "2026-12-23T18:40:00+08:00",
+      "lockAt": "2026-12-23T09:10:00.000Z"
+    },
+    "remote": {
+      "firstPostAt": "2026-12-23T18:40:00+08:00",
+      "lockAt": "2026-12-23T09:10:00.000Z"
+    },
+    "status": "match"
+  },
+  "meeting_date": "2026-12-23",
+  "snapshot_id": "a713988a2087f76f89764085e8a296e472c949a43151cb02379017c9226c7e1b",
+  "snapshot_kind": "post_race",
+  "source_commit": "4247aa631c21c51ee7df69eeb7f001a4fa1899c1",
+  "surfaces": [
+    {
+      "captured_at": "2026-12-23T18:15:44+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-23_HV/post_race_20261223T181541Z/official_results_all_runner.csv",
+      "row_count": 36,
+      "source_sha256": "33d474784b5feb7bdb294d3c40bb70bc869b17f4160df333fbbcb9d23d735c4e",
+      "status": "present",
+      "surface": "official_results_all_runner"
+    },
+    {
+      "captured_at": "2026-12-23T18:15:44+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-23_HV/post_race_20261223T181541Z/official_results_all_dividend.csv",
+      "row_count": 156,
+      "source_sha256": "33d474784b5feb7bdb294d3c40bb70bc869b17f4160df333fbbcb9d23d735c4e",
+      "status": "present",
+      "surface": "official_results_all_dividend"
+    },
+    {
+      "captured_at": "2026-12-23T18:15:42+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2026-12-23_HV/post_race_20261223T181541Z/post_race_going.csv",
+      "row_count": 9,
+      "source_sha256": "23322dcaaf68ce6118eb6f5136fb2b6e01b27a4ca4dd53f26e91463fd038db93",
+      "status": "present",
+      "surface": "post_race_going"
+    }
+  ],
+  "venue": "HV"
+}
