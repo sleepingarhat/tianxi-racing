@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T15:16:53+00:00",
+  "generated_at": "2026-12-23T15:51:03+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "ffd432ed769917bd5a71d6f71910ef91126af62e",
+  "git_head": "b55f4812404631ee8a296fa023b23aa730cd8d60",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -15,8 +15,8 @@
     "readme": "README.md"
   },
   "summary": {
-    "race_days": 967,
-    "race_artefact_files": 4829,
+    "race_days": 968,
+    "race_artefact_files": 4834,
     "fixtures_rows": 233,
     "horse_form_files": 6287,
     "horse_profile_rows": 6287,
@@ -49,16 +49,16 @@
       "path_template": "data/{year}/{kind}_{date}.csv",
       "raw_url_template": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/data/{year}/{kind}_{date}.csv",
       "count_by_kind": {
-        "results": 961,
-        "commentary": 967,
-        "dividends": 967,
-        "sectional": 967,
-        "video": 967
+        "results": 962,
+        "commentary": 968,
+        "dividends": 968,
+        "sectional": 968,
+        "video": 968
       },
-      "distinct_race_days": 967,
+      "distinct_race_days": 968,
       "date_range": {
         "start": "2016-01-01",
-        "end": "2026-12-20"
+        "end": "2026-12-23"
       },
       "season_years": [
         2016,
@@ -74,7 +74,7 @@
         2026
       ],
       "example": {
-        "results": "data/2026/results_2026-12-20.csv"
+        "results": "data/2026/results_2026-12-23.csv"
       }
     },
     "fixtures": {
