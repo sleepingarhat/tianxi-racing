@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { dispatchTimeGate, maybeDispatchCapyOdds, normalizeGithubRepo } from '../src/lib/capy-odds-dispatch';
+import { dispatchTimeGate, maybeDispatchCapyOdds, normalizeGithubRepo, slotKey } from '../src/lib/capy-odds-dispatch';
 
 // Mock fetch + mock D1 only — this test never dispatches a real workflow.
 const hk = (s: string) => Date.parse(`${s}+08:00`);
@@ -17,8 +17,8 @@ assert.equal(dispatchTimeGate({ ...baseEnv, CAPY_ODDS_DISPATCH_ENABLED: undefine
 ok('default off without switch');
 assert.equal(dispatchTimeGate({ ...baseEnv, GITHUB_TOKEN: undefined }, hk('2026-12-16T18:10:00')).reason, 'github-token-not-configured');
 ok('missing token skips');
-assert.equal(dispatchTimeGate(baseEnv, hk('2026-12-16T18:15:00')).reason, 'off-alignment');
-ok(':15 tick does not dispatch (10-minute alignment)');
+assert.equal(dispatchTimeGate(baseEnv, hk('2026-12-16T18:15:00')).reason, 'catchup-check');
+ok(':15 tick is catch-up check, not a fresh dispatch');
 assert.equal(dispatchTimeGate(baseEnv, hk('2026-12-16T08:50:00')).reason, 'outside-window');
 ok('before 09:00 HKT skips');
 assert.equal(dispatchTimeGate(baseEnv, hk('2026-12-16T23:00:00')).reason, 'outside-window');
@@ -28,10 +28,19 @@ assert.deepEqual(due, { dispatch: true, reason: 'due', hktDate: '2026-12-16' });
 ok('18:10 HKT race evening is due');
 
 // ── dispatch behaviour with mocks ──
-function mockDb(count: number) {
+function mockDb(count: number, receipts: any[] = []) {
   return {
-    prepare: () => ({
-      bind: () => ({ first: async () => ({ c: count }), run: async () => ({}) }),
+    receipts,
+    prepare: (sql: string) => ({
+      bind: (...args: any[]) => ({
+        first: async () => sql.includes('capy_dispatch_receipts')
+          ? { c: receipts.filter(r => r.slot === args[0] && r.action.startsWith('dispatched')).length }
+          : { c: count },
+        run: async () => {
+          if (sql.startsWith('INSERT INTO capy_dispatch_receipts')) receipts.push({ action: args[1], slot: args[4] });
+          return {};
+        },
+      }),
       run: async () => ({}),
     }),
   } as any;
@@ -78,4 +87,23 @@ r = await maybeDispatchCapyOdds(
 assert.deepEqual(r, { ok: false, action: 'github-fetch-failed' });
 ok('fetch throw surfaces as failure, no throw');
 
+
+// ── hardening: catch-up + dedupe + slot ──
+assert.equal(slotKey(hk('2026-12-23T21:55:00'), -5), '2026-12-23T21:50');
+ok('slot key floors to 10-minute HKT slot');
+assert.equal(dispatchTimeGate(baseEnv, hk('2026-12-23T21:55:00')).reason, 'catchup-check');
+ok(':55 tick is catch-up check for missed :50 slot');
+
+calls = [];
+const receipts: any[] = [];
+r = await maybeDispatchCapyOdds({ ...baseEnv, DB: mockDb(108, receipts) }, hk('2026-12-23T21:55:00'), mockFetch(204) as any);
+assert.deepEqual(r, { ok: true, action: 'dispatched-catchup', githubStatus: 204 });
+assert.equal(receipts[0].slot, '2026-12-23T21:50');
+ok('missed slot catch-up dispatches and receipts the missed slot');
+
+calls = [];
+r = await maybeDispatchCapyOdds({ ...baseEnv, DB: mockDb(108, receipts) }, hk('2026-12-23T21:55:00'), mockFetch(204) as any);
+assert.deepEqual(r, { ok: true, action: 'already-dispatched' });
+assert.equal(calls.length, 0);
+ok('already-dispatched slot does not double dispatch');
 console.log(`\n${n} checks passed`);

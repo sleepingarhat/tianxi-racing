@@ -44,6 +44,15 @@ export function dispatchTimeGate(
   if (env.CAPY_ODDS_DISPATCH_ENABLED !== '1') return { dispatch: false, reason: 'disabled', hktDate };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { dispatch: false, reason: 'github-token-not-configured', hktDate };
   const minute = hkt.getUTCMinutes();
+  // :05 ticks are catch-up checks for a missed :00 slot (e.g. 2026-12-23
+  // 21:50 tick never landed and nothing retried it).
+  if (minute % 10 === 5) {
+    const hour5 = hkt.getUTCHours();
+    if (hour5 < DISPATCH_WINDOW_HKT.startHour || hour5 >= DISPATCH_WINDOW_HKT.endHour) {
+      return { dispatch: false, reason: 'outside-window', hktDate };
+    }
+    return { dispatch: true, reason: 'catchup-check', hktDate };
+  }
   if (minute % 10 !== 0) return { dispatch: false, reason: 'off-alignment', hktDate };
   const hour = hkt.getUTCHours();
   if (hour < DISPATCH_WINDOW_HKT.startHour || hour >= DISPATCH_WINDOW_HKT.endHour) {
@@ -76,17 +85,46 @@ export function normalizeGithubRepo(raw: string | undefined): string {
   return repo;
 }
 
-/** Append-only receipt so dispatch outcomes are visible without Worker logs
- * (observability is off; console.log is not retrievable after the fact). */
-async function recordReceipt(env: Env, action: string, status: number | null, detail: string): Promise<void> {
-  try {
-    await env.DB.prepare(
-      `CREATE TABLE IF NOT EXISTS capy_dispatch_receipts (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, action TEXT NOT NULL, github_status INTEGER, detail TEXT)`,
-    ).run();
-    await env.DB.prepare(
-      `INSERT INTO capy_dispatch_receipts (at, action, github_status, detail) VALUES (?, ?, ?, ?)`,
-    ).bind(new Date().toISOString(), action, status, detail.slice(0, 200)).run();
-  } catch { /* receipt failure must never break the tick */ }
+/** HKT 10-minute slot key, e.g. 2026-12-23T21:50. */
+export function slotKey(now = Date.now(), offsetMinutes = 0): string {
+  const hkt = new Date(now + 8 * 3600_000 + offsetMinutes * 60_000);
+  hkt.setUTCMinutes(Math.floor(hkt.getUTCMinutes() / 10) * 10, 0, 0);
+  return hkt.toISOString().slice(0, 16);
+}
+
+async function ensureReceiptTable(env: Env): Promise<void> {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS capy_dispatch_receipts (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, action TEXT NOT NULL, github_status INTEGER, detail TEXT, slot TEXT)`,
+  ).run();
+  try { await env.DB.prepare(`ALTER TABLE capy_dispatch_receipts ADD COLUMN slot TEXT`).run(); } catch { /* column exists */ }
+  await env.DB.prepare(
+    `CREATE UNIQUE INDEX IF NOT EXISTS capy_receipts_dispatched_slot ON capy_dispatch_receipts(slot) WHERE action IN ('dispatched','dispatched-catchup') AND slot IS NOT NULL`,
+  ).run();
+}
+
+/** Append-only receipt. Failure is retried once and logged loudly — never
+ * silently swallowed (2026-12-20: 7 D1 write failures vanished). */
+async function recordReceipt(env: Env, action: string, status: number | null, detail: string, slot: string): Promise<boolean> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await ensureReceiptTable(env);
+      await env.DB.prepare(
+        `INSERT INTO capy_dispatch_receipts (at, action, github_status, detail, slot) VALUES (?, ?, ?, ?, ?)`,
+      ).bind(new Date().toISOString(), action, status, detail.slice(0, 200), slot).run();
+      return true;
+    } catch (e) {
+      if (attempt === 1) console.error('[capy-dispatch] RECEIPT WRITE FAILED', action, slot, String(e).slice(0, 180));
+    }
+  }
+  return false;
+}
+
+async function hasDispatched(env: Env, slot: string): Promise<boolean> {
+  await ensureReceiptTable(env);
+  const row = await env.DB.prepare(
+    `SELECT COUNT(*) AS c FROM capy_dispatch_receipts WHERE slot = ? AND action IN ('dispatched','dispatched-catchup')`,
+  ).bind(slot).first<{ c: number }>();
+  return (row?.c ?? 0) > 0;
 }
 
 /**
@@ -111,9 +149,20 @@ export async function maybeDispatchCapyOdds(
     raceDay = (row?.c ?? 0) > 0;
   } catch (e) {
     console.error('[capy-dispatch] race-day check failed', String(e));
+    await recordReceipt(env, 'race-day-check-failed', null, String(e).slice(0, 180), slotKey(now));
     return { ok: false, action: 'race-day-check-failed' };
   }
   if (!raceDay) return { ok: true, action: 'no-local-race-day' };
+
+  const isCatchup = gate.reason === 'catchup-check';
+  const slot = slotKey(now, isCatchup ? -5 : 0);
+  try {
+    if (await hasDispatched(env, slot)) return { ok: true, action: 'already-dispatched' };
+  } catch (e) {
+    console.error('[capy-dispatch] receipt lookup failed', slot, String(e).slice(0, 180));
+    await recordReceipt(env, 'receipt-lookup-failed', null, String(e).slice(0, 180), slot);
+    return { ok: false, action: 'receipt-lookup-failed' };
+  }
 
   try {
     const repo = normalizeGithubRepo(env.GITHUB_REPO);
@@ -136,16 +185,18 @@ export async function maybeDispatchCapyOdds(
     );
     if (res.status === 200 || res.status === 204) {
       console.log('[capy-dispatch] dispatched', gate.hktDate);
-      await recordReceipt(env, 'dispatched', res.status, repo);
-      return { ok: true, action: 'dispatched', githubStatus: res.status };
+      const action = isCatchup ? 'dispatched-catchup' : 'dispatched';
+      const recorded = await recordReceipt(env, action, res.status, repo, slot);
+      if (!recorded) return { ok: false, action: 'dispatched-receipt-failed', githubStatus: res.status };
+      return { ok: true, action, githubStatus: res.status };
     }
     // Status only — never log the token or echo GitHub's body verbatim.
     console.error('[capy-dispatch] github rejected dispatch', res.status);
-    await recordReceipt(env, 'github-dispatch-failed', res.status, repo);
+    await recordReceipt(env, 'github-dispatch-failed', res.status, repo, slot);
     return { ok: false, action: 'github-dispatch-failed', githubStatus: res.status };
   } catch (e) {
     console.error('[capy-dispatch] fetch failed', String(e).slice(0, 180));
-    await recordReceipt(env, 'github-fetch-failed', null, String(e).slice(0, 180));
+    await recordReceipt(env, 'github-fetch-failed', null, String(e).slice(0, 180), slot);
     return { ok: false, action: 'github-fetch-failed' };
   }
 }
