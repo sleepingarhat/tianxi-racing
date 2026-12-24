@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T02:17:10+00:00",
+  "generated_at": "2026-12-24T03:16:04+00:00",
   "generator": "tools/build_manifest.py",
-  "git_head": "07a1aa532d880fc285f78873ed462eb4cab1a4a3",
+  "git_head": "4201077551b1d9160bb9adad3ba84f759beed722",
   "repo": "sleepingarhat/tianxi-database",
   "branch": "main",
   "base_url": {
@@ -18,8 +18,8 @@
     "race_days": 968,
     "race_artefact_files": 4834,
     "fixtures_rows": 233,
-    "horse_form_files": 6287,
-    "horse_profile_rows": 6287,
+    "horse_form_files": 6293,
+    "horse_profile_rows": 6293,
     "jockey_record_files": 72,
     "jockey_profile_rows": 75,
     "trainer_profile_rows": 79,
@@ -90,12 +90,12 @@
     "horses": {
       "profiles": {
         "path": "horses/profiles/horse_profiles.csv",
-        "row_count": 6287
+        "row_count": 6293
       },
       "form_records": {
         "dir": "horses/form_records/",
         "path_template": "horses/form_records/form_{horse_id}.csv",
-        "count": 6287,
+        "count": 6293,
         "sample": [
           "form_A001.csv",
           "form_A002.csv",
@@ -175,10 +175,10 @@
   "integrity": {
     "latest_report": "audit_reports/integrity_latest.json",
     "raw_url": "https://raw.githubusercontent.com/sleepingarhat/tianxi-database/main/audit_reports/integrity_latest.json",
-    "scan_date": "2026-12-23",
+    "scan_date": "2026-12-24",
     "overall_severity": "warn",
     "critical_gap_count": 0,
-    "warn_gap_count": 18,
+    "warn_gap_count": 13,
     "recommendation": "monitor_no_block"
   },
   "policy": {
