@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:51:37.127970+00:00",
+  "generatedAt": "2026-12-24T02:40:20.457051+00:00",
   "source": {
     "name": "香港賽馬會公開馬匹資料",
     "archive": "/home/runner/work/tianxi-racing/tianxi-racing/horses/profiles/horse_profiles.csv",
@@ -7,126 +7,126 @@
   },
   "cohorts": {
     "active": {
-      "horses": 1056,
-      "completeProfiles": 1056,
+      "horses": 1061,
+      "completeProfiles": 1061,
       "completeCoveragePct": 100.0,
       "fields": {
         "countryOfOrigin": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "colour": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sex": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "importType": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "owner": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sire": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "dam": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "damSire": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "seasonStakes": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "totalStakes": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         },
         "currentTrainer": {
-          "present": 1056,
+          "present": 1061,
           "missing": 0,
           "coveragePct": 100.0
         }
       }
     },
     "all": {
-      "horses": 6287,
-      "completeProfiles": 1241,
-      "completeCoveragePct": 19.7,
+      "horses": 6293,
+      "completeProfiles": 1247,
+      "completeCoveragePct": 19.8,
       "fields": {
         "countryOfOrigin": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "colour": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sex": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "importType": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "owner": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sire": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "dam": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "damSire": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "seasonStakes": {
-          "present": 1403,
+          "present": 1409,
           "missing": 4884,
-          "coveragePct": 22.3
+          "coveragePct": 22.4
         },
         "totalStakes": {
-          "present": 6287,
+          "present": 6293,
           "missing": 0,
           "coveragePct": 100.0
         },
         "currentTrainer": {
-          "present": 1241,
+          "present": 1247,
           "missing": 5046,
-          "coveragePct": 19.7
+          "coveragePct": 19.8
         }
       }
     }
