@@ -6,6 +6,13 @@
       "sourceUrl": "https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx?RaceDate=2026%2F10%2F25",
       "date": "2026-10-25",
       "kind": "racing-cancellations"
+    },
+    {
+      "path": "data/racing-cancellations/2026-12-26/cancellation-fc8c02740c5815d96dfba22a54d71b04e87fc3e6469f7023a1a77cca20686b2d.html",
+      "sha256": "fc8c02740c5815d96dfba22a54d71b04e87fc3e6469f7023a1a77cca20686b2d",
+      "sourceUrl": "https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx?RaceDate=2026%2F12%2F26",
+      "date": "2026-12-26",
+      "kind": "racing-cancellations"
     }
   ]
 }
