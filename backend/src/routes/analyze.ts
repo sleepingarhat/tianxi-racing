@@ -51,6 +51,27 @@ import {
 
 export const analyzeRoutes = new Hono<{ Bindings: Env }>();
 
+// D1 cost fix (2026-12-27): draw-bias aggregates are a pure function of
+// (model, venue, asOf, distance buckets) over historical results, yet were
+// recomputed per request (287M rows_read on 2026-12-26). Cache identical
+// results in-isolate for 6h; values are byte-identical to recomputation, so
+// picks cannot change. Clone on hit/store so callers cannot mutate the cache.
+const drawBiasCache = new Map<string, { at: number; map: Map<string, FactorResult> }>();
+function drawCacheGet(key: string): Map<string, FactorResult> | null {
+  const hit = drawBiasCache.get(key);
+  if (!hit || Date.now() - hit.at > 6 * 60 * 60 * 1000) return null;
+  return new Map(hit.map);
+}
+function drawCacheSet(key: string, map: Map<string, FactorResult>): Map<string, FactorResult> {
+  if (drawBiasCache.size > 64) drawBiasCache.clear();
+  drawBiasCache.set(key, { at: Date.now(), map: new Map(map) });
+  return map;
+}
+function drawCacheKey(model: string, entries: any[], venue: string, asOf: string): string {
+  const buckets = [...new Set(entries.map(e => distBucket(e.distance)).filter(Boolean) as number[])].sort((a, b) => a - b);
+  return `${model}|${venue}|${asOf}|${buckets.join(',')}`;
+}
+
 function privateRouteUnavailable(c: any) {
   return c.json({ error: 'Not found' }, 404);
 }
@@ -2607,6 +2628,9 @@ analyzeRoutes.get('/factors', (c) => {
 
   async function batchDrawBias(db: D1Database, entries: any[], venue: string, asOf: string): Promise<Map<string, FactorResult>> {
     const map = new Map<string, FactorResult>();
+    const cacheKey = drawCacheKey('v1', entries, venue, asOf);
+    const cached = drawCacheGet(cacheKey);
+    if (cached) return cached;
     const buckets = [...new Set(entries.map(e => distBucket(e.distance)).filter(Boolean) as number[])];
     for (const bucket of buckets) {
       try {
@@ -2626,21 +2650,30 @@ analyzeRoutes.get('/factors', (c) => {
         }
       } catch { /* skip */ }
     }
-    return map;
+    return drawCacheSet(cacheKey, map);
   }
 
   // 檔位效應 v2：場地 × 賽道(rail) × 路程分層；期望上位率用每場實際馬匹數（3/場數）而非固定 0.25；
   // 樣本細時以經驗貝葉斯向「同場地同路程」再向中性 1.0 收縮，避免細格雜訊。
   async function batchDrawBiasV2(db: D1Database, entries: any[], venue: string, asOf: string): Promise<Map<string, FactorResult>> {
     const map = new Map<string, FactorResult>();
+    const cacheKey = drawCacheKey('v2', entries, venue, asOf);
+    const cached = drawCacheGet(cacheKey);
+    if (cached) return cached;
     const buckets = [...new Set(entries.map(e => distBucket(e.distance)).filter(Boolean) as number[])];
     const K_BASE = 15, K_RAIL = 12, SCALE = 25;
     for (const bucket of buckets) {
       try {
         const { results } = await db.prepare(
           `WITH f AS (
+             -- D1 cost fix: field size only for races matching venue/date/distance
+             -- (was: GROUP BY over ALL race_results per bucket per call, ~112k
+             -- rows_read each). n per race is unchanged for the races joined.
              SELECT rr.race_id AS rid, COUNT(*) AS n FROM race_results rr
-             WHERE rr.finishing_position > 0 AND rr.finishing_position < 99 GROUP BY rr.race_id
+             JOIN races fr ON fr.id = rr.race_id
+             JOIN race_meetings frm ON frm.id = fr.meeting_id
+             WHERE frm.venue = ? AND frm.date < ? AND fr.distance BETWEEN ? AND ?
+               AND rr.finishing_position > 0 AND rr.finishing_position < 99 GROUP BY rr.race_id
            )
            SELECT rr.draw AS draw, r.course AS course,
                   COUNT(*) AS starts,
@@ -2654,7 +2687,7 @@ analyzeRoutes.get('/factors', (c) => {
              AND rr.draw IS NOT NULL AND rr.draw > 0
              AND rr.finishing_position > 0 AND rr.finishing_position < 99
            GROUP BY rr.draw, r.course`
-        ).bind(venue, asOf, bucket - 100, bucket + 100).all<any>();
+        ).bind(venue, asOf, bucket - 100, bucket + 100, venue, asOf, bucket - 100, bucket + 100).all<any>();
         const base = new Map<number, { starts: number; top3: number; exp3: number }>();
         const rail = new Map<string, { starts: number; top3: number; exp3: number; draw: number; rk: string }>();
         for (const row of (results ?? [])) {
@@ -2692,12 +2725,15 @@ analyzeRoutes.get('/factors', (c) => {
         }
       } catch { /* skip */ }
     }
-    return map;
+    return drawCacheSet(cacheKey, map);
   }
 
   // 檔位效應 v3：在 v2（場地×賽道×路程）之上再加三個分層 —— 場地狀況(going)、出賽匹數(field size)、班次(class)。
   async function batchDrawBiasV3(db: D1Database, entries: any[], venue: string, asOf: string): Promise<Map<string, FactorResult>> {
     const map = new Map<string, FactorResult>();
+    const cacheKey = drawCacheKey('v3', entries, venue, asOf);
+    const cached = drawCacheGet(cacheKey);
+    if (cached) return cached;
     const buckets = [...new Set(entries.map(e => distBucket(e.distance)).filter(Boolean) as number[])];
     const K_BASE = 15, K_SUB = 12, SCALE = 25;
     type Agg = { starts: number; top3: number; exp3: number };
@@ -2709,8 +2745,14 @@ analyzeRoutes.get('/factors', (c) => {
       try {
         const { results } = await db.prepare(
           `WITH f AS (
+             -- D1 cost fix: field size only for races matching venue/date/distance
+             -- (was: GROUP BY over ALL race_results per bucket per call, ~112k
+             -- rows_read each). n per race is unchanged for the races joined.
              SELECT rr.race_id AS rid, COUNT(*) AS n FROM race_results rr
-             WHERE rr.finishing_position > 0 AND rr.finishing_position < 99 GROUP BY rr.race_id
+             JOIN races fr ON fr.id = rr.race_id
+             JOIN race_meetings frm ON frm.id = fr.meeting_id
+             WHERE frm.venue = ? AND frm.date < ? AND fr.distance BETWEEN ? AND ?
+               AND rr.finishing_position > 0 AND rr.finishing_position < 99 GROUP BY rr.race_id
            )
            SELECT rr.draw AS draw, r.course AS course, r.going AS going, r.class AS cls, f.n AS field,
                   COUNT(*) AS starts,
@@ -2724,7 +2766,7 @@ analyzeRoutes.get('/factors', (c) => {
              AND rr.draw IS NOT NULL AND rr.draw > 0
              AND rr.finishing_position > 0 AND rr.finishing_position < 99
            GROUP BY rr.draw, r.course, r.going, r.class, f.n`
-        ).bind(venue, asOf, bucket - 100, bucket + 100).all<any>();
+        ).bind(venue, asOf, bucket - 100, bucket + 100, venue, asOf, bucket - 100, bucket + 100).all<any>();
         const base = new Map<string, Agg>();
         const layers: Record<'r' | 'g' | 'f' | 'c', Map<string, Agg>> = {
           r: new Map(), g: new Map(), f: new Map(), c: new Map(),
@@ -2765,7 +2807,7 @@ analyzeRoutes.get('/factors', (c) => {
         }
       } catch { /* skip */ }
     }
-    return map;
+    return drawCacheSet(cacheKey, map);
   }
 
   // 依檔位模型版本取出檔位因子（v3 會合成賽道／地質／匹數／班次四層）。
@@ -3635,20 +3677,12 @@ analyzeRoutes.get('/factors', (c) => {
             const date = dateParam ?? report.date;
             const venue = report.venue;
             if (!date || !venue) return c.json({ error: 'no race day available' }, 404);
-            const { results: oddsRows } = await c.env.DB.prepare(
-              `SELECT race_number, horse_no, odds, snapshot_at FROM (
-                 SELECT race_number, combination AS horse_no, odds, snapshot_at,
-                        ROW_NUMBER() OVER (PARTITION BY race_number, combination ORDER BY snapshot_at DESC) AS rn
-                   FROM odds_snapshots
-                   WHERE race_date = ? AND venue = ? AND pool_type = 'WIN'
-               ) WHERE rn = 1`
-            ).bind(date, venue).all<any>().catch(() => ({ results: [] as any[] }));
+            // D1 cost fix: reuse coherent latest-snapshot fetch (was ROW_NUMBER
+            // over every WIN row of the day).
+            const latestWin = await fetchLatestWinOddsByRace(c.env.DB, date, venue).catch(() => new Map());
             const oddsMap = new Map<string, { odds: number | null; snapshotAt: string | null }>();
-            for (const r of (oddsRows ?? [])) {
-              oddsMap.set(`${r.race_number}:${normHorseKey(r.horse_no)}`, {
-                odds: r.odds == null ? null : Number(r.odds),
-                snapshotAt: r.snapshot_at ?? null,
-              });
+            for (const [rn, v] of latestWin) {
+              for (const [k, o] of v.odds) oddsMap.set(`${rn}:${k}`, { odds: o, snapshotAt: v.snapshotAt });
             }
             const picks: any[] = [];
             let oddsAvailable = 0;
