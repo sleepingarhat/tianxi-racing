@@ -62,24 +62,49 @@ oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
     return c.json({ error: '暫時冇賠率數據', date, venue, raceNo }, 404);
   }
 
-  // Latest snapshot per pool_type. The previous correlated-subquery form
-  // re-ran MAX(snapshot_at) for every row of the race (~65k rows for
-  // 2026-12-20 ST R6) and idx_odds_lookup has combination before
-  // snapshot_at, so each MAX scanned the whole pool — the endpoint took
-  // ~34s and returned 500 live on 2026-12-22 (all races probed).
-  // Grouping first computes each pool's latest once.
-  const { results } = await c.env.DB.prepare(`
-    SELECT o.pool_type, o.combination, o.odds, o.snapshot_at
-    FROM odds_snapshots o
-    JOIN (
-      SELECT pool_type, MAX(snapshot_at) AS latest
+  // Latest snapshot per pool_type, per-pool tail seek (2026-12-27 follow-up).
+  // History: correlated MAX per row caused the 2026-12-20 blowup (65.8M
+  // rows_read/exec); the GROUP BY + JOIN form still scanned every snapshot
+  // row of the race on both sides — measured 272,204 rows_read/exec on
+  // 2026-12-26 ST R1 even after idx_odds_race_latest was created, because
+  // SQLite does not loose-scan GROUP BY pool_type here and the join side
+  // does not seek per pool. Instead seek each known pool explicitly:
+  // MAX(snapshot_at) with pool_type bound is a 1-row index tail lookup on
+  // idx_odds_race_latest (race_date, venue, race_number, pool_type,
+  // snapshot_at, ...), and the exact-snapshot row fetch reads only that
+  // snapshot's combinations. Measured same race: ~768 rows_read total
+  // (6 present pools, 756 rows returned) vs 272,204.
+  // Pool list = single-race pools capy/worker ingest writes (WIN/PLA/QIN/
+  // QPL/FCT/TRI observed) plus TCE/FF/QTT if ingest ever adds them; an
+  // absent pool seeks 0 rows. A brand-new pool_type outside this list
+  // would be omitted from allEntries — add it here when ingest adds it.
+  const POOLS = ['WIN', 'PLA', 'QIN', 'QPL', 'FCT', 'TRI', 'TCE', 'FF', 'QTT'];
+  const maxBatch = await c.env.DB.batch(
+    POOLS.map((pool) => c.env.DB.prepare(`
+      SELECT MAX(snapshot_at) AS latest
       FROM odds_snapshots
-      WHERE race_date = ? AND venue = ? AND race_number = ?
-      GROUP BY pool_type
-    ) m ON m.pool_type = o.pool_type AND o.snapshot_at = m.latest
-    WHERE o.race_date = ? AND o.venue = ? AND o.race_number = ?
-    ORDER BY o.pool_type, CAST(o.combination AS INTEGER)
-  `).bind(date, venue, raceNo, date, venue, raceNo).all();
+      WHERE race_date = ? AND venue = ? AND race_number = ? AND pool_type = ?
+    `).bind(date, venue, raceNo, pool)),
+  );
+  const present = POOLS
+    .map((pool, i) => ({ pool, latest: (maxBatch[i]?.results?.[0] as any)?.latest ?? null }))
+    .filter((p) => p.latest);
+  const rowBatch = present.length
+    ? await c.env.DB.batch(
+        present.map(({ pool, latest: poolLatest }) => c.env.DB.prepare(`
+          SELECT pool_type, combination, odds, snapshot_at
+          FROM odds_snapshots
+          WHERE race_date = ? AND venue = ? AND race_number = ?
+            AND pool_type = ? AND snapshot_at = ?
+        `).bind(date, venue, raceNo, pool, poolLatest)),
+      )
+    : [];
+  const results = rowBatch
+    .flatMap((b) => b.results ?? [])
+    .sort((a: any, b: any) =>
+      a.pool_type.localeCompare(b.pool_type) ||
+      (parseInt(a.combination, 10) || 0) - (parseInt(b.combination, 10) || 0) ||
+      String(a.combination).localeCompare(String(b.combination)));
 
   // Also fetch pool totals for same snapshot time (nearest available)
   const { results: poolResults } = await c.env.DB.prepare(`
