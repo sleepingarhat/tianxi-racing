@@ -21,6 +21,12 @@ const PICK_SCALARS = [
   'blendProb',
   'value',
   'valueEdge',
+  // 走位模擬投影（參考用，唔改四揀）：跑法/步速欄位有先派
+  'paceEarly',
+  'paceN',
+  'paceStyle',
+  'sectEarlyZ',
+  'sectLateKick',
 ] as const;
 
 const RACE_SCALARS = [

@@ -9,6 +9,8 @@ export interface RunningStyleEntry {
   code: RunningStyleCode;
   label: string;
   sampleCount: number;
+  earlyNorm: number;
+  consistency: number;
 }
 
 export interface RawRunStyleRow {
@@ -117,11 +119,15 @@ export function computeRunningStyles(
 
     if (samples.length < 3) continue;
     const code = classify(median(samples));
+    const med = median(samples);
+    const mad = median(samples.map((v) => Math.abs(v - med)));
     styles.push({
       horseId,
       code,
       label: STYLE_LABELS[code],
       sampleCount: samples.length,
+      earlyNorm: Math.round(med * 1000) / 1000,
+      consistency: Math.round(Math.max(0, Math.min(1, 1 - mad * 2.5)) * 1000) / 1000,
     });
   }
   return styles;
