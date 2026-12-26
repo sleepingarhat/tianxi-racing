@@ -3,6 +3,11 @@ import type { Env } from '../types';
 
 export const oddsRoutes = new Hono<{ Bindings: Env }>();
 
+// D1 cost fix (2026-12-27): latest-odds query was 70,514 rows_read/exec and
+// polling clients each hit D1 (217M on 2026-12-26). 30s in-isolate cache per
+// race; odds snapshots land every 5-10 min, so 30s staleness is immaterial.
+const oddsLatestCache = new Map<string, { at: number; body: any }>();
+
 // GET /api/odds/:date/:venue/pools — Pool totals for all races on a day
 // NOTE: must be registered BEFORE /:date/:venue/:raceNo — Hono matches in
 // registration order, so 'pools' was captured as raceNo (Number('pools') is
@@ -41,6 +46,9 @@ oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
   if (!date || !venue || isNaN(raceNo)) {
     return c.json({ error: 'Invalid params. Use /api/odds/YYYY-MM-DD/ST|HV/1' }, 400);
   }
+  const cacheKey = `${date}|${venue}|${raceNo}`;
+  const hit = oddsLatestCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < 30_000) return c.json(hit.body);
 
   // Get the latest snapshot timestamp for this race so we return a coherent set
   const { results: snapRows } = await c.env.DB.prepare(`
@@ -97,7 +105,8 @@ oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
     if (r.pool_type === 'PLA') plaOdds[r.combination] = r.odds;
   }
 
-  return c.json({
+  c.header('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60');
+  const body = {
     date, venue, raceNo,
     live: false,
     snapshotAt: latest,
@@ -109,7 +118,10 @@ oddsRoutes.get('/:date/:venue/:raceNo', async (c) => {
       combination: r.combination,
       odds: r.odds,
     })),
-  });
+  };
+  if (oddsLatestCache.size > 128) oddsLatestCache.clear();
+  oddsLatestCache.set(cacheKey, { at: Date.now(), body });
+  return c.json(body);
 });
 
 // GET /api/odds/:date/:venue/:raceNo/history/:pool — 賠率走勢歷史（某彩池）

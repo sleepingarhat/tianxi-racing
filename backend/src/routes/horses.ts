@@ -16,6 +16,38 @@ import { HORSE_ELO_HISTORY_SQL, LATEST_HORSE_ELO_SUBQUERY, LATEST_ONE_HORSE_ELO_
 
 export const horsesRoutes = new Hono<{ Bindings: Env }>();
 
+// D1 cost fix (2026-12-27): the unscoped career-stats CTE aggregates
+// horse_profile_extra + horse_form_records + race_results in full
+// (~1.4M rows_read/exec, 163M on 2026-12-26) even for a single horse.
+// Routes that already know their horse ids now attach stats via the scoped
+// variant; only wins/starts-sorted listings (ordering needs every horse)
+// keep the unscoped form, behind a 10-minute in-isolate response cache.
+async function attachCareerStats(db: D1Database, rows: any[]): Promise<void> {
+  if (!rows.length) return;
+  const stats = await getHorseCareerStats(db, rows.map((r) => r.id));
+  for (const r of rows) {
+    const cs = stats.get(r.id);
+    r.total_wins = cs?.totalWins ?? null;
+    r.total_seconds = cs?.totalSeconds ?? null;
+    r.total_thirds = cs?.totalThirds ?? null;
+    r.total_starts = cs?.totalStarts ?? null;
+    r.verified_wins = r.total_wins;
+    r.verified_seconds = r.total_seconds;
+    r.verified_thirds = r.total_thirds;
+    r.verified_starts = r.total_starts;
+  }
+}
+const careerListingCache = new Map<string, { at: number; body: any }>();
+function careerCacheGet(key: string): any | null {
+  const hit = careerListingCache.get(key);
+  return hit && Date.now() - hit.at < 10 * 60 * 1000 ? hit.body : null;
+}
+function careerCacheSet(key: string, body: any): any {
+  if (careerListingCache.size > 64) careerListingCache.clear();
+  careerListingCache.set(key, { at: Date.now(), body });
+  return body;
+}
+
 // GET /api/horses/leaderboard?by=elo&limit=10
 horsesRoutes.get('/leaderboard', async (c) => {
   const by = c.req.query('by') || 'elo';
@@ -35,32 +67,29 @@ horsesRoutes.get('/leaderboard', async (c) => {
            ORDER BY cs.total_wins DESC, cs.total_starts ASC
            LIMIT ?`;
   } else if (by === 'rating') {
-    sql = `${HORSE_CAREER_STATS_CTE}
-           SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
-                  cs.total_wins, cs.total_seconds, cs.total_thirds, cs.total_starts,
+    sql = `SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
                   h.status, NULL AS elo
            FROM horses h
-           LEFT JOIN career_stats cs ON cs.horse_id = h.id
            WHERE h.current_rating IS NOT NULL ${statusClause}
            ORDER BY h.current_rating DESC
            LIMIT ?`;
   } else {
     // by=elo (default) — join latest overall snapshot
-    sql = `${HORSE_CAREER_STATS_CTE}
-           SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
-                  cs.total_wins, cs.total_seconds, cs.total_thirds, cs.total_starts,
+    sql = `SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
                   h.status, vle.overall_elo AS elo, vle.overall_as_of AS elo_date
            FROM horses h
            LEFT JOIN (${LATEST_HORSE_ELO_SUBQUERY}) vle ON vle.horse_id = h.id
-           LEFT JOIN career_stats cs ON cs.horse_id = h.id
            WHERE vle.overall_elo IS NOT NULL ${statusClause}
            ORDER BY vle.overall_elo DESC
            LIMIT ?`;
   }
 
+  const cacheKey = by === 'wins' ? `leaderboard|${by}|${limit}|${status}` : null;
+  if (cacheKey) { const hit = careerCacheGet(cacheKey); if (hit) return c.json(hit); }
   try {
     const { results } = await c.env.DB.prepare(sql).bind(limit).all();
-    return c.json({
+    if (by !== 'wins') await attachCareerStats(c.env.DB, results ?? []);
+    const body = {
       by,
       horses: (results ?? []).map((h: any) => ({
         id: h.id, nameEn: h.name_en, nameCh: h.name_ch, code: h.code,
@@ -69,7 +98,8 @@ horsesRoutes.get('/leaderboard', async (c) => {
         totalThirds: h.total_thirds, totalStarts: h.total_starts,
         status: h.status, elo: h.elo, eloDate: h.elo_date ?? null,
       })),
-    });
+    };
+    return c.json(cacheKey ? careerCacheSet(cacheKey, body) : body);
   } catch (err: any) {
     // Graceful fallback if v_horse_latest_elo doesn't exist yet or is empty.
     return c.json({ by, horses: [], note: 'Elo 資料整備中', error: err?.message }, 200);
@@ -89,9 +119,13 @@ horsesRoutes.get('/', async (c) => {
   else if (sort === 'rating') orderBy = 'h.current_rating DESC';
   else if (sort === 'elo') orderBy = 'vle.overall_elo IS NULL, vle.overall_elo DESC';
 
+  const needsAllStats = sort === 'starts' || sort === 'wins';
+  const cacheKey = needsAllStats ? `list|${sort}|${status}|${limit}|${offset}` : null;
+  if (cacheKey) { const hit = careerCacheGet(cacheKey); if (hit) return c.json(hit); }
   try {
     const { results } = await c.env.DB.prepare(
-      `${HORSE_CAREER_STATS_CTE}
+      needsAllStats
+        ? `${HORSE_CAREER_STATS_CTE}
        SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
               cs.total_wins, cs.total_seconds, cs.total_thirds, cs.total_starts,
               h.status, vle.overall_elo AS elo
@@ -100,9 +134,17 @@ horsesRoutes.get('/', async (c) => {
        LEFT JOIN career_stats cs ON cs.horse_id = h.id
        ${statusClause}
        ORDER BY ${orderBy}
+       LIMIT ? OFFSET ?`
+        : `SELECT h.id, h.name_ch, h.name_en, h.code, h.age, h.sex, h.current_rating,
+              h.status, vle.overall_elo AS elo
+       FROM horses h
+       LEFT JOIN (${LATEST_HORSE_ELO_SUBQUERY}) vle ON vle.horse_id = h.id
+       ${statusClause}
+       ORDER BY ${orderBy}
        LIMIT ? OFFSET ?`,
     ).bind(limit, offset).all();
-    return c.json({
+    if (!needsAllStats) await attachCareerStats(c.env.DB, results ?? []);
+    const body = {
       horses: (results ?? []).map((h: any) => ({
         id: h.id, nameEn: h.name_en, nameCh: h.name_ch, code: h.code,
         age: h.age, sex: h.sex, currentRating: h.current_rating,
@@ -111,7 +153,8 @@ horsesRoutes.get('/', async (c) => {
         status: h.status, elo: h.elo ?? null,
       })),
       limit, offset, sort, status,
-    });
+    };
+    return c.json(cacheKey ? careerCacheSet(cacheKey, body) : body);
   } catch (err: any) {
     return c.json({ horses: [], note: 'Elo 資料整備中', error: err?.message }, 200);
   }
@@ -214,16 +257,10 @@ horsesRoutes.get('/running-styles', async (c) => {
 horsesRoutes.get('/:id', async (c) => {
   const id = c.req.param('id');
 
-  const horse = await c.env.DB.prepare(`
-    ${HORSE_CAREER_STATS_CTE}
-    SELECT h.*, cs.total_wins AS verified_wins,
-           cs.total_seconds AS verified_seconds,
-           cs.total_thirds AS verified_thirds,
-           cs.total_starts AS verified_starts
-    FROM horses h
-    LEFT JOIN career_stats cs ON cs.horse_id = h.id
-    WHERE h.id = ? OR h.code = ?
-  `).bind(id, id).first<any>();
+  const horse = await c.env.DB.prepare(
+    `SELECT h.* FROM horses h WHERE h.id = ? OR h.code = ?`,
+  ).bind(id, id).first<any>();
+  if (horse) await attachCareerStats(c.env.DB, [horse]);
 
   if (!horse) {
     return c.json({ error: '找不到該馬匹' }, 404);
@@ -269,16 +306,10 @@ horsesRoutes.get('/:id/detail', async (c) => {
   const id = c.req.param('id');
   const raceId = c.req.query('raceId'); // optional: bias best-time to this race's distance
 
-  const horse = await c.env.DB.prepare(`
-    ${HORSE_CAREER_STATS_CTE}
-    SELECT h.*, cs.total_wins AS verified_wins,
-           cs.total_seconds AS verified_seconds,
-           cs.total_thirds AS verified_thirds,
-           cs.total_starts AS verified_starts
-    FROM horses h
-    LEFT JOIN career_stats cs ON cs.horse_id = h.id
-    WHERE h.id = ? OR h.code = ?
-  `).bind(id, id).first<any>();
+  const horse = await c.env.DB.prepare(
+    `SELECT h.* FROM horses h WHERE h.id = ? OR h.code = ?`,
+  ).bind(id, id).first<any>();
+  if (horse) await attachCareerStats(c.env.DB, [horse]);
   if (!horse) return c.json({ error: '找不到該馬匹' }, 404);
 
   // Race-specific result context. Never use the latest race as fixed profile data.
@@ -1467,18 +1498,16 @@ horsesRoutes.get('/search/query', async (c) => {
     return c.json({ error: '請提供搜索關鍵字' }, 400);
   }
 
-  const { results } = await c.env.DB.prepare(`
-    ${HORSE_CAREER_STATS_CTE}
-    SELECT h.*, cs.total_wins AS verified_wins,
-           cs.total_seconds AS verified_seconds,
-           cs.total_thirds AS verified_thirds,
-           cs.total_starts AS verified_starts
-    FROM horses h
-    LEFT JOIN career_stats cs ON cs.horse_id = h.id
-    WHERE h.name_ch LIKE ? OR h.name_en LIKE ? OR h.code LIKE ?
-    ORDER BY cs.total_starts IS NULL, cs.total_starts DESC
-    LIMIT 20
-  `).bind(`%${q}%`, `%${q}%`, `%${q}%`).all();
+  const { results: matched } = await c.env.DB.prepare(
+    `SELECT h.* FROM horses h
+     WHERE h.name_ch LIKE ? OR h.name_en LIKE ? OR h.code LIKE ?`,
+  ).bind(`%${q}%`, `%${q}%`, `%${q}%`).all<any>();
+  const all = matched ?? [];
+  await attachCareerStats(c.env.DB, all);
+  all.sort((a: any, b: any) =>
+    (a.verified_starts == null ? 1 : 0) - (b.verified_starts == null ? 1 : 0)
+    || (b.verified_starts ?? 0) - (a.verified_starts ?? 0));
+  const results = all.slice(0, 20);
 
   return c.json({
     horses: (results ?? []).map((h: any) => ({

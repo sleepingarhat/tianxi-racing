@@ -36,28 +36,41 @@
     db: D1Database, date: string, venue: string
   ): Promise<Map<number, { odds: Map<string, number>; snapshotAt: string }>> {
     const out = new Map<number, { odds: Map<string, number>; snapshotAt: string }>();
-    // Single query, ordered by snapshot_at ASC → per-horse last-write is its latest odds
-    // (deterministic; robust to horses scratched/added across snapshots & to dup rows).
-    const { results: rows } = await db.prepare(
-      `SELECT race_number, combination, odds, snapshot_at
-         FROM odds_snapshots
-        WHERE race_date = ? AND venue = ? AND pool_type = 'WIN'
-        ORDER BY snapshot_at ASC`
-    ).bind(date, venue).all<any>().catch(() => ({ results: [] as any[] }));
-    const perHorse = new Map<number, Map<string, { odds: number; at: string }>>();
-    for (const row of (rows ?? [])) {
+    // D1 cost fix (2026-12-27): the old form read EVERY WIN snapshot row of
+    // the day (264k rows_read/exec, 342M on 2026-12-26) and picked the latest
+    // per horse in JS. idx_odds_lookup is (race_date, venue, race_number,
+    // pool_type, combination, snapshot_at), so one tail-seek per
+    // (race, horse) with ORDER BY snapshot_at DESC LIMIT 1 reads exactly
+    // 1 row (measured live 2026-12-27). HK fields are <=14 runners and
+    // <=12 races; probing the full grid in one batch preserves the exact
+    // per-horse-latest semantics (scratched horses keep their last odds).
+    const stmts: D1PreparedStatement[] = [];
+    const keys: Array<{ rn: number; combo: string }> = [];
+    for (let rn = 1; rn <= 12; rn++) {
+      for (let h = 1; h <= 14; h++) {
+        const combo = String(h).padStart(2, '0');
+        keys.push({ rn, combo });
+        stmts.push(db.prepare(
+          `SELECT odds, snapshot_at FROM odds_snapshots
+            WHERE race_date = ? AND venue = ? AND race_number = ?
+              AND pool_type = 'WIN' AND combination = ?
+            ORDER BY snapshot_at DESC LIMIT 1`
+        ).bind(date, venue, rn, combo));
+      }
+    }
+    const batches = await db.batch<any>(stmts).catch(() => [] as any[]);
+    batches.forEach((b: any, i: number) => {
+      const row = b?.results?.[0];
+      if (!row) return;
       const o = Number(row.odds);
-      if (!(o > 1)) continue;
-      const rn = Number(row.race_number);
-      if (!perHorse.has(rn)) perHorse.set(rn, new Map());
-      perHorse.get(rn)!.set(normHorseKey(row.combination), { odds: o, at: String(row.snapshot_at) });
-    }
-    for (const [rn, hm] of perHorse) {
-      const odds = new Map<string, number>();
-      let at = '';
-      for (const [k, v] of hm) { odds.set(k, v.odds); if (v.at > at) at = v.at; }
-      if (odds.size) out.set(rn, { odds, snapshotAt: at });
-    }
+      if (!(o > 1)) return;
+      const { rn, combo } = keys[i];
+      if (!out.has(rn)) out.set(rn, { odds: new Map(), snapshotAt: '' });
+      const entry = out.get(rn)!;
+      entry.odds.set(normHorseKey(combo), o);
+      const at = String(row.snapshot_at);
+      if (at > entry.snapshotAt) entry.snapshotAt = at;
+    });
     return out;
   }
 
