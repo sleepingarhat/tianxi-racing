@@ -1,4 +1,4 @@
-# meeting=2026-12-26 racecourse=ST written=2026-12-25
+# meeting=2026-12-26 racecourse=ST written=2026-12-26
 E471
 E488
 G192

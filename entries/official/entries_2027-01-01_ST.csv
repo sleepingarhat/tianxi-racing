@@ -1,199 +1,199 @@
 race_date,venue,race_number,horse_code,horse_name,trainer_name,race_class,distance,track,rating_range,race_name,section_label,card_stage,draw_status,source_sha256,scraped_at
-2027-01-01,ST,3,M162,嘉應領將 +,方嘉柏,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,J421,仁仁有餘,方嘉柏,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,J390,共享富裕 *,方嘉柏,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L350,有意無意 R3,方嘉柏,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M201,智盛人生 *,方嘉柏,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,J503,棒棒糖 R8,方嘉柏,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L308,銳行星 + R4,方嘉柏,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,M020,奪寶奇兵 *,方嘉柏,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,L112,包裝戰仕,沈集成,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M027,極速富存 R4,沈集成,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L151,凌登 *,沈集成,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L240,浪漫鬥士,沈集成,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,M198,賽馬狂熱 *,沈集成,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M046,丙午傳奇 +,沈集成,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K353,狼來了 + R1,沈集成,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L379,勁無限 *,沈集成,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,K014,玩笑,伍鵬志,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,K400,友瑩亮,伍鵬志,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L242,長勝猛將,伍鵬志,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L179,步風影,伍鵬志,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L225,幸運大夫 *,伍鵬志,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M080,共利高 *,伍鵬志,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K362,太子 +,伍鵬志,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K280,天蓬貓 + R1,伍鵬志,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L269,晉步贏,伍鵬志,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,J398,金駒永騰 2R2,伍鵬志,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,L072,海鑽石 *,伍鵬志,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,H303,好友心得,大衛希斯,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,J127,太陽勇士,大衛希斯,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M241,皇家雅士 *,大衛希斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L536,包裝醒目 +,大衛希斯,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,M217,至尊高速 R1,大衛希斯,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L490,醒眼光 R2,大衛希斯,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,K329,美好夢想 *,大衛希斯,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,M156,紫荊智芯 + R2,大衛希斯,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K039,活力精神 R6,大衛希斯,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,K374,滿洛城 *,大衛希斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L189,飛躍星伴 2R3,大衛希斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L494,駿夢飛凡 R3,游達榮,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L297,精益時代 + R1,游達榮,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K162,佳登 R4,游達榮,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K223,隨緣得勝 +,游達榮,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K462,龍之尊 *,游達榮,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,L148,超輕鬆,姚本輝,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,J540,樂勝天下 R6,姚本輝,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L013,包裝明將 *,姚本輝,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,K256,自然動力 *,姚本輝,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L204,極速神影 *,姚本輝,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,H321,千杯敬典 + *,姚本輝,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L156,傳承精神 *,姚本輝,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L132,你知我寶 +,姚本輝,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,J524,捷足奔馳 *,姚本輝,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L262,數據派 2R5,姚本輝,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M193,智搏 +,賀賢,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,J498,金滙千帥,賀賢,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L171,泰力,賀賢,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,M105,龍之寶 R1,賀賢,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L401,騰雲絕影 *,賀賢,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L368,哥得寶 R7,賀賢,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K152,威力非凡 R7,賀賢,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L384,傲聖 *,賀賢,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K148,增旺 +,賀賢,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,K032,首飾天空,蔡約翰,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,J260,一起美麗,蔡約翰,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L246,眾志成城 R7,蔡約翰,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,K245,綠野飛馳,蔡約翰,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,M066,綠至尊 +,蔡約翰,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L488,嫡愛心動 *,蔡約翰,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L022,跨境駿馬 *,蔡約翰,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L504,手機錶晨 R6,蔡約翰,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L521,絲王之王 +,蔡約翰,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L446,澄心知遇,蔡約翰,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,H436,鄉村樂韻 R1,蔡約翰,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,L411,實力股,羅富全,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L549,綫路遠征 +,羅富全,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,K172,大眾福星,羅富全,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,K312,超勁赤兔 2R1,羅富全,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,M126,專至勝,羅富全,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,K552,日出東方 *,羅富全,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M120,青春無敵 *,羅富全,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L453,貴族精英 *,羅富全,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L216,潮州高球 +,羅富全,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K423,紅衣財神 *,羅富全,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,H485,手機錶霸,呂健威,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,H408,合夥奔馳,呂健威,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,L230,櫻花酒杯,呂健威,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M142,綫路新星 *,呂健威,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,J444,做好自己 +,呂健威,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,M085,錶之勁勝 +,呂健威,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,K460,綠茵明珠 R8,呂健威,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K484,超拍檔 *,呂健威,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K417,機不可失 R5,呂健威,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,J534,風再起時,巫偉傑,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L226,超和平 +,巫偉傑,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L383,運來煌星,巫偉傑,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L427,精英波 2R3,巫偉傑,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L431,健康波,巫偉傑,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L219,名揚四海 2R3,巫偉傑,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L105,一舖掂晒 *,巫偉傑,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M018,八皇子 R6,巫偉傑,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,G465,博愛先鋒 R5,巫偉傑,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K370,逍遙騎士 + R3,巫偉傑,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,J087,辣得金,巫偉傑,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,L136,悠然常勝 2R2,巫偉傑,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M111,予躍天翔 R5,徐雨石,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L348,盛世英雄 +,徐雨石,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M014,立馬行動 + R2,徐雨石,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L166,天然數字 *,徐雨石,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L064,天罡北斗 *,徐雨石,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,J448,藍爵爺 *,徐雨石,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,K491,美麗星晨,告東尼,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M084,金輪 + R1,告東尼,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,M055,美麗力量,告東尼,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,H334,同樣美麗 2R2,告東尼,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L563,炎龍,告東尼,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,M095,萬勝君子 *,告東尼,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,K364,加州勇勝 *,告東尼,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L027,開心瑰寶 *,告東尼,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K155,爆出美麗 *,告東尼,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,H486,竣誠駒 R1,告東尼,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,J482,千杯 +,告東尼,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K159,駿馬之光 2R4,告東尼,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,1,K173,翠紅,廖康銘,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,K485,官金騏 +,廖康銘,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L345,極歡欣 R4,廖康銘,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M005,好好運 R7,廖康銘,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L502,赤雲武士 *,廖康銘,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L268,量子力奇 +,廖康銘,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,K387,智多多寶 *,廖康銘,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,K201,綫路滿貫 +,文家良,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L399,金聖 *,文家良,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L496,錶之星晨 *,文家良,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L104,錶之梵星 + R3,文家良,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L258,開心滿滿 *,文家良,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,H382,雙贏,文家良,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,K340,團結勇士 + R2,鄭俊偉,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,H041,時尚歡欣 *,鄭俊偉,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L220,愛馬心 *,鄭俊偉,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,G476,浪漫老撾 *,鄭俊偉,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,L101,領航多財 +,鄭俊偉,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,2,L153,千帆駒 #,蘇偉賢,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L099,手機錶勁 +,蘇偉賢,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,K076,膨才 *,蘇偉賢,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L212,經典多寶,蘇偉賢,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,K586,馬寶寶 R3,蘇偉賢,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K145,彩虹七色 *,蘇偉賢,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L286,鬥志 +,蘇偉賢,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,J183,風起雲湧,蘇偉賢,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,H252,果然僥倖,蘇偉賢,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M135,伯樂之星 +,甘敏斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L135,黃金大亨 2R8,甘敏斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,L362,閃電奇駿,甘敏斯,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,M109,日光明照 *,甘敏斯,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,M206,威武星耀 +,甘敏斯,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M195,高高至勝 R5,甘敏斯,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L215,同心同夢 *,甘敏斯,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L172,友贏威馳 *,甘敏斯,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L185,喜豐年,甘敏斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,J295,會長之寶 *,韋達,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L069,佳佳友 +,韋達,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L577,綫路福星 R4,韋達,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K144,熱氣球 *,韋達,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,J397,金鑽精靈 *,韋達,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K565,威威神駒 +,韋達,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,M063,多利勝駒 *,黎昭昇,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,H070,建測羣英,黎昭昇,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,J237,勇霸龍 2R2,黎昭昇,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,K002,金創福威 *,黎昭昇,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,L111,騰龍踏雪 *,黎昭昇,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,L209,潮流勇駒 *,黎昭昇,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L044,睿智多寶 + R2,黎昭昇,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,H168,夢照發,黎昭昇,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L029,龍文瑞安 2R6,黎昭昇,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K198,建測精英 +,黎昭昇,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,L476,威力心得 *,桂福特,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,M026,動力王 *,桂福特,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,5,L299,手到快來 +,桂福特,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M007,烈火寶貝 *,桂福特,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K475,開心孖寶 *,桂福特,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,L422,福盈 *,桂福特,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L315,本領多好 +,桂福特,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K263,摯友心得 *,桂福特,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,4,M037,君子愛才,葉楚航,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L386,精益飛駒 *,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L043,杭至尊 2R5,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,6,L253,出類拔萃 3R6,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,G192,大才 R9,葉楚航,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,8,K443,好運年 +,葉楚航,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K005,不同世界 *,葉楚航,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,9,K556,風騷大師 2R8,葉楚航,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L145,日出沙頭,葉楚航,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,10,L426,火流星 2R4,葉楚航,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K377,不勞而獲 +,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K282,陸小鳳 2R3,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,H134,精益大師 3R5,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,3,H235,幸運星球 +,丁冠豪,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,7,M052,魯班傳承 + *,丁冠豪,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
-2027-01-01,ST,11,K392,幸運二十 *,丁冠豪,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-25T18:11:35Z
+2027-01-01,ST,3,M162,嘉應領將 +,方嘉柏,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,J421,仁仁有餘,方嘉柏,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,J390,共享富裕 *,方嘉柏,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L350,有意無意 R3,方嘉柏,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M201,智盛人生 *,方嘉柏,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,J503,棒棒糖 R8,方嘉柏,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L308,銳行星 + R4,方嘉柏,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,M020,奪寶奇兵 *,方嘉柏,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,L112,包裝戰仕,沈集成,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M027,極速富存 R4,沈集成,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L151,凌登 *,沈集成,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L240,浪漫鬥士,沈集成,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,M198,賽馬狂熱 *,沈集成,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M046,丙午傳奇 +,沈集成,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K353,狼來了 + R1,沈集成,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L379,勁無限 *,沈集成,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,K014,玩笑,伍鵬志,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,K400,友瑩亮,伍鵬志,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L242,長勝猛將,伍鵬志,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L179,步風影,伍鵬志,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L225,幸運大夫 *,伍鵬志,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M080,共利高 *,伍鵬志,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K362,太子 +,伍鵬志,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K280,天蓬貓 + R1,伍鵬志,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L269,晉步贏,伍鵬志,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,J398,金駒永騰 2R2,伍鵬志,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,L072,海鑽石 *,伍鵬志,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,H303,好友心得,大衛希斯,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,J127,太陽勇士,大衛希斯,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M241,皇家雅士 *,大衛希斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L536,包裝醒目 +,大衛希斯,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,M217,至尊高速 R1,大衛希斯,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L490,醒眼光 R2,大衛希斯,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,K329,美好夢想 *,大衛希斯,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,M156,紫荊智芯 + R2,大衛希斯,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K039,活力精神 R6,大衛希斯,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,K374,滿洛城 *,大衛希斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L189,飛躍星伴 2R3,大衛希斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L494,駿夢飛凡 R3,游達榮,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L297,精益時代 + R1,游達榮,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K162,佳登 R4,游達榮,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K223,隨緣得勝 +,游達榮,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K462,龍之尊 *,游達榮,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,L148,超輕鬆,姚本輝,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,J540,樂勝天下 R6,姚本輝,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L013,包裝明將 *,姚本輝,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,K256,自然動力 *,姚本輝,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L204,極速神影 *,姚本輝,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,H321,千杯敬典 + *,姚本輝,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L156,傳承精神 *,姚本輝,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L132,你知我寶 +,姚本輝,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,J524,捷足奔馳 *,姚本輝,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L262,數據派 2R5,姚本輝,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M193,智搏 +,賀賢,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,J498,金滙千帥,賀賢,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L171,泰力,賀賢,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,M105,龍之寶 R1,賀賢,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L401,騰雲絕影 *,賀賢,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L368,哥得寶 R7,賀賢,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K152,威力非凡 R7,賀賢,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L384,傲聖 *,賀賢,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K148,增旺 +,賀賢,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,K032,首飾天空,蔡約翰,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,J260,一起美麗,蔡約翰,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L246,眾志成城 R7,蔡約翰,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,K245,綠野飛馳,蔡約翰,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,M066,綠至尊 +,蔡約翰,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L488,嫡愛心動 *,蔡約翰,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L022,跨境駿馬 *,蔡約翰,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L504,手機錶晨 R6,蔡約翰,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L521,絲王之王 +,蔡約翰,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L446,澄心知遇,蔡約翰,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,H436,鄉村樂韻 R1,蔡約翰,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,L411,實力股,羅富全,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L549,綫路遠征 +,羅富全,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,K172,大眾福星,羅富全,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,K312,超勁赤兔 2R1,羅富全,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,M126,專至勝,羅富全,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,K552,日出東方 *,羅富全,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M120,青春無敵 *,羅富全,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L453,貴族精英 *,羅富全,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L216,潮州高球 +,羅富全,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K423,紅衣財神 *,羅富全,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,H485,手機錶霸,呂健威,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,H408,合夥奔馳,呂健威,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,L230,櫻花酒杯,呂健威,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M142,綫路新星 *,呂健威,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,J444,做好自己 +,呂健威,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,M085,錶之勁勝 +,呂健威,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,K460,綠茵明珠 R8,呂健威,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K484,超拍檔 *,呂健威,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K417,機不可失 R5,呂健威,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,J534,風再起時,巫偉傑,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L226,超和平 +,巫偉傑,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L383,運來煌星,巫偉傑,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L427,精英波 2R3,巫偉傑,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L431,健康波,巫偉傑,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L219,名揚四海 2R3,巫偉傑,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L105,一舖掂晒 *,巫偉傑,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M018,八皇子 R6,巫偉傑,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,G465,博愛先鋒 R5,巫偉傑,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K370,逍遙騎士 + R3,巫偉傑,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,J087,辣得金,巫偉傑,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,L136,悠然常勝 2R2,巫偉傑,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M111,予躍天翔 R5,徐雨石,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L348,盛世英雄 +,徐雨石,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M014,立馬行動 + R2,徐雨石,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L166,天然數字 *,徐雨石,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L064,天罡北斗 *,徐雨石,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,J448,藍爵爺 *,徐雨石,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,K491,美麗星晨,告東尼,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M084,金輪 + R1,告東尼,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,M055,美麗力量,告東尼,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,H334,同樣美麗 2R2,告東尼,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L563,炎龍,告東尼,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,M095,萬勝君子 *,告東尼,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,K364,加州勇勝 *,告東尼,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L027,開心瑰寶 *,告東尼,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K155,爆出美麗 *,告東尼,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,H486,竣誠駒 R1,告東尼,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,J482,千杯 +,告東尼,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K159,駿馬之光 2R4,告東尼,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,1,K173,翠紅,廖康銘,三級賽,1400,草地,,華商會挑戰盃（讓賽）,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,K485,官金騏 +,廖康銘,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L345,極歡欣 R4,廖康銘,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M005,好好運 R7,廖康銘,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L502,赤雲武士 *,廖康銘,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L268,量子力奇 +,廖康銘,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,K387,智多多寶 *,廖康銘,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,K201,綫路滿貫 +,文家良,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L399,金聖 *,文家良,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L496,錶之星晨 *,文家良,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L104,錶之梵星 + R3,文家良,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L258,開心滿滿 *,文家良,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,H382,雙贏,文家良,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,K340,團結勇士 + R2,鄭俊偉,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,H041,時尚歡欣 *,鄭俊偉,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L220,愛馬心 *,鄭俊偉,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,G476,浪漫老撾 *,鄭俊偉,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,L101,領航多財 +,鄭俊偉,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,2,L153,千帆駒 #,蘇偉賢,第二班,1600,草地,100-75,甲讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L099,手機錶勁 +,蘇偉賢,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,K076,膨才 *,蘇偉賢,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L212,經典多寶,蘇偉賢,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,K586,馬寶寶 R3,蘇偉賢,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K145,彩虹七色 *,蘇偉賢,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L286,鬥志 +,蘇偉賢,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,J183,風起雲湧,蘇偉賢,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,H252,果然僥倖,蘇偉賢,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M135,伯樂之星 +,甘敏斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L135,黃金大亨 2R8,甘敏斯,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,L362,閃電奇駿,甘敏斯,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,M109,日光明照 *,甘敏斯,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,M206,威武星耀 +,甘敏斯,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M195,高高至勝 R5,甘敏斯,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L215,同心同夢 *,甘敏斯,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L172,友贏威馳 *,甘敏斯,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L185,喜豐年,甘敏斯,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,J295,會長之寶 *,韋達,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L069,佳佳友 +,韋達,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L577,綫路福星 R4,韋達,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K144,熱氣球 *,韋達,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,J397,金鑽精靈 *,韋達,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K565,威威神駒 +,韋達,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,M063,多利勝駒 *,黎昭昇,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,H070,建測羣英,黎昭昇,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,J237,勇霸龍 2R2,黎昭昇,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,K002,金創福威 *,黎昭昇,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,L111,騰龍踏雪 *,黎昭昇,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,L209,潮流勇駒 *,黎昭昇,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L044,睿智多寶 + R2,黎昭昇,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,H168,夢照發,黎昭昇,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L029,龍文瑞安 2R6,黎昭昇,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K198,建測精英 +,黎昭昇,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,L476,威力心得 *,桂福特,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,M026,動力王 *,桂福特,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,5,L299,手到快來 +,桂福特,第三班,1600,草地,80-60,丁讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M007,烈火寶貝 *,桂福特,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K475,開心孖寶 *,桂福特,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,L422,福盈 *,桂福特,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L315,本領多好 +,桂福特,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K263,摯友心得 *,桂福特,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,4,M037,君子愛才,葉楚航,第三班,1400,草地,80-60,丙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L386,精益飛駒 *,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L043,杭至尊 2R5,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,6,L253,出類拔萃 3R6,葉楚航,第四班,1000,草地,60-40,戊讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,G192,大才 R9,葉楚航,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,8,K443,好運年 +,葉楚航,第四班,1400,草地,60-40,庚讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K005,不同世界 *,葉楚航,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,9,K556,風騷大師 2R8,葉楚航,第四班,1600,草地,60-40,辛讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L145,日出沙頭,葉楚航,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,10,L426,火流星 2R4,葉楚航,第四班,2000,草地,60-40,壬讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K377,不勞而獲 +,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K282,陸小鳳 2R3,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,H134,精益大師 3R5,葉楚航,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,3,H235,幸運星球 +,丁冠豪,第三班,1200,草地,80-60,乙讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,7,M052,魯班傳承 + *,丁冠豪,第四班,1200,草地,60-40,己讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
+2027-01-01,ST,11,K392,幸運二十 *,丁冠豪,第五班,1000,草地,40-0,癸讓賽,1,entries,unavailable,0b19b42ef9388e4522ae554ebb8defe1ddfff081f4a31ee92d0a5c694b4754d0,2026-12-26T04:44:33Z
