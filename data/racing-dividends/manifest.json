@@ -2823,6 +2823,14 @@
       "date": "2026-12-29",
       "kind": "racing-dividends",
       "venue": "HV"
+    },
+    {
+      "path": "data/racing-dividends/2026-12-29/HV-c41d18d533c0b0cd9e8ced4e2d034b82f9a2327f91b64dfdbbfb68bb460fe299.html",
+      "sha256": "c41d18d533c0b0cd9e8ced4e2d034b82f9a2327f91b64dfdbbfb68bb460fe299",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/resultsall?RaceDate=2026/12/29",
+      "date": "2026-12-29",
+      "kind": "racing-dividends",
+      "venue": "HV"
     }
   ]
 }
