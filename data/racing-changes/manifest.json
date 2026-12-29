@@ -1146,6 +1146,14 @@
       "date": "2026-12-29",
       "kind": "racing-changes",
       "venue": "HV"
+    },
+    {
+      "path": "data/racing-changes/2026-12-29/HV-50c19d5306818e1d06ade855a2ebf84b1e5cfb9e1f6abdbf29e6e251f329ddf6.html",
+      "sha256": "50c19d5306818e1d06ade855a2ebf84b1e5cfb9e1f6abdbf29e6e251f329ddf6",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/changes",
+      "date": "2026-12-29",
+      "kind": "racing-changes",
+      "venue": "HV"
     }
   ]
 }
