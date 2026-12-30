@@ -130,7 +130,15 @@ jobs:
           git add horses/profiles/horse_profiles.csv horses/form_records/form_L332.csv horses/form_records/form_L342.csv horses/form_records/form_L445.csv horses/form_records/form_L448.csv horses/form_records/form_L452.csv horses/form_records/form_L486.csv horses/form_records/form_L510.csv horses/form_records/form_L564.csv horses/form_records/form_M021.csv jockeys/records/jockey_BA.csv jockeys/records/jockey_BHW.csv jockeys/records/jockey_HCY.csv trainers/trainer_profiles.csv data/fixtures/fixtures.csv audit_reports/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m '[data][skip ci] verified targeted official reference repair; no frozen writes'
-          git push origin HEAD:main
+          # Concurrent workflows may push first: retry only after a clean rebase; a real conflict aborts and fails.
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort; echo "Concurrent data conflict; refusing overwrite"; exit 1; fi
+            sleep $((attempt*5))
+          done
+          [ "$pushed" = 1 ] || { echo "Push failed after three safe retries"; exit 1; }
       - name: Report audit without hiding remaining gaps
         run: |
           python3 - <<'PY'
