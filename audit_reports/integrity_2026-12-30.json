@@ -1,0 +1,157 @@
+{
+  "scan_date": "2026-12-30",
+  "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
+  "overall_severity": "critical",
+  "critical_gap_count": 10,
+  "warn_gap_count": 13,
+  "recommendation": "gha_next_delta_will_fix",
+  "categories": {
+    "race_artefacts": {
+      "name": "race_artefacts",
+      "expected": 880,
+      "present": 880,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "Official cancellation notices verified: 2025-09-24, 2026-09-20"
+      ],
+      "severity": "ok"
+    },
+    "fixtures_cache": {
+      "name": "fixtures_cache",
+      "expected": 1,
+      "present": 233,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "total cached race days: 233"
+      ],
+      "severity": "ok"
+    },
+    "horse_profiles": {
+      "name": "horse_profiles",
+      "expected": 1245,
+      "present": 1240,
+      "missing": [
+        "L429",
+        "L472",
+        "M004",
+        "M074",
+        "M136"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "5 horses raced in last 180d have NO profile",
+        "total profiles in DB: 6311"
+      ],
+      "severity": "critical"
+    },
+    "horse_form_records": {
+      "name": "horse_form_records",
+      "expected": 1245,
+      "present": 1240,
+      "missing": [
+        "L429",
+        "L472",
+        "M004",
+        "M074",
+        "M136"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "5 recent-cohort horses have NO form_records file",
+        "total form_records files: 6311"
+      ],
+      "severity": "critical"
+    },
+    "jockey_profiles": {
+      "name": "jockey_profiles",
+      "expected": 44,
+      "present": 44,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "total jockey profiles: 72"
+      ],
+      "severity": "ok"
+    },
+    "jockey_records": {
+      "name": "jockey_records",
+      "expected": 72,
+      "present": 72,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [],
+      "severity": "ok"
+    },
+    "trainer_profiles": {
+      "name": "trainer_profiles",
+      "expected": 48,
+      "present": 48,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "total trainer profiles: 79"
+      ],
+      "severity": "ok"
+    },
+    "trainer_records": {
+      "name": "trainer_records",
+      "expected": 79,
+      "present": 68,
+      "missing": [
+        "BOG",
+        "CHJ",
+        "EBM",
+        "FAL",
+        "FER",
+        "FY",
+        "OZT",
+        "SAO",
+        "UT",
+        "WED",
+        "YS"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "11 trainer profiles have no records file"
+      ],
+      "severity": "warn"
+    },
+    "trial_results": {
+      "name": "trial_results",
+      "expected": 1,
+      "present": 1,
+      "missing": [],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "trial rows: 11533"
+      ],
+      "severity": "ok"
+    },
+    "entries_upcoming": {
+      "name": "entries_upcoming",
+      "expected": 2,
+      "present": 0,
+      "missing": [
+        "2027-01-01",
+        "2027-01-06"
+      ],
+      "stale": [],
+      "pending": [],
+      "notes": [
+        "2 upcoming race days lack entries file"
+      ],
+      "severity": "warn"
+    }
+  }
+}
