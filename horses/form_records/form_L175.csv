@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+L175,321,12,29/12/26,跑馬地,草地,A,1000,好,4,3,43,文家良,杜苑欣,8-1/2,6.4,118,2 2 12,0.58.47,1256,--
 L175,238,01,02/12/26,跑馬地,草地,A,1000,好,5,5,36,文家良,潘頓,1-1/2,2.9,131,1 1 1,0.57.78,1234,B-
 L175,199,06,18/11/26,跑馬地,草地,C,1000,好,5,1,38,文家良,潘頓,1-1/2,2.9,135,1 1 6,0.58.22,1228,H-/XB-/B1
 L175,158,05,04/11/26,跑馬地,草地,A,1000,好,5,8,38,文家良,田泰安,1/2,3.7,133,1 1 5,0.57.84,1224,H/XB

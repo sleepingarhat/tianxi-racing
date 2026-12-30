@@ -1,132 +1,132 @@
 {
-  "generatedAt": "2026-12-29T05:33:46.797992+00:00",
+  "generatedAt": "2026-12-30T03:59:28.222273+00:00",
   "source": {
     "name": "香港賽馬會公開馬匹資料",
     "archive": "/home/runner/work/tianxi-racing/tianxi-racing/horses/profiles/horse_profiles.csv",
-    "dataAsOf": "2026-12-29"
+    "dataAsOf": "2026-12-30"
   },
   "cohorts": {
     "active": {
-      "horses": 1070,
-      "completeProfiles": 1070,
+      "horses": 1074,
+      "completeProfiles": 1074,
       "completeCoveragePct": 100.0,
       "fields": {
         "countryOfOrigin": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "colour": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sex": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "importType": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "owner": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sire": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "dam": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "damSire": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "seasonStakes": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "totalStakes": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         },
         "currentTrainer": {
-          "present": 1070,
+          "present": 1074,
           "missing": 0,
           "coveragePct": 100.0
         }
       }
     },
     "all": {
-      "horses": 6311,
-      "completeProfiles": 1265,
-      "completeCoveragePct": 20.0,
+      "horses": 6316,
+      "completeProfiles": 1270,
+      "completeCoveragePct": 20.1,
       "fields": {
         "countryOfOrigin": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "colour": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sex": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "importType": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "owner": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sire": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "dam": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "damSire": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "seasonStakes": {
-          "present": 1427,
+          "present": 1432,
           "missing": 4884,
-          "coveragePct": 22.6
+          "coveragePct": 22.7
         },
         "totalStakes": {
-          "present": 6311,
+          "present": 6316,
           "missing": 0,
           "coveragePct": 100.0
         },
         "currentTrainer": {
-          "present": 1265,
+          "present": 1270,
           "missing": 5046,
-          "coveragePct": 20.0
+          "coveragePct": 20.1
         }
       }
     }
