@@ -63,7 +63,15 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "speedpro: update speed-guide data ($(date -u +%Y-%m-%dT%H:%MZ))"
-            git push
+            # Concurrent workflows may push first: retry only after a clean rebase; a real conflict aborts and fails.
+            pushed=0
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then pushed=1; break; fi
+              git fetch origin main
+              if ! git rebase origin/main; then git rebase --abort; echo "Concurrent data conflict; refusing overwrite"; exit 1; fi
+              sleep $((attempt*5))
+            done
+            [ "$pushed" = 1 ] || { echo "Push failed after three safe retries"; exit 1; }
           else
             echo "No SpeedPro change."
           fi
