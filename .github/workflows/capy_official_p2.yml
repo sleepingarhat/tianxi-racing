@@ -124,7 +124,15 @@ jobs:
           done
           if [ -n "$(git diff --cached --name-only --diff-filter=D)" ]; then echo 'official board deletion refused'; exit 1; fi
           git commit -m '[data][skip ci] official HKJC ranking, draw, pool, intro and owner boards'
-          git push origin HEAD:main
+          # Concurrent workflows may push first: retry only after a clean rebase; a real conflict aborts and fails.
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort; echo "Concurrent data conflict; refusing overwrite"; exit 1; fi
+            sleep $((attempt*5))
+          done
+          [ "$pushed" = 1 ] || { echo "Push failed after three safe retries"; exit 1; }
 
       - name: Require Cloudflare token on a schedule
         if: steps.guard.outputs.run == 'true' && github.event_name == 'schedule'
