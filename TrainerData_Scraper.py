@@ -213,6 +213,7 @@ for i, code in enumerate(todo, 1):
 
     all_records = []
     verified_seasons = 0
+    fetch_errors = 0
 
     for season in SEASONS:
         url = PASTREC_URL.format(code=code, season=season)
@@ -222,6 +223,7 @@ for i, code in enumerate(todo, 1):
         except Exception as e:
             print(f"  Fetch error ({season}): {e}")
             log_failed(FAILED_LOG, code, f"fetch {season}: {e}")
+            fetch_errors += 1
             continue
 
         if not name or name == code or name not in BeautifulSoup(resp.text, 'html.parser').get_text():
@@ -243,13 +245,15 @@ for i, code in enumerate(todo, 1):
         verified_empty.pop(code, None)
     else:
         print(f"  No verified records found; existing file untouched, no empty file created")
-        # Identity-verified page for EVERY season with zero rows = a trainer with
-        # no HK starts (e.g. visiting HKIR trainers). Record that proof so the
-        # integrity audit can tell "officially none" from "never collected".
-        if verified_seasons == len(SEASONS) and not os.path.exists(out_file):
+        # At least one identity-verified season page (the Current page names
+        # the trainer) with zero rows and no fetch errors = a trainer with no
+        # HK starts (e.g. visiting HKIR trainers; their Previous page carries
+        # no name). Record that proof so the integrity audit can tell
+        # "officially none" from "never collected".
+        if verified_seasons >= 1 and fetch_errors == 0 and not os.path.exists(out_file):
             verified_empty[code] = {"trainer_code": code, "trainer_name": name,
                                     "checked_at": datetime.utcnow().strftime("%Y-%m-%d"),
-                                    "seasons_checked": ";".join(SEASONS)}
+                                    "seasons_verified": verified_seasons}
             print(f"  Verified: official pages show 0 HK records for all seasons")
 
 if verified_empty:
