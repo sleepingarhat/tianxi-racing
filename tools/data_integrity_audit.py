@@ -386,6 +386,9 @@ def audit_trainer_profiles(repo: Path, today: date) -> CategoryResult:
     return r
 
 
+VERIFIED_EMPTY_MAX_AGE_DAYS = 14
+
+
 def audit_trainer_records(repo: Path) -> CategoryResult:
     r = CategoryResult(name="trainer_records")
     prof_rows = _read_csv_rows(repo / "trainers" / "trainer_profiles.csv")
@@ -396,10 +399,25 @@ def audit_trainer_records(repo: Path) -> CategoryResult:
     if rec_dir.exists():
         for f in rec_dir.glob("trainer_*.csv"):
             existing.add(f.stem.replace("trainer_", ""))
+    # Trainers whose official record pages were identity-verified with zero
+    # rows (visiting/overseas trainers, e.g. HKIR) — proof written by
+    # TrainerData_Scraper.py. Only trusted when re-checked recently.
+    verified_empty = set()
+    ve = rec_dir / "verified_empty.csv"
+    if ve.exists():
+        for row in _read_csv_rows(ve):
+            code = (row.get("trainer_code") or "").strip()
+            checked = _parse_date(row.get("checked_at", ""))
+            if code and checked and (date.today() - checked).days <= VERIFIED_EMPTY_MAX_AGE_DAYS:
+                verified_empty.add(code)
     r.expected = len(codes)
-    r.present = len(codes & existing)
-    missing = sorted(codes - existing)
+    covered = existing | (verified_empty - existing)
+    r.present = len(codes & covered)
+    missing = sorted(codes - covered)
     r.missing = missing
+    zero = sorted((codes & verified_empty) - existing)
+    if zero:
+        r.notes.append(f"{len(zero)} trainers verified with 0 HK records (no file needed): {', '.join(zero)}")
     if missing:
         r.severity = "warn"
         r.notes.append(f"{len(missing)} trainer profiles have no records file")

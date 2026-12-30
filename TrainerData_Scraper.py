@@ -17,6 +17,7 @@ Output:
 """
 
 import os, re, time
+from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
@@ -185,6 +186,16 @@ if not trainer_map:
     print("No trainer codes found — exiting")
     raise SystemExit(0)
 
+VERIFIED_EMPTY_FILE = os.path.join(RECORDS_DIR, "verified_empty.csv")
+verified_empty = {}
+if os.path.exists(VERIFIED_EMPTY_FILE):
+    try:
+        for _r in pd.read_csv(VERIFIED_EMPTY_FILE, encoding="utf-8-sig", dtype=str).fillna("").to_dict("records"):
+            if _r.get("trainer_code") in trainer_map:
+                verified_empty[_r["trainer_code"]] = _r
+    except Exception as e:
+        print(f"Warning: could not load {VERIFIED_EMPTY_FILE}: {e}")
+
 # Existing files are not proof that the latest official records were collected.
 todo = list(trainer_map)
 print(f"Refreshing {len(todo)} known trainers; existing records remain on failed reads")
@@ -201,6 +212,7 @@ for i, code in enumerate(todo, 1):
     out_file = os.path.join(RECORDS_DIR, f"trainer_{code}.csv")
 
     all_records = []
+    verified_seasons = 0
 
     for season in SEASONS:
         url = PASTREC_URL.format(code=code, season=season)
@@ -216,6 +228,7 @@ for i, code in enumerate(todo, 1):
             log_failed(FAILED_LOG, code, f"identity unavailable {season}; preserving existing records")
             continue
         recs = _parse_records(resp.text, code, season)
+        verified_seasons += 1
         print(f"  {season}: {len(recs)} records")
         all_records.extend(recs)
         time.sleep(0.4)
@@ -227,7 +240,22 @@ for i, code in enumerate(todo, 1):
             fresh = merge_verified_records(existing, fresh)
         fresh.to_csv(out_file, index=False, encoding="utf-8-sig")
         print(f"  Saved {len(all_records)} total records")
+        verified_empty.pop(code, None)
     else:
         print(f"  No verified records found; existing file untouched, no empty file created")
+        # Identity-verified page for EVERY season with zero rows = a trainer with
+        # no HK starts (e.g. visiting HKIR trainers). Record that proof so the
+        # integrity audit can tell "officially none" from "never collected".
+        if verified_seasons == len(SEASONS) and not os.path.exists(out_file):
+            verified_empty[code] = {"trainer_code": code, "trainer_name": name,
+                                    "checked_at": datetime.utcnow().strftime("%Y-%m-%d"),
+                                    "seasons_checked": ";".join(SEASONS)}
+            print(f"  Verified: official pages show 0 HK records for all seasons")
+
+if verified_empty:
+    pd.DataFrame(sorted(verified_empty.values(), key=lambda r: r["trainer_code"])).to_csv(
+        VERIFIED_EMPTY_FILE, index=False, encoding="utf-8-sig")
+elif os.path.exists(VERIFIED_EMPTY_FILE):
+    os.remove(VERIFIED_EMPTY_FILE)
 
 print("\nTrainer data scraping complete!")
