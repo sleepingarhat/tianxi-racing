@@ -52,8 +52,17 @@
     return {
       prepare(_sql: string) {
         return {
-          bind(_date: string, _venue: string) {
+          bind(_date: string, _venue: string, raceNo?: number, combo?: string) {
             return {
+              // Per-(race, horse) tail-seek used by the batched query
+              // (D1 cost fix 2026-12-27): latest snapshot only.
+              raceNo, combo,
+              async latest(): Promise<{ results: any[] }> {
+                const hit = rows
+                  .filter((r) => r.race_number === raceNo && r.combination === combo && r.odds > 0)
+                  .sort((a, b) => b.snapshot_at.localeCompare(a.snapshot_at));
+                return { results: hit.slice(0, 1) };
+              },
               async all<T = any>(): Promise<{ results: T[] }> {
                 const sorted = [...rows].sort((a, b) => a.snapshot_at.localeCompare(b.snapshot_at));
                 return { results: sorted as unknown as T[] };
@@ -61,6 +70,9 @@
             };
           },
         };
+      },
+      async batch(stmts: any[]): Promise<any[]> {
+        return Promise.all(stmts.map((st) => st.latest()));
       },
     };
   }

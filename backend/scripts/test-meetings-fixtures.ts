@@ -25,6 +25,8 @@ class Stmt {
 class D1 {
   constructor(private readonly db: Database.Database) {}
   prepare(sql: string) { return new Stmt(this.db, sql); }
+  // D1 batch (used by market-blend since the 2026-12-27 D1 cost fix).
+  async batch(stmts: Stmt[]) { return Promise.all(stmts.map((s) => s.all())); }
 }
 
 function csvMonth(month: string): Array<{ date: string; venue: string; timing: string; race_count: string; surface: string; weekday: string }> {

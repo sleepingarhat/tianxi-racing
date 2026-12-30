@@ -64,7 +64,7 @@ export function lateSnapshotPlan(races: RaceRef[], now: number, enabled: boolean
   return plan.sort((a, b) => a.atMs - b.atMs);
 }
 
-async function collectRaceOdds(env: Env, date: string, race: RaceRef, source: string): Promise<number> {
+async function collectRaceOdds(env: Env, date: string, race: Pick<RaceRef, 'venue' | 'race_number'>, source: string): Promise<number> {
   const response = await fetch('https://info.cld.hkjc.com/graphql/base/', { method:'POST', headers:{'content-type':'application/json'},
     body:JSON.stringify({query:ODDS_QUERY,variables:{date,venueCode:race.venue,raceNo:race.race_number,oddsTypes:['WIN','PLA']}}), signal:AbortSignal.timeout(12_000) });
   if (!response.ok) throw new Error(`hkjc-odds-${response.status}`);
