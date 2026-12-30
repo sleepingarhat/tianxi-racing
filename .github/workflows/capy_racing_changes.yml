@@ -119,7 +119,15 @@ jobs:
           done
           [ -z "$(git diff --cached --name-only --diff-filter=D)" ] || { echo 'snapshot delete refused'; exit 1; }
           git commit -m "[data][skip ci] racing changes $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin HEAD:main
+          # Concurrent workflows may push first: retry only after a clean rebase; a real conflict aborts and fails.
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort; echo "Concurrent data conflict; refusing overwrite"; exit 1; fi
+            sleep $((attempt*5))
+          done
+          [ "$pushed" = 1 ] || { echo "Push failed after three safe retries"; exit 1; }
 
       - name: Fail closed on an unparsed board
         if: steps.scrape.outcome == 'failure'
