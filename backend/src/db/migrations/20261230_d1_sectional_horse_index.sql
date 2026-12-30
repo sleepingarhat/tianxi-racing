@@ -1,0 +1,30 @@
+-- D1 rows_read fix (2026-12-30 audit of 2026-12-29 race day: 660M rows_read).
+--
+-- PROPOSED ONLY — apply ONLY with Ronsiu approval; not applied by this branch.
+--
+-- Problem query (94 exec on 2026-12-29, 40.5M rows_read, ~430k/exec;
+-- caller not found in tianxi-backend main or the deployed bundle — likely an
+-- external script/MCP/other worker, race-day only):
+--   SELECT hst.horse_id, r.distance, hst.section_time
+--   FROM horse_sectional_times hst
+--   JOIN races r ON r.id = hst.race_id
+--   JOIN race_meetings m ON m.id = r.meeting_id
+--   WHERE hst.horse_id IN (12 ids) AND m.date < ?
+--     AND hst.section_number = (SELECT MAX(section_number)
+--                               FROM horse_sectional_times x
+--                               WHERE x.race_id = hst.race_id)
+-- EXPLAIN QUERY PLAN: SCAN hst (full table, 403,349 rows) — every existing
+-- index leads with race_id, so horse_id IN (...) cannot seek.
+--
+-- This covering index lets any horse_id caller seek instead of scanning:
+-- estimated ~28k rows_read/exec for the query above (12 horses x ~100
+-- sectional rows + joins + correlated MAX seeks), ~15x less, under the
+-- 100k/exec alert threshold. A query rewrite by the (unknown) caller could
+-- do better still; the index fixes all callers regardless.
+--
+-- Cost: one-off CREATE INDEX reads ~403k rows and writes ~403k index rows
+-- (rows_written ~403k, ~US$0.40 at $1/M overage; cf. idx_odds_pool_latest
+-- at 4.2M written). Index size ~20MB. Ongoing: +1 index row per sectional
+-- insert (~756 rows on a 9-race day) — negligible.
+CREATE INDEX IF NOT EXISTS idx_hst_horse_cover
+  ON horse_sectional_times (horse_id, race_id, section_number, section_time);
