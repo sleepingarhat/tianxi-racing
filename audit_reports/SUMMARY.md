@@ -1,6 +1,6 @@
 # Data Integrity Audit · 2026-12-30
 
-**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 13
+**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 2
 
 **Recommendation:** `monitor_no_block`
 
@@ -15,6 +15,6 @@
 | jockey_profiles | 🟢 ok | 44 | 44 | 0 | 0 | 0 | total jockey profiles: 72 |
 | jockey_records | 🟢 ok | 72 | 72 | 0 | 0 | 0 |  |
 | trainer_profiles | 🟢 ok | 48 | 48 | 0 | 0 | 0 | total trainer profiles: 79 |
-| trainer_records | 🟡 warn | 79 | 68 | 11 | 0 | 0 | 11 trainer profiles have no records file |
+| trainer_records | 🟢 ok | 79 | 79 | 0 | 0 | 0 | 11 trainers verified with 0 HK records (no file needed): BOG, CHJ, EBM, FAL, FER, FY, OZT, SAO, UT, WED, YS |
 | trial_results | 🟢 ok | 1 | 1 | 0 | 0 | 0 | trial rows: 11533 |
 | entries_upcoming | 🟡 warn | 2 | 0 | 2 | 0 | 0 | 2 upcoming race days lack entries file |
