@@ -571,7 +571,7 @@ horsesRoutes.get('/:id/research', async (c) => {
     trainerNameResult,
     hfrFormResult,      // preferred: horse_form_records (horse-centric, has total_runners, raw pos, finish_time_sec)
     rrFormResult,       // fallback:  race_results join
-    commentsResult,     // running_comments for the form window race_ids
+    _commentsPlaceholder, // running_comments deferred to form-window seek below
     eloLatestResult,
     eloHistoryResult,
     careerPerfResult,   // full career starts from horse_form_records
@@ -663,12 +663,12 @@ horsesRoutes.get('/:id/research', async (c) => {
       LIMIT ?
     `).bind(horseId, formLimit).all<any>(),
 
-    // 2e. running_comments for this horse — fetched by horse_id; matched to races via race_id
-    c.env.DB.prepare(`
-      SELECT race_id, comment_text, language
-      FROM running_comments
-      WHERE horse_id = ?
-    `).bind(horseId).all<any>().catch(() => ({ results: [] as any[] })),
+    // 2e. running_comments — NOT fetched here. The old horse_id-only query
+    // full-scanned running_comments (~106k rows_read/exec, 266.5M on
+    // 2026-12-29) because every index leads with race_id. Comments are only
+    // displayed for recentForm races, so they are fetched after formRows is
+    // known, seeking (race_id, horse_id) per form race (see below).
+    Promise.resolve({ results: [] as any[] }),
 
     // 2f. latest overall Elo
     c.env.DB.prepare(
@@ -876,7 +876,22 @@ horsesRoutes.get('/:id/research', async (c) => {
   }
   const formRows: any[] = (useHfr ? mergedHfrRows : rrRows).slice(0, formLimit);
   const formSource         = useHfr ? '完整馬匹歷史賽績' : '標準化賽果紀錄';
-  const commentsRows: any[] = commentsResult.status === 'fulfilled'          ? (commentsResult.value?.results ?? []) : [];
+  // 2e (deferred): running_comments only for the recentForm races actually
+  // displayed. race_id IN (...) + horse_id seeks the UNIQUE(race_id,
+  // horse_id, language) autoindex per race (~1-2 rows each) instead of
+  // scanning the whole table by horse_id. Same rows reach commentsMap for
+  // every form race; comments for races outside the form window were never
+  // rendered. Failure stays non-fatal, as before.
+  const formRaceIds = [...new Set(
+    formRows.map((f: any) => f.race_id).filter((v: any) => typeof v === 'string' && v.length > 0),
+  )] as string[];
+  const commentsRows: any[] = formRaceIds.length === 0 ? [] : await c.env.DB.prepare(`
+      SELECT race_id, comment_text, language
+      FROM running_comments
+      WHERE horse_id = ? AND race_id IN (${formRaceIds.map(() => '?').join(',')})
+    `).bind(horseId, ...formRaceIds).all<any>()
+    .then((r: any) => r.results ?? [])
+    .catch(() => [] as any[]);
   const eloLatest: any     = eloLatestResult.status === 'fulfilled'          ? eloLatestResult.value                 : null;
   const eloHistoryRows: any[] = eloHistoryResult.status === 'fulfilled'      ? (eloHistoryResult.value?.results ?? []) : [];
   const hfrCareerPerfRawRows: any[] = careerPerfResult.status === 'fulfilled' ? (careerPerfResult.value?.results ?? []) : [];
