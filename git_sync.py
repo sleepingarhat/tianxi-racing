@@ -246,6 +246,54 @@ def _write_last_sync(stats: dict) -> None:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
 
+# Bookkeeping files every git_sync caller rewrites on each run. Two workflows
+# pushing at the same time always conflict on these (2026-12-30: trainers vs
+# race-day, run 52708458781). They carry no data, so a conflict is resolved by
+# keeping this run's version. Any other conflicted path still aborts the rebase:
+# real data is never auto-merged.
+BOOKKEEPING_FILES = frozenset({LAST_SYNC_FILE})
+
+
+def _conflicted_paths() -> list[str]:
+    out = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=U"],
+        capture_output=True, text=True, check=False,
+    )
+    return [p for p in out.stdout.splitlines() if p.strip()]
+
+
+def _rebase_onto_origin(max_steps: int = 20) -> None:
+    """Rebase local commits onto origin/main.
+
+    Resolves conflicts limited to BOOKKEEPING_FILES by taking this run's copy
+    (during a rebase, --theirs is the commit being replayed). Raises
+    CalledProcessError, with the conflicted paths in stderr, for anything else.
+    """
+    proc = subprocess.run(REBASE_COMMAND, capture_output=True, text=True, timeout=120)
+    steps = 0
+    while proc.returncode != 0:
+        conflicted = _conflicted_paths()
+        if not conflicted or not set(conflicted) <= BOOKKEEPING_FILES or steps >= max_steps:
+            detail = (proc.stderr or proc.stdout or "")[:200]
+            raise subprocess.CalledProcessError(
+                proc.returncode, REBASE_COMMAND,
+                output=proc.stdout,
+                stderr=f"conflicted={conflicted or 'none'} {detail}",
+            )
+        for path in conflicted:
+            subprocess.run(["git", "checkout", "--theirs", "--", path], check=True,
+                           capture_output=True, text=True)
+            subprocess.run(["git", "add", "-f", "--", path], check=True,
+                           capture_output=True, text=True)
+        _log(f"auto-resolved bookkeeping conflict: {', '.join(conflicted)}")
+        steps += 1
+        proc = subprocess.run(
+            ["git", "-c", "core.editor=true", "rebase", "--continue"],
+            capture_output=True, text=True, timeout=120,
+            env={**os.environ, "GIT_EDITOR": "true"},
+        )
+
+
 def push_data_safely(stats: dict | None = None,
                      message_override: str | None = None,
                      dry_run: bool = False) -> bool:
@@ -328,8 +376,7 @@ def push_data_safely(stats: dict | None = None,
                         _log(f"stash skipped: {(stashed_run.stderr or stashed_run.stdout)[:200]}")
                 subprocess.run(["git", "fetch", "origin", "main"],
                                check=True, capture_output=True, text=True, timeout=120)
-                subprocess.run(REBASE_COMMAND,
-                               check=True, capture_output=True, text=True, timeout=120)
+                _rebase_onto_origin()
                 _log("Rebased onto latest origin/main.")
             except subprocess.CalledProcessError as re:
                 _log(f"Rebase failed (attempt {attempt + 1}): {(re.stderr or str(re))[:300]}")
