@@ -1,5 +1,5 @@
 {
-  "scan_date": "2026-12-30",
+  "scan_date": "2026-12-31",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
   "overall_severity": "warn",
   "critical_gap_count": 0,
@@ -108,7 +108,7 @@
       "stale": [],
       "pending": [],
       "notes": [
-        "trial rows: 11533"
+        "trial rows: 11611"
       ],
       "severity": "ok"
     },
