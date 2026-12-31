@@ -1,68 +1,68 @@
 {
-  "generatedAt": "2026-12-30T03:59:28.222273+00:00",
+  "generatedAt": "2026-12-31T03:40:04.079698+00:00",
   "source": {
     "name": "香港賽馬會公開馬匹資料",
     "archive": "/home/runner/work/tianxi-racing/tianxi-racing/horses/profiles/horse_profiles.csv",
-    "dataAsOf": "2026-12-30"
+    "dataAsOf": "2026-12-31"
   },
   "cohorts": {
     "active": {
-      "horses": 1074,
-      "completeProfiles": 1074,
+      "horses": 1072,
+      "completeProfiles": 1072,
       "completeCoveragePct": 100.0,
       "fields": {
         "countryOfOrigin": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "colour": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sex": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "importType": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "owner": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "sire": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "dam": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "damSire": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "seasonStakes": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "totalStakes": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         },
         "currentTrainer": {
-          "present": 1074,
+          "present": 1072,
           "missing": 0,
           "coveragePct": 100.0
         }
