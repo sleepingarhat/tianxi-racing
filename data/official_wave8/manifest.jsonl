@@ -154,3 +154,9 @@
 {"rows": 91, "scraped_at": "2026-12-30T03:44:23+00:00", "sha256": "fcaec0af2af90188b56e59fb81e36a0f68e4083fc1459a0db49180e4efcbe034", "surface": "persons"}
 {"rows": 8560, "scraped_at": "2026-12-30T03:44:23+00:00", "sha256": "e08aea7fbafa63a4091e601503868d15eba00158a68c045d4cca8bf5b6688373", "surface": "same-sire"}
 {"rows": 52, "scraped_at": "2026-12-30T03:44:23+00:00", "sha256": "7a422e495c938fc667944f5c614638594dac4b7e24a5db83c6f50603d9c923ea", "surface": "wind"}
+{"rows": 441, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "eede9e692a00110c3e5f7f034d7afdee03d47f073c1bf0010ccc420cd1226a16", "surface": "fixture"}
+{"rows": 4757, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "dccb79af3d8e289c7bca889b60b3c542c4dea0a837e89f74685d8b657d216f8a", "surface": "results-all"}
+{"rows": 5904, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "a8d97f77577fa8847ad549ec785c69123c1a0ea16c0899e65276f14f4c49bebe", "surface": "directory"}
+{"rows": 91, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "fcaec0af2af90188b56e59fb81e36a0f68e4083fc1459a0db49180e4efcbe034", "surface": "persons"}
+{"rows": 8560, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "64f2dc70dec663cc3dd860c90f69515dba5b283a4fd907fa3da6c8f3120115e3", "surface": "same-sire"}
+{"rows": 54, "scraped_at": "2026-12-31T03:53:00+00:00", "sha256": "0f92d29404ebce04b67faa78b7d8f3e7dd8611cedd2d1df1f4c6a195de67c036", "surface": "wind"}
