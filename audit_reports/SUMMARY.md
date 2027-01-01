@@ -1,6 +1,6 @@
 # Data Integrity Audit · 2027-01-01
 
-**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 6
+**Overall:** 🟡 `warn`  ·  critical gaps: **0**  ·  warn gaps: 19
 
 **Recommendation:** `monitor_no_block`
 
@@ -8,10 +8,10 @@
 
 | Category | Severity | Expected | Present | Missing | Stale | Pending | Notes |
 |---|---|---|---|---|---|---|---|
-| race_artefacts | 🟡 warn | 885 | 880 | 0 | 0 | 5 | Official cancellation notices verified: 2025-09-24, 2026-09-20; same-day artefacts pending until verified final start +30m: 2027-01-01T18:20:00+08:00 |
+| race_artefacts | 🟢 ok | 885 | 885 | 0 | 0 | 0 | Official cancellation notices verified: 2025-09-24, 2026-09-20 |
 | fixtures_cache | 🟢 ok | 1 | 233 | 0 | 0 | 0 | total cached race days: 233 |
-| horse_profiles | 🟢 ok | 1236 | 1236 | 0 | 0 | 0 | total profiles in DB: 6316 |
-| horse_form_records | 🟢 ok | 1236 | 1236 | 0 | 0 | 0 | total form_records files: 6316 |
+| horse_profiles | 🟡 warn | 1248 | 1239 | 0 | 0 | 9 | 9 debutants first ran on 2027-01-01 — profile pending tonight's Pool A (critical if still missing next scan); total profiles in DB: 6316 |
+| horse_form_records | 🟡 warn | 1248 | 1239 | 0 | 0 | 9 | 9 same-day debutants — form_records pending tonight's Pool A; total form_records files: 6316 |
 | jockey_profiles | 🟢 ok | 44 | 44 | 0 | 0 | 0 | total jockey profiles: 72 |
 | jockey_records | 🟢 ok | 72 | 72 | 0 | 0 | 0 |  |
 | trainer_profiles | 🟢 ok | 48 | 48 | 0 | 0 | 0 | total trainer profiles: 79 |
