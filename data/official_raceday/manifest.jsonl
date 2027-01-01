@@ -771,3 +771,15 @@
 {"rows": 1, "scraped_at": "2026-12-31T16:38:46+00:00", "sha256": "38d8f0dd5b22ba6c786f179dbdcc24efd873f4c5aa80718419d7ae1110bf6e77", "surface": "raceday_focus"}
 {"rows": 15, "scraped_at": "2026-12-31T16:38:46+00:00", "sha256": "a1640da069ea23a59fc00a4a239918d3416a5dd89885ee7338c5443f17fd1df6", "surface": "last_run_reminder"}
 {"rows": {"pool_dividend": 0, "pool_status": 119, "track_probe": 0}, "scraped_at": "2026-12-31T16:38:49+00:00", "sha256": "2eee743cfd83fce52e1b6f34c624fdfa2023020accc51a72fca87872f7b5fe33", "surface": "pools"}
+{"rows": 159, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "8e7de68e4580a5ef3227c8d325accf23ca84ff917a871500702bfc93bb21eae3", "surface": "report"}
+{"rows": 129, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "a7fd54e3d45d357d5313da3d255ba9207f898f3e5a6ab19a3360e6541d516635", "surface": "formline"}
+{"rows": 92, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "37277e254aaf787b430ab4de43d191fba03236184cf09a606cdf460a6284c68c", "surface": "exceptional"}
+{"rows": 130, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "70fd33de93dceb81a9415bc1da5b9c43b8458c5ec62d6378e4fd8c531592a204", "surface": "veterinary"}
+{"rows": 6301, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "68fa7eb93fa6e2c4a0a6834f6427072397f09fc40e424b73560752f66cec3f54", "surface": "trackwork"}
+{"rows": 318, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "2e488e9e994361bce12cf03406bba199a2c44114f3131a55312f67a6a3a7cfdd", "surface": "rides"}
+{"rows": 1, "scraped_at": "2027-01-01T07:24:01+00:00", "sha256": "36c8bfaf9fc8de66b5ff81da7007f4692bb3426bd6e0dbc3b1912effefe1459f", "surface": "summary"}
+{"rows": 20, "scraped_at": "2027-01-01T07:25:51+00:00", "sha256": "1dfa810d3711e360cc95c466095d3041ef1a7b65465613acc89d5540f4418813", "surface": "challenge_jkc"}
+{"rows": 24, "scraped_at": "2027-01-01T07:25:51+00:00", "sha256": "2f0b1f72007713a8afd30cca5e8c6b5b51efcf6bdb5a6c291180269b367e3cb2", "surface": "challenge_tnc"}
+{"rows": 1, "scraped_at": "2027-01-01T07:25:53+00:00", "sha256": "604ec7db1c655bb307b728a43047ef5ed9eb886ff5bbbb748a43a4d1542545aa", "surface": "raceday_focus"}
+{"rows": 15, "scraped_at": "2027-01-01T07:25:53+00:00", "sha256": "d6c2e5d13e0340ecc071d47c9ab9a9d2e398ef73c1602c0591fc98c27e2361c4", "surface": "last_run_reminder"}
+{"rows": {"pool_dividend": 93, "pool_status": 119, "track_probe": 2}, "scraped_at": "2027-01-01T07:25:55+00:00", "sha256": "36c8bfaf9fc8de66b5ff81da7007f4692bb3426bd6e0dbc3b1912effefe1459f", "surface": "pools"}
