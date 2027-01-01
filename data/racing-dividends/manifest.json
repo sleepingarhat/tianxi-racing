@@ -3031,6 +3031,14 @@
       "date": "2027-01-01",
       "kind": "racing-dividends",
       "venue": "ST"
+    },
+    {
+      "path": "data/racing-dividends/2027-01-01/ST-ee3450c0338369576ea5e0e73e119f996d2f85b5e86b40255fc3a3c7dd089d3a.html",
+      "sha256": "ee3450c0338369576ea5e0e73e119f996d2f85b5e86b40255fc3a3c7dd089d3a",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/resultsall?RaceDate=2027/01/01",
+      "date": "2027-01-01",
+      "kind": "racing-dividends",
+      "venue": "ST"
     }
   ]
 }
