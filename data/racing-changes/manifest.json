@@ -1242,6 +1242,14 @@
       "date": "2027-01-01",
       "kind": "racing-changes",
       "venue": "ST"
+    },
+    {
+      "path": "data/racing-changes/2027-01-01/ST-bc67bf103e36c261c4c580b6ce9b9cdb91dd1643b9075bd7b54ce8e155978423.html",
+      "sha256": "bc67bf103e36c261c4c580b6ce9b9cdb91dd1643b9075bd7b54ce8e155978423",
+      "sourceUrl": "https://racing.hkjc.com/zh-hk/local/information/changes",
+      "date": "2027-01-01",
+      "kind": "racing-changes",
+      "venue": "ST"
     }
   ]
 }
