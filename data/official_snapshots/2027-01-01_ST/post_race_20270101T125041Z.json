@@ -1,0 +1,50 @@
+{
+  "captured_at": "2027-01-01T12:50:41.000Z",
+  "card_status": null,
+  "completeness": "partial",
+  "content_sha256": "557dcbd008529d9b833532d1c6ed03af976f9ec0cb18b88c4b799d42c23628d5",
+  "created_at": "2027-01-01T12:50:41.000Z",
+  "first_post_at": "2027-01-01T12:30:00+08:00",
+  "gaps": [],
+  "last_post_at": "2027-01-01T09:50:00.000Z",
+  "lock_at": "2027-01-01T03:00:00.000Z",
+  "lock_crosscheck": {
+    "remoteDate": null,
+    "remoteVenue": null,
+    "status": "skipped_other_meeting"
+  },
+  "meeting_date": "2027-01-01",
+  "snapshot_id": "6644a1324780b37b04a11850ae3d58a45c6055b40d8c7daf23b12ae3597c34d5",
+  "snapshot_kind": "post_race",
+  "source_commit": "d521f3e150fc4b9223f636071b0813ef86e852b1",
+  "surfaces": [
+    {
+      "captured_at": "2027-01-01T12:50:43+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2027-01-01_ST/post_race_20270101T125041Z/official_results_all_runner.csv",
+      "row_count": 44,
+      "source_sha256": "ee3450c0338369576ea5e0e73e119f996d2f85b5e86b40255fc3a3c7dd089d3a",
+      "status": "present",
+      "surface": "official_results_all_runner"
+    },
+    {
+      "captured_at": "2027-01-01T12:50:43+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2027-01-01_ST/post_race_20270101T125041Z/official_results_all_dividend.csv",
+      "row_count": 177,
+      "source_sha256": "ee3450c0338369576ea5e0e73e119f996d2f85b5e86b40255fc3a3c7dd089d3a",
+      "status": "present",
+      "surface": "official_results_all_dividend"
+    },
+    {
+      "captured_at": "2027-01-01T12:50:42+00:00",
+      "gap_reason": null,
+      "repo_path": "data/official_snapshots/2027-01-01_ST/post_race_20270101T125041Z/post_race_going.csv",
+      "row_count": 11,
+      "source_sha256": "84156bd4a6b13bf5048a599c4f1a07a94425cfe892802e8bc35eb1f51d912f36",
+      "status": "present",
+      "surface": "post_race_going"
+    }
+  ],
+  "venue": "ST"
+}
