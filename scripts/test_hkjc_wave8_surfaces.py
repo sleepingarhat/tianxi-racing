@@ -171,6 +171,10 @@ class Wave8Tests(unittest.TestCase):
         self.assertIsNone(parsed['wind_probe'][0]['reading'])
         self.assertEqual(parsed['wind_probe'][0]['instrument'], 'penetrometer')
 
+    def test_wind_no_local_meeting_is_pending_skip(self):
+        parsed = parse_wind_meeting({'data': {'commonMeetings': []}}, DIGEST, SCRAPED)
+        self.assertEqual(parsed, {'wind_meeting': [], 'wind_going': [], 'wind_probe': []})
+
     def test_wind_station_keeps_official_text(self):
         payload = {'data': {'weather': [{
             'racecourse': 'HV',

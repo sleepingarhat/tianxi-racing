@@ -860,7 +860,10 @@ def parse_wind_meeting(payload: dict, digest: str, scraped_at: str) -> dict[str,
                     'reading': reading,
                 }, digest, scraped_at))
     if not headers:
-        raise ParseMiss('windtracker has no local meeting')
+        # No local meeting published yet (non-race stretch): pending, skip
+        # the meeting tables instead of failing the whole surface.
+        print('::notice::windtracker has no local meeting yet; skipping wind meeting tables')
+        return {'wind_meeting': [], 'wind_going': [], 'wind_probe': []}
     return {'wind_meeting': headers, 'wind_going': going, 'wind_probe': probes}
 
 
@@ -1137,6 +1140,7 @@ def main() -> None:
     try:
         summary = collect(root, selected)
     except (IdentityError, ParseMiss) as exc:
+        print(f'::error::{exc}')
         raise SystemExit(str(exc)) from exc
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True))
 
