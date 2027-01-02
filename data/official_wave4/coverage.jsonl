@@ -58,3 +58,4 @@
 {"horses_requested": 159, "horses_skipped": 0, "scraped_at": "2026-12-31T03:54:38+00:00", "skipped": [], "surfaces": ["horse-record", "movement", "performance", "rating-weight"]}
 {"horses_requested": 159, "horses_skipped": 0, "scraped_at": "2027-01-01T04:04:52+00:00", "skipped": [], "surfaces": ["horse-record", "movement", "performance", "rating-weight"]}
 {"horses_requested": 6316, "horses_skipped": 0, "scraped_at": "2027-01-02T01:59:38+00:00", "skipped": [], "surfaces": ["horse-record"]}
+{"horses_requested": 159, "horses_skipped": 0, "scraped_at": "2027-01-02T03:43:34+00:00", "skipped": [], "surfaces": ["horse-record", "movement", "performance", "rating-weight"]}
