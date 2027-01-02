@@ -1,10 +1,10 @@
 {
-  "scan_date": "2027-01-01",
+  "scan_date": "2027-01-02",
   "repo_root": "/home/runner/work/tianxi-racing/tianxi-racing",
-  "overall_severity": "warn",
-  "critical_gap_count": 0,
-  "warn_gap_count": 19,
-  "recommendation": "monitor_no_block",
+  "overall_severity": "critical",
+  "critical_gap_count": 30,
+  "warn_gap_count": 1,
+  "recommendation": "gha_next_delta_will_fix",
   "categories": {
     "race_artefacts": {
       "name": "race_artefacts",
@@ -32,49 +32,61 @@
     },
     "horse_profiles": {
       "name": "horse_profiles",
-      "expected": 1248,
+      "expected": 1254,
       "present": 1239,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L422",
         "L488",
         "L496",
         "M052",
         "M080",
+        "M085",
         "M120",
+        "M142",
+        "M162",
+        "M193",
         "M198",
         "M201",
-        "M206"
+        "M206",
+        "M217",
+        "M241"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "9 debutants first ran on 2027-01-01 — profile pending tonight's Pool A (critical if still missing next scan)",
+        "15 horses raced in last 180d have NO profile",
         "total profiles in DB: 6316"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "horse_form_records": {
       "name": "horse_form_records",
-      "expected": 1248,
+      "expected": 1254,
       "present": 1239,
-      "missing": [],
-      "stale": [],
-      "pending": [
+      "missing": [
         "L422",
         "L488",
         "L496",
         "M052",
         "M080",
+        "M085",
         "M120",
+        "M142",
+        "M162",
+        "M193",
         "M198",
         "M201",
-        "M206"
+        "M206",
+        "M217",
+        "M241"
       ],
+      "stale": [],
+      "pending": [],
       "notes": [
-        "9 same-day debutants — form_records pending tonight's Pool A",
+        "15 recent-cohort horses have NO form_records file",
         "total form_records files: 6316"
       ],
-      "severity": "warn"
+      "severity": "critical"
     },
     "jockey_profiles": {
       "name": "jockey_profiles",
@@ -136,8 +148,8 @@
     },
     "entries_upcoming": {
       "name": "entries_upcoming",
-      "expected": 2,
-      "present": 1,
+      "expected": 1,
+      "present": 0,
       "missing": [
         "2027-01-06"
       ],
