@@ -72,6 +72,14 @@ FEAT_COLS = [
     # Smoothed progeny top3-rate as-of race date (sire general / sire at this
     # distance band / damsire). Missing pedigree → -1.0 sentinel via fillna.
     'sire_top3_sm', 'sire_dist_top3_sm', 'damsire_top3_sm',
+    # Stage 17 (NEW 晨操/trackwork): pre-race readiness signal. Counts + recency
+    # of 試閘/快操/游水 as-of race date (leak-safe). Walk-forward A/B (1299 races,
+    # 2024-11→2026-04): +2.0~2.4pp top1 / +2.7~3.1pp top2 / +0.025~0.037 top4∩
+    # vs control, consistent at retrain=50 and 25 → PROMOTED (first stage to
+    # clear the bar since the earlier DORMANT features). tw_trial_speed is the
+    # distance-normalized barrier-trial speed (m/s); 快操 has no distance column
+    # so its raw time_sec (tw_fast_best_sec) was DORMANT and is NOT included.
+    'tw_trial_n14', 'tw_trial_speed', 'tw_fast_n7', 'tw_fast_n21', 'tw_fast_days', 'tw_swim_n7',
 ]
 
 

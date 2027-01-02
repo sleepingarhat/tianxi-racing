@@ -121,7 +121,11 @@
       }
       function readElo(entity: 'horse' | 'jockey' | 'trainer', id: string | null, asOf: string): number | null {
         if (!id) return null;
-        const key = bridgeId(entity, id);
+        // horse_elo_snapshots.horse_id is keyed by the SAME prefixed id as
+        // race_results.horse_id (e.g. 'horse_A001'), so horses must NOT be
+        // bridged. jockey/trainer snapshots are keyed by name_ch and DO need
+        // the bridge (jockey_郭能 → 郭能).
+        const key = entity === 'horse' ? id : bridgeId(entity, id);
         if (!key) return null;
         try {
           const row = eloStmt(entity).get(key, asOf) as { rating: number } | undefined;
@@ -834,9 +838,67 @@
     return d.toISOString().slice(0, 10);
   }
 
+  // ── Stage 17 (NEW): 晨操/trackwork signals ─────────────────────────────
+  // 晨操 (試閘/快操/游水) is a genuine pre-race readiness signal the model has
+  // never seen (1.16M rows idle). Strictly as-of: trackwork_date < race_date
+  // (no look-ahead). Empirical win-rate lift (2020-09+):
+  //   試閘 ≤14d +4.5pp · 快操 ≤3d +2.9pp · 游水 ≤7d +3.2pp.
+  //   tw_trial_n14   = #barrier trials last 14d
+  //   tw_trial_speed = speed (m/s) of most recent trial ≤21d (null if none).
+  //                    Trials carry a fixed distance (1200/1000/1050/800M) +
+  //                    time_sec, so distance/time is comparable (~17 m/s).
+  //   tw_fast_n7/n21 = #fast works last 7d/21d
+  //   tw_fast_days   = days since last fast work (≤21d, null if none)
+  //   tw_swim_n7     = #swims last 7d
+  // (tw_fast_best_sec dropped: 快操 has NO distance column, so raw time_sec is
+  //  incomparable across 400/800/1200m work — DORMANT in walk-forward A/B.)
+  const qTrackwork = db.prepare(`
+    SELECT trackwork_date, work_type, time_sec, distance
+      FROM horse_trackwork
+     WHERE horse_id = ? AND trackwork_date < ? AND trackwork_date >= ?
+     ORDER BY trackwork_date DESC`);
+  function trialMeters(d: string | null): number | null {
+    if (!d) return null;
+    const m = String(d).toUpperCase().match(/^(\d+(?:\.\d+)?)\s*M?$/);
+    if (!m) return null;
+    const n = Number(m[1]);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+  function trackworkProfile(
+    rows: { trackwork_date: string; work_type: string | null; time_sec: number | null; distance: string | null }[],
+    raceDate: string
+  ) {
+    const d7 = daysBefore(raceDate, 7);
+    const d14 = daysBefore(raceDate, 14);
+    let trial14 = 0, fast7 = 0, fast21 = 0, swim7 = 0;
+    let fastDays: number | null = null;
+    let trialSpeed: number | null = null;
+    let lastFastDate: string | null = null;
+    for (const r of rows) {
+      const wt = r.work_type;
+      const dt = r.trackwork_date;
+      if (wt === '試閘') {
+        if (dt >= d14) trial14++;
+        if (trialSpeed == null) {
+          const meters = trialMeters(r.distance);
+          const sec = typeof r.time_sec === 'number' && r.time_sec > 0 ? r.time_sec : null;
+          if (meters != null && sec != null) trialSpeed = Math.round((meters / sec) * 100) / 100;
+        }
+      }
+      else if (wt === '快操') {
+        fast21++;
+        if (dt >= d7) fast7++;
+        if (lastFastDate == null || dt > lastFastDate) lastFastDate = dt;
+      }
+      else if (wt === '游水' && dt >= d7) swim7++;
+    }
+    if (lastFastDate != null) fastDays = daysBetween(lastFastDate, raceDate);
+    return { trial14, trialSpeed, fast7, fast21, fastDays, swim7 };
+  }
+
   const HEADER = [
       'race_id','race_date','venue','race_no','distance','going','field_size',
-      'horse_id','jockey_id','trainer_id','draw','actual_weight','win_odds',
+      'horse_id','jockey_id','trainer_id','draw','actual_weight','win_odds','market_p_win',
       'h_elo','j_elo','t_elo','days_since_last',
       'dist_starts','dist_top3','going_starts','going_top3',
       'draw_starts','draw_top3','combo_starts','combo_top3','weight_avg5',
@@ -889,6 +951,8 @@
       // draw / field_size; draw_x_dist = draw_pct × distance/1000.
       'hc_starts','hc_top3','class_hist_avg','class_step',
       'jq_starts','jq_top3','tq_starts','tq_top3','draw_pct','draw_x_dist',
+      // Stage 17 (NEW): 晨操/trackwork signals (as-of, leak-safe)
+      'tw_trial_n14','tw_trial_speed','tw_fast_n7','tw_fast_n21','tw_fast_days','tw_swim_n7',
       'finishing_position','is_top1','is_top3',
     ];
   writeFileSync(OUT, HEADER.join(',') + '\n');
@@ -906,6 +970,7 @@
   let layoff55N = 0, seasonDebutN = 0; // Stage 14 coverage counters
   let sectSpdN = 0;  // ⑥ coverage guard: rows with real (non-sentinel) sectional-speed z
   let cmtHistN = 0, cmtTroubleN = 0;  // ⑦ coverage guard: rows with comment history / trouble flag
+  let twCoverageN = 0;  // Stage 17 coverage guard: rows with any trackwork signal in window
   function flush() { if (buf.length) { appendFileSync(OUT, buf.join('')); buf = []; } }
 
   for (let i = 0; i < races.length; i++) {
@@ -922,6 +987,17 @@
     const top3Set = new Set(sorted.slice(0, 3).map(r => r.horse_id));
     const fieldSize = runners.length;
 
+    // Stage 16 (NEW): market implied win probability (overround-removed).
+    // win_odds here is FINAL odds (as-of post-time). This is a pure "can the
+    // model absorb market consensus" experiment — NOT deployable to the
+    // production lock point, which predates final odds (early-odds snapshots
+    // would be needed for a deployable version).
+    let marketInvSum = 0;
+    for (const r of runners) {
+      const o = typeof r.win_odds === 'number' && r.win_odds > 0 ? r.win_odds : null;
+      if (o != null) marketInvSum += 1 / o;
+    }
+
     // Stage 6: pre-pass to collect each runner's pace style → race-level counts
     const paceByHorse: Map<string, { early: number | null; style: number; n: number }> = new Map();
     // Stage 8 (NEW v3.2): pre-pass sectional profiles too
@@ -930,6 +1006,8 @@
     const sectSpeedByHorse: Map<string, { early_z: number; fin_z: number; n: number }> = new Map();
     // Stage 13 (NEW v3.2 ⑦): pre-pass comment-derived hard-luck profiles
     const cmtByHorse: Map<string, { n: number; trouble: number | ''; wide: number | ''; badstart: number | '' }> = new Map();
+    // Stage 17 (NEW): pre-pass trackwork profiles (as-of, last 21 days)
+    const twByHorse: Map<string, ReturnType<typeof trackworkProfile>> = new Map();
     for (const r of runners) {
       const rps = (qHorsePace.all(r.horse_id, meta.date) as { rp: string }[]).map(x => x.rp);
       const pp = paceProfile(rps);
@@ -939,6 +1017,8 @@
       sectSpeedByHorse.set(r.horse_id, sectionalSpeedProfile(sectRows));
       const cmtRows = qHorseComments.all(r.horse_id, meta.date) as { dt: string; txt: string | null }[];
       cmtByHorse.set(r.horse_id, commentProfile(cmtRows));
+      const twRows = qTrackwork.all(r.horse_id, meta.date, daysBefore(meta.date, 21)) as { trackwork_date: string; work_type: string | null; time_sec: number | null }[];
+      twByHorse.set(r.horse_id, trackworkProfile(twRows, meta.date));
     }
     let raceNLeaders = 0, raceNClosers = 0;
     for (const v of paceByHorse.values()) {
@@ -1163,9 +1243,16 @@
       const drawPct = (r.draw != null && fieldSize > 0) ? Math.round((r.draw / fieldSize) * 1000) / 1000 : -1;
       const drawXDist = drawPct >= 0 && dist > 0 ? Math.round(drawPct * (dist / 1000) * 1000) / 1000 : -1;
 
+      // Stage 16 (NEW): market implied win probability (overround-removed).
+      const odds = typeof r.win_odds === 'number' && r.win_odds > 0 ? r.win_odds : null;
+      const marketPWin = odds != null && marketInvSum > 0 ? (1 / odds) / marketInvSum : null;
+
+      const tw = twByHorse.get(r.horse_id)!;
+      if (tw.fast21 > 0 || tw.trial14 > 0 || tw.swim7 > 0) twCoverageN++;
+
       const row = [
           meta.id, meta.date, meta.venue, meta.race_number, meta.distance, meta.going, fieldSize,
-          r.horse_id, r.jockey_id, r.trainer_id, r.draw, r.actual_weight, r.win_odds,
+          r.horse_id, r.jockey_id, r.trainer_id, r.draw, r.actual_weight, r.win_odds, marketPWin,
           hElo, jElo, tElo, daysSince,
           dF?.starts ?? 0, dF?.top3 ?? 0, gF?.starts ?? 0, gF?.top3 ?? 0,
           drawF?.starts ?? 0, drawF?.top3 ?? 0, cF?.starts ?? 0, cF?.top3 ?? 0, wF?.avg_w ?? null,
@@ -1188,6 +1275,7 @@
           isSeasonDebut, Math.round(fieldLayoffFrac * 1000) / 1000, layoffXForm,
           hcStarts, hcTop3, classHistAvg, classStep,
           jq.starts, jq.top3, tq.starts, tq.top3, drawPct, drawXDist,
+          tw.trial14, tw.trialSpeed, tw.fast7, tw.fast21, tw.fastDays, tw.swim7,
           r.finishing_position,
           r.horse_id === top1Id ? 1 : 0,
           top3Set.has(r.horse_id) ? 1 : 0,
@@ -1220,6 +1308,11 @@
     console.error(`[dump-features] ⑦ hard-luck coverage: comment history present=${cmtHistN} (${cmtHistPct}%) · trouble-flagged=${cmtTroubleN} (${cmtTrbPct}%)`);
     if (!UPCOMING_MODE && cmtHistN === 0) {
       console.error('[dump-features] WARN: comment history ALL empty on historical dump → running_comments missing (sparse-checkout/import regression?)');
+    }
+    const twPct = (100 * twCoverageN / written).toFixed(1);
+    console.error(`[dump-features] Stage17 trackwork coverage: any signal=${twCoverageN} (${twPct}%)`);
+    if (!UPCOMING_MODE && twCoverageN === 0) {
+      console.error('[dump-features] WARN: trackwork features ALL zero on historical dump → horse_trackwork missing/blank (sparse-checkout/import regression?)');
     }
   }
   db.close();

@@ -34,6 +34,11 @@ import lightgbm as lgb
 FEATURE_COLS = [
       "h_elo", "j_elo", "t_elo", "days_since_last",
       "distance", "draw", "actual_weight", "field_size",
+      # Stage 16 (EXPERIMENT): overround-removed market implied win prob.
+      # FINAL odds as-of post-time — "can the model absorb market consensus"
+      # experiment only; NOT deployable to the production lock point (which
+      # predates final odds). A/B against --exclude market_p_win.
+      "market_p_win",
       "dist_starts", "dist_top3", "going_starts", "going_top3",
       "draw_starts", "draw_top3", "combo_starts", "combo_top3",
       "weight_avg5",
@@ -87,6 +92,18 @@ FEATURE_COLS = [
       # Smoothed progeny top3-rate as-of race date (sire general / sire at this
       # distance band / damsire). Missing pedigree → -1.0 sentinel via fillna.
       "sire_top3_sm", "sire_dist_top3_sm", "damsire_top3_sm",
+      # Stage 17 (NEW 晨操/trackwork): pre-race readiness signal the model has
+      # never seen (1.16M rows idle). Counts + recency of 試閘/快操/游水 as-of
+      # race date (strictly leak-safe). Empirical univariate win-rate lift
+      # (2020-09+): 試閘≤14d +4.5pp · 快操≤3d +2.9pp · 游水≤7d +3.2pp.
+      # A/B (1299 races, 2024-11→2026-04, retrain=50): counts-only arm gives
+      # top2 +1.7pp / top4 +0.7pp / top4∩ +0.024 vs control, but top1 +0.2pp /
+      # top3 -0.8pp sub-noise (SE≈1.15pp). NOT promoted to predict_upcoming.py.
+      # tw_trial_speed = distance-normalized barrier-trial speed (m/s). 試閘 has
+      # a fixed distance + time_sec (~17 m/s), so this IS comparable — unlike
+      # 快操 whose distance is NULL (its raw time_sec was DORMANT: high gain 1042
+      # but regressed top3; 400/800/1200m work times incomparable).
+      "tw_trial_n14", "tw_trial_speed", "tw_fast_n7", "tw_fast_n21", "tw_fast_days", "tw_swim_n7",
       # Stage 13 (⑦ hard-luck): comment-derived trouble signal (recency-weighted
       # A受阻 + B走大疊 + C出閘失準 over last 8 starts; cmt_n=depth (0=none), frac=-1)
       # is DORMANT: double-confirmed walk-forward A/B (1299 races, 2024-11→2026-04)
@@ -193,6 +210,54 @@ def train_booster(train_df: pd.DataFrame, args: argparse.Namespace, feat_cols: l
     return lgb.train(params, ds, num_boost_round=args.n_estimators)
 
 
+def _softmax_by_race(rows: list[dict], tau: float) -> tuple[np.ndarray, np.ndarray]:
+    """Per-race softmax(scores/tau); returns (probs, is_top1) aligned to rows."""
+    rdf = pd.DataFrame(rows)
+    probs = np.zeros(len(rdf))
+    labels = rdf["is_top1"].to_numpy(dtype=float)
+    for _, g in rdf.groupby("race_id", sort=False):
+        s = g["lgb_score"].to_numpy(dtype=float) / tau
+        s = s - s.max()
+        e = np.exp(s)
+        p = e / e.sum()
+        probs[g.index] = p
+    return probs, labels
+
+
+def _race_log_loss(probs: np.ndarray, labels: np.ndarray, race_ids: list[str]) -> float:
+    rdf = pd.DataFrame({"p": probs, "y": labels, "rid": race_ids})
+    ll = 0.0
+    n_races = 0
+    for _, g in rdf.groupby("rid", sort=False):
+        winners = g.loc[g["y"] == 1, "p"]
+        if len(winners) > 0:
+            ll += -np.log(max(float(winners.max()), 1e-12))
+            n_races += 1
+    return ll / n_races if n_races else float("inf")
+
+
+def reliability_bins(probs: np.ndarray, labels: np.ndarray) -> dict:
+    edges = np.array([0.0, 0.02, 0.05, 0.08, 0.12, 0.18, 0.25, 0.35, 0.50, 1.0])
+    bins = []
+    ece_sum = 0.0
+    n = len(probs)
+    for k in range(len(edges) - 1):
+        lo, hi = edges[k], edges[k + 1]
+        mask = ((probs >= lo) & (probs <= hi)) if k == len(edges) - 2 else ((probs >= lo) & (probs < hi))
+        cnt = int(mask.sum())
+        if cnt == 0:
+            bins.append({"lo": round(lo * 100, 1), "hi": round(hi * 100, 1), "n": 0,
+                         "predictedPct": None, "actualPct": None})
+            continue
+        pred = float(probs[mask].mean())
+        act = float(labels[mask].mean())
+        ece_sum += cnt * abs(pred - act)
+        bins.append({"lo": round(lo * 100, 1), "hi": round(hi * 100, 1), "n": cnt,
+                     "predictedPct": round(pred * 100, 2), "actualPct": round(act * 100, 2)})
+    ece = ece_sum / n if n else None
+    return {"bins": bins, "ece": round(ece, 4) if ece is not None else None, "samples": n}
+
+
 def main() -> int:
     args = parse_args()
     df = load(args.features)
@@ -213,6 +278,7 @@ def main() -> int:
     booster: lgb.Booster | None = None
     last_trained_at = -10**9
     per_race: list[dict] = []
+    per_runner: list[dict] = []
 
     for i, rid in enumerate(race_ids):
         test_df = race_to_rows[rid]
@@ -238,6 +304,18 @@ def main() -> int:
         Xt = test_df[feat_cols].astype(float).fillna(-1.0).to_numpy()
         scores = booster.predict(Xt)
         ta = test_df.reset_index(drop=True)
+
+        z = scores - scores.max()
+        p_win = np.exp(z) / np.exp(z).sum()
+        for j in range(len(ta)):
+            per_runner.append({
+                "race_id": str(rid),
+                "date": str(ta["race_date"].iloc[0]),
+                "horse_id": str(ta["horse_id"].iloc[j]),
+                "lgb_score": float(scores[j]),
+                "is_top1": int(ta["is_top1"].iloc[j]),
+                "finishing_position": int(ta["finishing_position"].iloc[j]),
+            })
 
         actual_top1 = ta.loc[ta["finishing_position"].idxmin(), "horse_id"]
         actual_top2 = set(ta.nsmallest(2, "finishing_position")["horse_id"].tolist())
@@ -282,6 +360,24 @@ def main() -> int:
         if args.verbose and (i + 1) % 200 == 0:
             print(f"  [{i + 1}/{len(race_ids)}] evaluated", file=sys.stderr)
 
+    reliability_win = None
+    if per_runner:
+        p_raw, y_raw = _softmax_by_race(per_runner, 1.0)
+        rids = [r["race_id"] for r in per_runner]
+        reliability_win = {"raw": reliability_bins(p_raw, y_raw), "temperature": None}
+        best_tau, best_ll = 1.0, _race_log_loss(p_raw, y_raw, rids)
+        for tau in (0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0):
+            p_tau, _ = _softmax_by_race(per_runner, tau)
+            ll = _race_log_loss(p_tau, y_raw, rids)
+            if ll < best_ll:
+                best_tau, best_ll = tau, ll
+        p_cal, _ = _softmax_by_race(per_runner, best_tau)
+        reliability_win["temperature"] = {
+            "tau": best_tau,
+            "logLoss": round(best_ll, 4),
+            **reliability_bins(p_cal, y_raw),
+        }
+
     rdf = pd.DataFrame(per_race)
 
     def rate(col: str) -> float | None:
@@ -313,6 +409,7 @@ def main() -> int:
                      booster.feature_importance(importance_type="gain").tolist()))
             if booster is not None else {}
         ),
+        "reliability_win": reliability_win,
         "config": {
             "objective": args.objective,
             "min_train_races": args.min_train_races,
