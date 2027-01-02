@@ -1,4 +1,5 @@
 ﻿horse_no,race_index,place,date,racecourse,track,course,distance_m,going,race_class,draw,rating,trainer,jockey,lbw,win_odds,actual_wt_lbs,running_position,finish_time,declared_wt_lbs,gear
+L204,330,10,01/01/27,沙田,草地,B+2,1000,好,4,13,58,姚本輝,袁幸堯,4,6.6,127,10 11 10,0.57.97,1083,XB1/TT-
 L204,049,04,27/09/26,沙田,草地,C+3,1000,好/快,4,3,58,姚本輝,袁幸堯,2,4.9,124,5 5 4,0.55.81,1069,TT
 L204,002,04,06/09/26,沙田,草地,A,1000,好,4,5,58,姚本輝,袁幸堯,2-3/4,6,125,4 3 4,0.57.02,1086,TT
 L204,785,01,21/06/26,沙田,草地,A,1000,好,4,2,52,姚本輝,袁幸堯,1/2,9.2,118,5 3 1,0.56.24,1065,TT
