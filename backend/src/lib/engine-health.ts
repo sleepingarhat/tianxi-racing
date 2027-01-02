@@ -181,7 +181,7 @@ export async function buildEngineHealth(db: Env['DB']): Promise<EngineHealth> {
   return {
     schemaVersion: 3,
     generatedHKT: hktStamp(),
-    engine: 'TX-Oracle v3.2',
+    engine: 'TX-Oracle v3',
     season: {
       ...(season ?? {
         status: 'off_season',
@@ -228,7 +228,7 @@ a{color:#e6b325}
 .ed.draft{color:#aaa}
 ol{margin:8px 0 16px;padding-left:20px;color:#ccc;font-size:13px;line-height:1.65}
 </style></head><body>
-<h1>TX-Oracle v3.2 健康守門</h1>
+<h1>TX-Oracle v3 健康守門</h1>
 <p class="sub">總評 <b>${d.overall}</b> · PASS ${d.counts.pass} · WATCH ${d.counts.watch} · FAIL ${d.counts.fail} · ${d.generatedHKT}<br>${d.summary}</p>
 <p class="sub">季節：<b>${d.season.label}</b> · 上仗 ${d.season.lastMeeting ?? '—'} · 下場 ${d.season.nextMeeting ?? '—'} · mode ${d.season.mode}</p>
 <h2 style="font-size:16px;margin:18px 0 6px">運作模式 · 初版／最終版</h2>
@@ -244,3 +244,4 @@ ol{margin:8px 0 16px;padding-left:20px;color:#ccc;font-size:13px;line-height:1.6
 <p class="sub">JSON：<a href="/api/analyze/engine-health">/api/analyze/engine-health</a> · 公開說明：<a href="https://www.tianxi.racing/engine/">/engine/</a></p>
 </body></html>`;
 }
+
