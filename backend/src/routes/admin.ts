@@ -1095,7 +1095,7 @@ adminRoutes.get('/api/alerts', async (c) => {
     }
   }
   const failures = [...recentByName.values()].filter((x: any) => x.conclusion === 'failure');
-  for (const f of failures.slice(0, 3)) {
+  for (const f of failures) {
     alerts.push({ level: 'red', msg: `工作流失敗：${f.name}（#${f.id}）` });
   }
   return c.json({ alerts, checkedAt: now.toISOString() });
@@ -1808,7 +1808,13 @@ async function fetchAdminPageData(env: AdminEnv): Promise<Record<string, any>> {
     if (days > 14) alerts.push({ level: 'red', msg: `賽馬日已 ${days} 日冇更新（${meetLatest}）` });
   }
   const cutoff = now.getTime() - 3 * 3600000;
-  for (const f of runs.filter((x: any) => x.conclusion === 'failure' && new Date(x.updated_at).getTime() > cutoff).slice(0, 3)) {
+  const recentByName = new Map<string, any>();
+  for (const r of runs) {
+    if (!r?.name || new Date(r.updated_at).getTime() <= cutoff) continue;
+    const prev = recentByName.get(r.name);
+    if (!prev || new Date(r.updated_at).getTime() > new Date(prev.updated_at).getTime()) recentByName.set(r.name, r);
+  }
+  for (const f of [...recentByName.values()].filter((x: any) => x.conclusion === 'failure')) {
     alerts.push({ level: 'red', msg: `工作流失敗：${f.name}（#${f.id}）` });
   }
 
@@ -3292,3 +3298,4 @@ function renderPanel(preloaded: Record<string, any>): string {
 </script>
 </body></html>`;
 }
+
