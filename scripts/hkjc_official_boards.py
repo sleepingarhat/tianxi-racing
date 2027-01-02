@@ -485,7 +485,7 @@ def collect_rankings(queries: dict[str, str], today: date, scraped_at: str) -> t
 def parse_draw(raw: bytes, today: date, digest: str, scraped_at: str, requested_date: str = '', requested_venue: str = '') -> tuple[list[dict], list[dict]]:
     soup = BeautifulSoup(raw, 'html.parser')
     page = soup.get_text(' ', strip=True)
-    pending = '將於排位表上網後不久公佈' in page
+    pending = '將於排位表上網後不久公佈' in re.sub(r'\s+', '', page)
     tables = soup.select('div.searchResult table.table_bd')
     if pending and tables:
         raise IdentityError('draw page is both unpublished and populated')

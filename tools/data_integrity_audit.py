@@ -45,7 +45,7 @@ STALE_THRESHOLD_DAYS = 14         # profile_last_scraped stale after N days
 # so a debutant who first ran on scan_date cannot have a profile/form file until
 # that night's Pool A run. Such horses are reported as pending (warn), never
 # hidden; from the next scan_date on, the same gap is critical again.
-SAME_DAY_GRACE_DAYS = 0           # 0 = only horses whose FIRST recent run is scan_date
+SAME_DAY_GRACE_DAYS = 1           # 1 = first run on scan_date or the day before (audit runs next morning, Pool A may not have healed yet)
 ARTEFACT_TYPES = [
     "results", "commentary", "dividends", "sectional_times", "video_links",
 ]

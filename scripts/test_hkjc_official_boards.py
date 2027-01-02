@@ -123,7 +123,7 @@ class DrawTests(unittest.TestCase):
             </div>
             <table><tr><td>1.</td><td>檔位統計 ：三季來同一條跑道（欄杆位置）各途程分別統計各檔位出賽馬匹總數。</td></tr></table>
             '''.format(course=course)
-        pending_line = '<p>檔位統計將於排位表上網後不久公佈。</p>' if pending else ''
+        pending_line = '<p>檔位統計<span>將於排位表</span>上網後不久公佈。</p>' if pending else ''
         html = f'''<div class="Draw"><a class="blueBtn1">{button}</a>
             <table class="margin_top10"><tr><td class="f_fs13 font_wb">{date_text}<br/>沙田</td></tr></table>
             {pending_line}{races}</div>'''

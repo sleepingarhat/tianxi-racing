@@ -94,6 +94,11 @@ class Wave5Tests(unittest.TestCase):
         self.assertIsNone(rows[0]['passed_date'])
         self.assertEqual(rows[0]['detail'], '賽後內窺鏡檢查發現氣管內有大量血液')
 
+    def test_declared_veterinary_no_data_page_is_pending(self):
+        # 2027-01-02: overecord cleared to 沒有相關資料。 between meetings.
+        raw = '<html><body>沒有相關資料。</body></html>'.encode()
+        self.assertIsNone(parse_ove_record(raw, self._fixture_root(), 'abc', SCRAPED))
+
     def test_declared_veterinary_unknown_pass_text_still_fails(self):
         raw = record_html().replace('<td>03/11/2026</td>'.encode(), '<td>待定</td>'.encode())
         with self.assertRaises(ParseMiss):

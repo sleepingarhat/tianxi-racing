@@ -316,7 +316,7 @@ def parse_ove_database(raw: bytes, digest: str, scraped_at: str) -> list[dict]:
 def parse_ove_record(raw: bytes, root: Path, digest: str, scraped_at: str) -> list[dict] | None:
     soup = BeautifulSoup(raw.decode('utf-8', errors='replace'), 'html.parser')
     text = soup.get_text(' ', strip=True)
-    if any(phrase in text for phrase in ('資料將於稍後提供', '暫無資料', '暫時未有')):
+    if any(phrase in text for phrase in ('資料將於稍後提供', '暫無資料', '暫時未有', '沒有相關資料')):
         return None
     table = soup.find('table', class_='list')
     if table is None:
