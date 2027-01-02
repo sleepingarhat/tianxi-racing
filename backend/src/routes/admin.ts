@@ -1042,14 +1042,14 @@ adminRoutes.get('/api/entries-upcoming-export', async (c) => {
 adminRoutes.get('/api/alerts', async (c) => {
   const db = c.env.DB;
   const now = new Date();
-  const alerts: { level: 'red' | 'yellow'; msg: string }[] = [];
+  const alerts: { level: 'red' | 'yellow'; msg: string; source: string }[] = [];
 
   const oddsLatest = await scalar<string>(db, `SELECT MAX(snapshot_at) FROM odds_snapshots`);
   const oddsCount = await scalar<number>(db, `SELECT COUNT(*) FROM odds_snapshots`);
-  if (!oddsCount) alerts.push({ level: 'yellow', msg: '賠率表 odds_snapshots 未有資料（賽事期間自動填充）' });
+  if (!oddsCount) alerts.push({ level: 'yellow', source: '賠率表 odds_snapshots', msg: '賠率表 odds_snapshots 未有資料（賽事期間自動填充）' });
   else if (oddsLatest) {
     const hrs = (now.getTime() - new Date(oddsLatest).getTime()) / 3600000;
-    if (hrs > 6) alerts.push({ level: 'red', msg: `賠率已停更新 ${hrs.toFixed(1)} 小時` });
+    if (hrs > 6) alerts.push({ level: 'red', source: '賠率表 odds_snapshots', msg: `賠率已停更新 ${hrs.toFixed(1)} 小時` });
   }
 
   // 2026-09-05: trackwork only publishes around race days — measure the lag
@@ -1060,13 +1060,13 @@ adminRoutes.get('/api/alerts', async (c) => {
   if (twLatest) {
     const refMs = lastDoneMeeting ? Math.min(Date.parse(lastDoneMeeting), now.getTime()) : now.getTime();
     const days = Math.floor(Math.max(0, refMs - Date.parse(twLatest)) / 86400000);
-    if (days > 3) alerts.push({ level: 'yellow', msg: `晨操資料落後最近賽馬日 ${days} 日（最新：${twLatest}）` });
-  } else alerts.push({ level: 'yellow', msg: '晨操資料完全冇' });
+    if (days > 3) alerts.push({ level: 'yellow', source: '晨操資料 horse_trackwork', msg: `晨操資料落後最近賽馬日 ${days} 日（最新：${twLatest}）` });
+  } else alerts.push({ level: 'yellow', source: '晨操資料 horse_trackwork', msg: '晨操資料完全冇' });
 
   const nextMeet = await scalar<string>(db, `SELECT MIN(date) FROM race_meetings WHERE date >= date('now','localtime')`);
   const entLatest = await scalar<string>(db, `SELECT MAX(race_date) FROM entries_upcoming`);
   if (nextMeet && (!entLatest || entLatest < nextMeet)) {
-    alerts.push({ level: 'yellow', msg: `排位表未同步（最新 ${entLatest || '—'} · 下場 ${nextMeet}）` });
+    alerts.push({ level: 'yellow', source: '排位表 entries_upcoming', msg: `排位表未同步（最新 ${entLatest || '—'} · 下場 ${nextMeet}）` });
   }
 
   const meetLatest = await scalar<string>(db, `SELECT MAX(date) FROM race_meetings`);
@@ -1074,7 +1074,7 @@ adminRoutes.get('/api/alerts', async (c) => {
     const days = Math.floor((now.getTime() - new Date(meetLatest).getTime()) / 86400000);
     // A known FUTURE meeting means the calendar is current — no alert.
     if (days > 14 && meetLatest < new Date(now.getTime() + 8 * 3600000).toISOString().substring(0, 10)) {
-      alerts.push({ level: 'red', msg: `賽馬日已 ${days} 日冇更新（${meetLatest}）` });
+      alerts.push({ level: 'red', source: '賽馬日曆 race_meetings', msg: `賽馬日已 ${days} 日冇更新（${meetLatest}）` });
     }
   }
 
@@ -1096,7 +1096,7 @@ adminRoutes.get('/api/alerts', async (c) => {
   }
   const failures = [...recentByName.values()].filter((x: any) => x.conclusion === 'failure');
   for (const f of failures) {
-    alerts.push({ level: 'red', msg: `工作流失敗：${f.name}（#${f.id}）` });
+    alerts.push({ level: 'red', source: f.name, msg: `工作流失敗：${f.name}（#${f.id}）` });
   }
   return c.json({ alerts, checkedAt: now.toISOString() });
 });
@@ -1790,22 +1790,22 @@ async function fetchAdminPageData(env: AdminEnv): Promise<Record<string, any>> {
 
   // Alerts
   const now = new Date();
-  const alerts: { level: string; msg: string }[] = [];
-  if (!oddsCount) alerts.push({ level: 'red', msg: '賠率表 odds_snapshots 完全冇資料' });
+  const alerts: { level: string; msg: string; source: string }[] = [];
+  if (!oddsCount) alerts.push({ level: 'red', source: '賠率表 odds_snapshots', msg: '賠率表 odds_snapshots 完全冇資料' });
   else if (oddsLatest) {
     const hrs = (now.getTime() - new Date(oddsLatest).getTime()) / 3600000;
-    if (hrs > 6) alerts.push({ level: 'red', msg: `賠率已停更新 ${hrs.toFixed(1)} 小時` });
+    if (hrs > 6) alerts.push({ level: 'red', source: '賠率表 odds_snapshots', msg: `賠率已停更新 ${hrs.toFixed(1)} 小時` });
   }
   if (latestTW) {
     const days = Math.floor((now.getTime() - new Date(latestTW).getTime()) / 86400000);
-    if (days > 3) alerts.push({ level: 'yellow', msg: `晨操資料落後 ${days} 日（最新：${latestTW}）` });
-  } else alerts.push({ level: 'yellow', msg: '晨操資料完全冇' });
+    if (days > 3) alerts.push({ level: 'yellow', source: '晨操資料 horse_trackwork', msg: `晨操資料落後 ${days} 日（最新：${latestTW}）` });
+  } else alerts.push({ level: 'yellow', source: '晨操資料 horse_trackwork', msg: '晨操資料完全冇' });
   if (nextMeet && (!entLatest || entLatest < nextMeet)) {
-    alerts.push({ level: 'yellow', msg: `排位表未同步（最新 ${entLatest || '—'} · 下場 ${nextMeet}）` });
+    alerts.push({ level: 'yellow', source: '排位表 entries_upcoming', msg: `排位表未同步（最新 ${entLatest || '—'} · 下場 ${nextMeet}）` });
   }
   if (meetLatest) {
     const days = Math.floor((now.getTime() - new Date(meetLatest).getTime()) / 86400000);
-    if (days > 14) alerts.push({ level: 'red', msg: `賽馬日已 ${days} 日冇更新（${meetLatest}）` });
+    if (days > 14) alerts.push({ level: 'red', source: '賽馬日曆 race_meetings', msg: `賽馬日已 ${days} 日冇更新（${meetLatest}）` });
   }
   const cutoff = now.getTime() - 3 * 3600000;
   const recentByName = new Map<string, any>();
@@ -1815,7 +1815,7 @@ async function fetchAdminPageData(env: AdminEnv): Promise<Record<string, any>> {
     if (!prev || new Date(r.updated_at).getTime() > new Date(prev.updated_at).getTime()) recentByName.set(r.name, r);
   }
   for (const f of [...recentByName.values()].filter((x: any) => x.conclusion === 'failure')) {
-    alerts.push({ level: 'red', msg: `工作流失敗：${f.name}（#${f.id}）` });
+    alerts.push({ level: 'red', source: f.name, msg: `工作流失敗：${f.name}（#${f.id}）` });
   }
 
   // Meetings
