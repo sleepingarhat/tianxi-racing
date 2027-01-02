@@ -408,3 +408,4 @@
 {"rows": 31, "scraped_at": "2027-01-01T04:04:52+00:00", "sha256": "3969274e6607fce0a6ff87c9ebffa383a45f1b4ec3de9c6b178ad8ea5b7c6ca9", "surface": "overoar"}
 {"rows": 35, "scraped_at": "2027-01-01T04:04:52+00:00", "sha256": "6f2f50cc82f2e8744d2460c1c4325268b4f6a536029ed033055bfb45e1902994", "surface": "pool-result"}
 {"rows": 683, "scraped_at": "2027-01-01T04:04:52+00:00", "sha256": "3ed071b36b2900570aedd66c6f97a8bf226b75f68cd3676c5ad2c6a2698934b2", "surface": "draw-adv"}
+{"rows": 126152, "scraped_at": "2027-01-02T01:59:38+00:00", "sha256": "e496f331ece361d1da077c8d6835d4f75fe4e81a5280bbd2e69a4e24b1ecef04", "surface": "horse-record"}
